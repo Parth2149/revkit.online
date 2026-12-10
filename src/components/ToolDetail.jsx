@@ -44,7 +44,7 @@ export default function ToolDetail({ tool }) {
     <section className="detail">
       <div>
         <div className="tool-title-row">
-          <img className="tool-hero-logo" src={href(`/assets/tools/${tool.slug}.png`)} alt={`${tool.name} logo`} width="52" height="52" />
+          <img className="tool-hero-logo" src={href(`/assets/tools/${tool.slug}.png?v=2`)} alt={`${tool.name} logo`} width="52" height="52" />
           <div>
             <div className="eyebrow">
               {tool.category}

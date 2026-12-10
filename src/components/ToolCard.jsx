@@ -17,7 +17,7 @@ export default function ToolCard({ tool }) {
   return (
     <article className="tool-card" data-c={tool.category} data-p={tool.platforms.length === 3 ? '*' : tool.platforms.join('|')} data-pr={tool.pricing} data-l={tool.license}>
       <div className="c-top">
-        <img src={href(`/assets/tools/${tool.slug}.png`)} alt={`${tool.name} logo`} width="36" height="36" loading="lazy" />
+        <img src={href(`/assets/tools/${tool.slug}.png?v=2`)} alt={`${tool.name} logo`} width="36" height="36" loading="lazy" />
         <span className="lic">{tool.license}</span>
       </div>
       <a className="t-title" href={href(`/tools/${tool.slug}/`)}>{tool.name}</a>
