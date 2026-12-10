@@ -490,6 +490,7 @@ export function getInstallCommands(tool) {
 }
 
 export function toolTitle(tool) {
+  if (tool.seo_title) return tool.seo_title;
   const brand = getTargetBrand(tool);
   const plat = platShort(tool);
   const role = catRoles[tool.category] || 'RE Tool';
@@ -521,6 +522,7 @@ export function toolTitle(tool) {
 }
 
 export function toolPageDescription(tool) {
+  if (tool.seo_description) return metaDescription(tool.seo_description);
   const brand = getTargetBrand(tool);
   const plat = platStr(tool);
   const catKw = catKeywords[tool.category] || 'reverse engineering tool';
@@ -562,6 +564,7 @@ export const defaultKeywords = 'reverse engineering tools, open source alternati
 
 export function keywordsFor(page) {
   if (page.kind === 'tool' && page.tool) {
+    if (page.tool.seo_keywords) return page.tool.seo_keywords;
     const t = page.tool;
     const brand = getTargetBrand(t);
     const brandKws = brand ? `, ${brand.toLowerCase()} replacement, ${brand.toLowerCase()} alternative, free ${brand.toLowerCase()} replacement, open source ${brand.toLowerCase()}` : '';
@@ -854,6 +857,30 @@ export function breadcrumbsFor(page) {
   return [root, { name: labels[page.kind] || page.title, route: page.route }];
 }
 
+export function getToolFaqs(tool) {
+  if (tool.custom_faqs && Array.isArray(tool.custom_faqs) && tool.custom_faqs.length > 0) {
+    return tool.custom_faqs;
+  }
+  const brand = getTargetBrand(tool);
+  const isClosed = CLOSED_SOURCE_OR_FREEWARE.has(tool.slug) || CLOSED_LICENSES.has(tool.license) || tool.pricing === 'Paid';
+  return [
+    {
+      question: isClosed ? `Is ${tool.name} free to use?` : `Is ${tool.name} free and open source?`,
+      answer: isClosed
+        ? `${tool.name} is available under ${withArticle(tool.license)} license (${tool.pricing} tier) across ${platStr(tool)}.`
+        : `Yes. ${tool.name} is ${tool.pricing === 'Free' ? 'completely free and open source' : tool.pricing} under the ${tool.license} license, with full source code available on GitHub.`
+    },
+    {
+      question: `How to access or download ${tool.name} for ${platStr(tool)}?`,
+      answer: `You can access ${tool.name} for ${platStr(tool)} directly from its official site (${tool.url || 'project website'})${tool.github ? ` or official GitHub repository (${tool.github})` : ''}.`
+    },
+    {
+      question: `What is ${tool.name} an alternative to?`,
+      answer: `${tool.name} is a high-performance alternative to ${brand ? `${tool.replaces || brand}` : `commercial ${tool.category.toLowerCase()} software`}, offering fast cross-platform workflows on ${platStr(tool)}.`
+    }
+  ];
+}
+
 export function schemaFor(page) {
   if (page.kind === '404') return null;
   const url = canonical(page.route);
@@ -937,7 +964,7 @@ export function schemaFor(page) {
       description: page.description,
       applicationCategory: tool.category === 'Software' || tool.category === 'Audio' ? 'MultimediaApplication, ProductivityApplication' : 'DeveloperApplication, SecurityApplication',
       applicationSubCategory: brand ? `${brand} Replacement · Open Source Alternative` : `${tool.category} Software`,
-      keywords: brand ? `${tool.name}, ${brand} replacement, ${brand} alternative, open source alternative, ${tool.category}` : `${tool.name}, open source tool, alternative, ${tool.category}`,
+      keywords: tool.seo_keywords || (brand ? `${tool.name}, ${brand} replacement, ${brand} alternative, open source alternative, ${tool.category}` : `${tool.name}, open source tool, alternative, ${tool.category}`),
       operatingSystem: tool.platforms.join(', '),
       license: tool.license,
       url: tool.url || url,
@@ -972,36 +999,19 @@ export function schemaFor(page) {
     graph.push(software);
 
     // Dynamic FAQPage for EVERY tool page
+    const toolFaqs = getToolFaqs(tool);
     graph.push({
       '@type': 'FAQPage',
       '@id': url + '#faq',
       isPartOf: { '@id': websiteId },
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: `Is ${tool.name} free and open source?`,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: `Yes. ${tool.name} is ${tool.pricing === 'Free' ? 'completely free and open source' : tool.pricing} under the ${tool.license} license, with full source code available on GitHub.`
-          }
-        },
-        {
-          '@type': 'Question',
-          name: `How to download ${tool.name} for ${platStr(tool)}?`,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: `You can download verified release packages of ${tool.name} for ${platStr(tool)} directly from its official site (${tool.url || 'project website'}) or official GitHub repository (${tool.github || 'releases'}).`
-          }
-        },
-        {
-          '@type': 'Question',
-          name: `What is ${tool.name} an alternative to?`,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: `${tool.name} is a high-performance open-source alternative to ${brand ? `proprietary ${tool.replaces || brand}` : `commercial closed-source ${tool.category.toLowerCase()} software`}, offering full data privacy and zero subscription lock-in.`
-          }
+      mainEntity: toolFaqs.map(faq => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer
         }
-      ]
+      }))
     });
 
     const steps = getQuickStartSteps(tool);

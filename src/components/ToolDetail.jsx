@@ -16,7 +16,8 @@ import {
   getInstallCommands,
   alternativeHubs,
   starterStacks,
-  slug
+  slug,
+  getToolFaqs
 } from '../lib/catalog';
 import ToolCard, { Badges } from './ToolCard';
 
@@ -26,7 +27,8 @@ export default function ToolDetail({ tool }) {
   const platforms = platStr(tool);
   const catRole = catRoles[tool.category] || tool.category;
   const catKw = catKeywords[tool.category] || 'software';
-  const h1Title = brand ? `${tool.name} — Free ${brand} Alternative` : `${tool.name} — ${catRole}`;
+  const h1Title = tool.h1_title || (brand ? `${tool.name} — Free ${brand} Alternative` : `${tool.name} — ${catRole}`);
+  const toolFaqs = getToolFaqs(tool);
 
   const specs = getCategorySpecs(tool);
   const altTitle = getCategoryAltTitle(tool);
@@ -321,18 +323,12 @@ export default function ToolDetail({ tool }) {
         <div className="tool-section">
           <h2>Frequently Asked Questions about {tool.name}</h2>
           <div className="faq-grid">
-            <article className="faq-card">
-              <h3>Is {tool.name} completely free and open source?</h3>
-              <p>Yes. {tool.name} is {tool.pricing === 'Free' ? 'completely free to use' : tool.pricing} and published under the open-source {tool.license} license. Source code and releases can be reviewed on GitHub.</p>
-            </article>
-            <article className="faq-card">
-              <h3>How to download {tool.name} for {platforms}?</h3>
-              <p>You can download verified release packages of {tool.name} for {platforms} directly from its official site or GitHub repository. Portable binaries and package manager scripts are supported.</p>
-            </article>
-            <article className="faq-card">
-              <h3>What is {tool.name} an alternative to?</h3>
-              <p>{tool.name} is an active open-source alternative to {brand ? `proprietary ${tool.replaces || brand}` : `commercial closed-source ${tool.category.toLowerCase()} software`}. It eliminates monthly subscriptions and vendor lock-in with native local execution.</p>
-            </article>
+            {toolFaqs.map((faq, idx) => (
+              <article className="faq-card" key={idx}>
+                <h3>{faq.question}</h3>
+                <p>{faq.answer}</p>
+              </article>
+            ))}
           </div>
         </div>
       </div>

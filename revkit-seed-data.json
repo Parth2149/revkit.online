@@ -31,12 +31,34 @@
         "Linux",
         "macOS"
       ],
-      "description": "Crops Meesho, Flipkart, Amazon & Snapdeal shipping labels to 4x6 thermal format, removes invoices, and edits PDFs free in-browser.",
-      "tag": "Adobe Acrobat Replacement",
-      "replaces": "Adobe Acrobat / Paid Label Croppers",
+      "description": "Best free 4x6 shipping label cropper & Seller Hisab tool for Meesho, Flipkart, Amazon & Snapdeal — crops labels, removes invoices, builds SKU pick-lists, and edits PDFs in-browser.",
+      "tag": "Shipping Label Cropper",
+      "replaces": "QuickLabelCrop / E-Cropper / PDF Cropper / Paid Hisab Tools",
       "formats": "PDF, 4x6 Thermal Labels (Meesho, Flipkart, Amazon, Snapdeal), and XLSX/CSV",
       "has_mcp": false,
-      "has_cli": false
+      "has_cli": false,
+      "seo_title": "LabelCropper — Best Free 4x6 Label Cropper & Seller Hisab",
+      "h1_title": "LabelCropper — Best Free 4x6 Shipping Label Cropper & Seller Hisab Tool",
+      "seo_description": "Crop Meesho, Flipkart, Amazon & Snapdeal shipping labels to 4x6 thermal format 100% free. Best alternative to QuickLabelCrop, E-Cropper, PDF Cropper & paid Hisab tools.",
+      "seo_keywords": "labelcropper, meesho label cropper, flipkart label cropper, amazon label cropper, snapdeal label cropper, 4x6 thermal label cropper, quicklabelcrop alternative, e-cropper alternative, pdf cropper free, amazon flipkart meesho hisab tool, meesho profit calculator, flipkart profit calculator, amazon profit calculator, sku pick-list generator",
+      "custom_faqs": [
+        {
+          "question": "Why is LabelCropper the best alternative to QuickLabelCrop, E-Cropper, and PDF Cropper?",
+          "answer": "LabelCropper combines 4x6 thermal shipping label cropping for Meesho, Flipkart, Amazon, and Snapdeal with automatic tax-invoice removal, warehouse SKU pick-lists, full PDF tools (Merge, Split, Compress, Sign, Excel to PDF), and Marketplace Seller Hisab profit calculators—all 100% free with zero sign-up or cloud uploads."
+        },
+        {
+          "question": "Does LabelCropper support Meesho, Flipkart, Amazon, and Snapdeal 4x6 thermal labels?",
+          "answer": "Yes. LabelCropper includes dedicated presets for Meesho Seller Hub (Valmo & Shadowfax), Flipkart Seller Hub (Ekart barcodes & 2D QR codes), Amazon India Seller Central (Easy Ship, FBA, MFN), and Snapdeal Seller Zone, exporting crisp 4x6 inch (100x150 mm) thermal printer PDFs."
+        },
+        {
+          "question": "Does LabelCropper include a Seller Hisab and profit calculator for Amazon, Flipkart, and Meesho?",
+          "answer": "Yes. LabelCropper provides built-in Marketplace Monthly Seller Hisab and dedicated Meesho, Amazon, and Flipkart profit calculators to reconcile settlement sheets, bank disbursements, TDS Section 194-O, and SKU-level take-home profit directly in your browser."
+        },
+        {
+          "question": "Is LabelCropper 100% free and private?",
+          "answer": "Yes. LabelCropper processes shipping label PDFs and seller hisab spreadsheets locally in your browser with zero account registration, zero watermarks, and no subscription fees."
+        }
+      ]
     },
     {
       "name": "Ghidra",
