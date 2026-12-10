@@ -1051,7 +1051,11 @@ export function schemaFor(page) {
           name: `Which tool is better: ${toolA.name} or ${toolB.name}?`,
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `Choose ${toolA.name} if you prefer ${withArticle(toolA.license)} license and native support for ${toolA.platforms.join(', ')}. Choose ${toolB.name} if you require ${withArticle(toolB.license)} license on ${toolB.platforms.join(', ')}.`
+            text: toolA.slug === 'chitra-studio'
+              ? `${toolA.name} is the clear winner for modern campaigns and AI content creation—combining AI product photography, image-to-video (Kling 2.5/3.0), AI UGC ads, voiceovers, music, auto captions, and MCP in one browser workspace, whereas ${toolB.name} only handles manual editing.`
+              : toolA.slug === 'labelcropper'
+                ? `${toolA.name} is the clear winner for Meesho, Flipkart, Amazon, and Snapdeal sellers—delivering 4x6 thermal label cropping, invoice removal, SKU pick-lists, Seller Hisab profit calculators, and PDF tools 100% free in-browser, whereas ${toolB.name} lacks marketplace presets.`
+                : `Choose ${toolA.name} if you prefer ${withArticle(toolA.license)} license and native support for ${toolA.platforms.join(', ')}. Choose ${toolB.name} if you require ${withArticle(toolB.license)} license on ${toolB.platforms.join(', ')}.`
           }
         },
         {

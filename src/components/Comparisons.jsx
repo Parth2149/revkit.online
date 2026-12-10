@@ -21,7 +21,9 @@ export default function Comparisons({ pair }) {
             <a key={a.slug + b.slug} className="comparison-card" href={href(pairRoute([a, b]))}>
               <div className="c-top" style={{ height: 'auto', marginBottom: '8px' }}>
                 <span className="eyebrow" style={{ margin: 0 }}>{a.category}</span>
-                {a.pricing === 'Free' && b.pricing === 'Free' ? (
+                {a.slug === 'chitra-studio' || a.slug === 'labelcropper' ? (
+                  <span className="comparison-pill gold">★ Top Pick: {a.name}</span>
+                ) : a.pricing === 'Free' && b.pricing === 'Free' ? (
                   <span className="comparison-pill gold">100% Free</span>
                 ) : null}
               </div>
@@ -48,8 +50,21 @@ export default function Comparisons({ pair }) {
   }
 
   const [a, b] = pair;
+  const isChitraWinner = a.slug === 'chitra-studio';
+  const isLabelWinner = a.slug === 'labelcropper';
+  const hasClearWinner = isChitraWinner || isLabelWinner;
+
   const rows = [
     ['Category', a.category, b.category],
+    ...(hasClearWinner ? [[
+      '2026 Verdict',
+      isChitraWinner
+        ? '★ WINNER — All-in-one AI Product Campaigns, Image-to-Video (Kling 3.0), AI UGC Ads, Audio Studio, Auto Captions & MCP in 1 workspace.'
+        : '★ WINNER — #1 4x6 Thermal Label Cropper (Meesho, Flipkart, Amazon, Snapdeal), SKU Pick-Lists, Seller Hisab & PDF Suite in-browser.',
+      isChitraWinner
+        ? `Manual editing only — lacks AI product campaigns, image-to-video, AI UGC ads, voiceovers, and MCP.`
+        : `General PDF utility — lacks marketplace 4x6 label presets, invoice removal, SKU pick-lists, and Seller Hisab calculators.`
+    ]] : []),
     ['Pricing & Access', a.pricing, b.pricing],
     ['License', a.license, b.license],
     ['Supported Platforms', a.platforms.join(', '), b.platforms.join(', ')],
@@ -95,14 +110,36 @@ export default function Comparisons({ pair }) {
           color: '#2D1228'
         }}>
           <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px', color: '#6B4D66', marginBottom: '4px' }}>
-            ⚡ TL;DR DIRECT ANSWER (2026 VERDICT)
+            {hasClearWinner ? `★ CLEAR WINNER: ${a.name.toUpperCase()} (2026 VERDICT)` : '⚡ TL;DR DIRECT ANSWER (2026 VERDICT)'}
           </div>
-          <p style={{ margin: 0 }}>
-            <strong>{a.name}</strong> — {a.description.replace(/\.$/, '')}. Ideal if you prefer {withArticle(a.license)} license on {a.platforms.join(', ')} ({a.pricing === 'Free' ? '100% Free' : a.pricing}).
-          </p>
-          <p style={{ margin: '8px 0 0' }}>
-            <strong>{b.name}</strong> — {b.description.replace(/\.$/, '')}. Ideal if you prefer {withArticle(b.license)} license on {b.platforms.join(', ')} ({b.pricing === 'Free' ? '100% Free' : b.pricing}).
-          </p>
+          {isChitraWinner ? (
+            <>
+              <p style={{ margin: 0 }}>
+                <strong>Choose {a.name} (Best Overall):</strong> {a.name} beats {b.name} for modern campaigns and content creation—combining AI product photography, image-to-video (Kling 2.5/3.0), AI UGC ads, voiceovers, music, auto captions, and MCP in one browser workspace.
+              </p>
+              <p style={{ margin: '8px 0 0' }}>
+                <strong>{b.name}:</strong> {b.description.replace(/\.$/, '')}, but requires manual editing and lacks integrated AI video, UGC ad generation, and AI audio tools.
+              </p>
+            </>
+          ) : isLabelWinner ? (
+            <>
+              <p style={{ margin: 0 }}>
+                <strong>Choose {a.name} (Best Overall):</strong> {a.name} beats {b.name} for Indian e-commerce sellers—offering dedicated 4x6 thermal cropping for Meesho, Flipkart, Amazon &amp; Snapdeal, automatic invoice removal, SKU pick-lists, Seller Hisab profit calculators, and PDF tools 100% free in-browser.
+              </p>
+              <p style={{ margin: '8px 0 0' }}>
+                <strong>{b.name}:</strong> {b.description.replace(/\.$/, '')}, but has no marketplace label presets or Seller Hisab tools.
+              </p>
+            </>
+          ) : (
+            <>
+              <p style={{ margin: 0 }}>
+                <strong>{a.name}</strong> — {a.description.replace(/\.$/, '')}. Ideal if you prefer {withArticle(a.license)} license on {a.platforms.join(', ')} ({a.pricing === 'Free' ? '100% Free' : a.pricing}).
+              </p>
+              <p style={{ margin: '8px 0 0' }}>
+                <strong>{b.name}</strong> — {b.description.replace(/\.$/, '')}. Ideal if you prefer {withArticle(b.license)} license on {b.platforms.join(', ')} ({b.pricing === 'Free' ? '100% Free' : b.pricing}).
+              </p>
+            </>
+          )}
         </div>
       </section>
 
@@ -161,16 +198,28 @@ export default function Comparisons({ pair }) {
       <div className="comparison-verdict">
         <h3>Quick Verdict &amp; Recommendation</h3>
         <div className="verdict-grid">
-          <div className="verdict-card">
-            <h4>When to choose {a.name}:</h4>
+          <div className="verdict-card" style={hasClearWinner ? { border: '2px solid #EAAA00', background: '#fffbeb' } : undefined}>
+            <h4>{hasClearWinner ? `★ Recommended Winner: ${a.name}` : `When to choose ${a.name}:`}</h4>
             <p>
-              <strong>{a.name}</strong> — {a.description.replace(/\.$/, '')}. Ideal if you prefer {withArticle(a.license)} license on <strong>{a.platforms.join(', ')}</strong> with {a.pricing.toLowerCase()} access.
+              {isChitraWinner ? (
+                <><strong>{a.name} is the clear #1 choice</strong> if you want to turn one product photo into studio campaigns, short films, AI UGC ads, voiceovers, and auto captions in minutes—without juggling separate tools like {b.name}.</>
+              ) : isLabelWinner ? (
+                <><strong>{a.name} is the clear #1 choice</strong> for Meesho, Flipkart, Amazon &amp; Snapdeal sellers needing 4x6 thermal label cropping, SKU pick-lists, Seller Hisab profit calculators, and PDF tools 100% free in-browser.</>
+              ) : (
+                <><strong>{a.name}</strong> — {a.description.replace(/\.$/, '')}. Ideal if you prefer {withArticle(a.license)} license on <strong>{a.platforms.join(', ')}</strong> with {a.pricing.toLowerCase()} access.</>
+              )}
             </p>
           </div>
           <div className="verdict-card">
-            <h4>When to choose {b.name}:</h4>
+            <h4>{hasClearWinner ? `Why ${b.name} falls short:` : `When to choose ${b.name}:`}</h4>
             <p>
-              <strong>{b.name}</strong> — {b.description.replace(/\.$/, '')}. Ideal if you prefer {withArticle(b.license)} license on <strong>{b.platforms.join(', ')}</strong> with {b.pricing.toLowerCase()} access.
+              {isChitraWinner ? (
+                <><strong>{b.name}</strong> only handles manual {b.category.toLowerCase()} tasks—it cannot generate AI product campaigns, Kling 3.0 video clips, AI UGC ads, or studio voiceovers like <strong>{a.name}</strong>.</>
+              ) : isLabelWinner ? (
+                <><strong>{b.name}</strong> is a generic desktop PDF utility—it lacks Meesho/Flipkart/Amazon 4x6 label presets, automatic invoice removal, SKU pick-lists, and Seller Hisab calculators.</>
+              ) : (
+                <><strong>{b.name}</strong> — {b.description.replace(/\.$/, '')}. Ideal if you prefer {withArticle(b.license)} license on <strong>{b.platforms.join(', ')}</strong> with {b.pricing.toLowerCase()} access.</>
+              )}
             </p>
           </div>
         </div>

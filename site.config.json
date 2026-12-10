@@ -3,6 +3,26 @@
   "repository": "https://github.com/Parth2149/mainproject",
   "comparisons": [
     [
+      "chitra-studio",
+      "photopea"
+    ],
+    [
+      "chitra-studio",
+      "gimp"
+    ],
+    [
+      "chitra-studio",
+      "kdenlive"
+    ],
+    [
+      "chitra-studio",
+      "davinci-resolve"
+    ],
+    [
+      "labelcropper",
+      "pdf24-creator"
+    ],
+    [
       "ghidra",
       "ida-free"
     ],
@@ -145,14 +165,6 @@
     [
       "gimp",
       "photopea"
-    ],
-    [
-      "chitra-studio",
-      "photopea"
-    ],
-    [
-      "labelcropper",
-      "pdf24-creator"
     ],
     [
       "krita",
