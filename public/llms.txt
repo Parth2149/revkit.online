@@ -6,7 +6,7 @@
 
 - [Disassemblers & Decompilers](https://revkit.online/category/disassemblers-decompilers/): Decompilation of x86, x64, ARM, MIPS, and WebAssembly binaries (Ghidra, IDA Free, Binary Ninja, Cutter, RetDec).
 - [Network](https://revkit.online/category/network/): Packet sniffing, protocol decoding, and API reverse engineering (Wireshark, Burp Suite, mitmproxy).
-- [Software](https://revkit.online/category/software/): Free open-source alternatives to Adobe Creative Cloud, 1Password, Postman, and commercial software (Blender, GIMP, Krita, Bitwarden, Bruno, Penpot, Ollama).
+- [Software](https://revkit.online/category/software/): Free open-source and web alternatives to Adobe Creative Cloud, 1Password, Postman, and commercial software (Chitra Studio, LabelCropper, Blender, GIMP, Krita, Bitwarden, Bruno, Penpot, Ollama).
 - [Debuggers](https://revkit.online/category/debuggers/): Dynamic analysis, breakpoint engines, register inspection, and memory tracing (x64dbg, GDB, WinDbg, ScyllaHide, OllyDbg).
 - [Android](https://revkit.online/category/android/): Dalvik bytecode analysis, APK extraction, dynamic instrumentation (JADX, APKTool, Frida, MobSF).
 - [Analysis Utilities](https://revkit.online/category/analysis-utilities/): Capability detection, memory inspection, file unpacking, and PE/ELF headers (capa, PE-sieve, Detect It Easy, UPX, 7-Zip, DWARF Explorer).

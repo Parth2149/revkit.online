@@ -1,7 +1,43 @@
 {
   "site": "revkit.online",
-  "generated": "2026-11-16",
+  "generated": "2026-12-10",
   "tools": [
+    {
+      "name": "Chitra Studio",
+      "category": "Software",
+      "url": "https://chitrastudio.ai/",
+      "license": "Commercial",
+      "pricing": "Freemium",
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "description": "Generates AI campaign images, cinematic video, voiceovers, music, sound effects, and auto captions in one browser workspace.",
+      "tag": "Adobe Firefly Replacement",
+      "replaces": "Adobe Firefly / Midjourney / Runway",
+      "formats": "PNG, JPEG, WebP, MP4, WAV, MP3, and SRT/VTT captions",
+      "has_mcp": true,
+      "has_cli": false
+    },
+    {
+      "name": "LabelCropper",
+      "category": "Software",
+      "url": "https://lablecropper.com/",
+      "license": "Freeware",
+      "pricing": "Free",
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "description": "Crops Meesho, Flipkart, Amazon & Snapdeal shipping labels to 4x6 thermal format, removes invoices, and edits PDFs free in-browser.",
+      "tag": "Adobe Acrobat Replacement",
+      "replaces": "Adobe Acrobat / Paid Label Croppers",
+      "formats": "PDF, 4x6 Thermal Labels (Meesho, Flipkart, Amazon, Snapdeal), and XLSX/CSV",
+      "has_mcp": false,
+      "has_cli": false
+    },
     {
       "name": "Ghidra",
       "category": "Disassemblers & Decompilers",

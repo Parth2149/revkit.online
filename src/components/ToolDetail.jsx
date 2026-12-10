@@ -162,7 +162,13 @@ export default function ToolDetail({ tool }) {
           </div>
           <ul className="feature-list" style={{ marginTop: '1.25rem' }}>
             <li>{tool.description}</li>
-            {brand && <li>Direct open-source replacement for {tool.replaces || brand} with full data sovereignty and zero vendor lock-in.</li>}
+            {brand && (
+              <li>
+                {['Commercial', 'Freeware', 'Proprietary', 'Closed Source'].includes(tool.license)
+                  ? `Direct alternative to ${tool.replaces || brand} accessible across ${platforms}.`
+                  : `Direct open-source replacement for ${tool.replaces || brand} with full data sovereignty and zero vendor lock-in.`}
+              </li>
+            )}
             {specs.isRE ? (
               <>
                 <li>Supported CPU architectures: {specs.architectures}.</li>
@@ -176,7 +182,11 @@ export default function ToolDetail({ tool }) {
               </>
             )}
             <li>Native cross-platform execution on {platforms}.</li>
-            <li>Fully verifiable open-source codebase licensed under {tool.license}.</li>
+            <li>
+              {['Commercial', 'Freeware', 'Proprietary', 'Closed Source'].includes(tool.license)
+                ? `Distributed under ${tool.license} license (${tool.pricing} tier).`
+                : `Fully verifiable open-source codebase licensed under ${tool.license}.`}
+            </li>
           </ul>
         </div>
 

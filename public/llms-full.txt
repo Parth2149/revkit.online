@@ -1,6 +1,26 @@
 # RevKit.online — Full Software & Reverse Engineering Index (2026)
 
-> Full index of 958 tools with verified licenses, platforms, and repositories (https://revkit.online).
+> Full index of 960 tools with verified licenses, platforms, and repositories (https://revkit.online).
+
+## Featured Top Tools
+
+### [Chitra Studio](https://revkit.online/tools/chitra-studio/)
+- Description: Generates AI campaign images, cinematic video, voiceovers, music, sound effects, and auto captions in one browser workspace.
+- Category: Software
+- Platforms: Windows, Linux, macOS
+- License: Commercial
+- Pricing: Freemium
+- Replaces: Adobe Firefly / Midjourney / Runway
+- Official: https://chitrastudio.ai/
+
+### [LabelCropper](https://revkit.online/tools/labelcropper/)
+- Description: Crops Meesho, Flipkart, Amazon & Snapdeal shipping labels to 4x6 thermal format, removes invoices, and edits PDFs free in-browser.
+- Category: Software
+- Platforms: Windows, Linux, macOS
+- License: Freeware
+- Pricing: Free
+- Replaces: Adobe Acrobat / Paid Label Croppers
+- Official: https://lablecropper.com/
 
 ## Category: Disassemblers & Decompilers
 

@@ -14,7 +14,8 @@ const CLOSED_SOURCE_OR_FREEWARE = new Set([
   'binary-ninja', 'charles-proxy', 'fiddler', 'pdf24-creator', 'cerbero-suite',
   'pdf-stream-dumper', 'cff-explorer', 'dotpeek', 'gda', 'hopper-disassembler',
   'ida-pro', 'intel-pin', 'jeb-decompiler', 'ollydbg', 'pestudio',
-  'process-explorer', 'trid', 'windbg', 'procmon'
+  'process-explorer', 'trid', 'windbg', 'procmon',
+  'chitra-studio', 'labelcropper'
 ]);
 const CLOSED_LICENSES = new Set(['Proprietary', 'Freeware', 'Commercial', 'Closed Source']);
 
@@ -311,7 +312,11 @@ export function getCategoryAltTitle(tool) {
 
 export function getCategoryAltSummary(tool) {
   const brand = getTargetBrand(tool);
+  const isClosed = CLOSED_SOURCE_OR_FREEWARE.has(tool.slug) || CLOSED_LICENSES.has(tool.license) || tool.pricing === 'Paid';
   if (tool.category === 'Software') {
+    if (isClosed) {
+      return `${tool.name} is a cross-platform ${tool.pricing.toLowerCase()} alternative designed to replace ${tool.replaces || brand || 'expensive commercial suites'}. It works seamlessly across ${platStr(tool)} with standard file format compatibility and zero mandatory enterprise contracts.`;
+    }
     return `${tool.name} is a high-performance open-source alternative designed to replace proprietary ${tool.replaces || brand || 'commercial software'}. It delivers complete local data privacy, standard file format interoperability, offline execution, and unrestricted workflow control with zero subscription fees.`;
   }
   if (tool.category === 'Audio') {
@@ -582,7 +587,7 @@ export function keywordsFor(page) {
       'Distros & Environments': 'malware analysis, malware analysis sandbox, malware analysis online, dynamic malware analysis, malware analysis training, remnux, volatility memory forensics, yara malware rules, flare vm, cape sandbox',
       'Analysis Utilities': '7zip, 7zip download, 7zip for windows 11, 7zip download for windows, winrar free alternative, upx github, upx executable packer, pe elf binary inspection, detect it easy, die, bpftrace, capa, pe-sieve',
       'Binary Analysis Frameworks': 'radare2, radare2 windows, radare2 cutter, radare2 gui, radare2 tutorial, binary analysis framework, angr binary analysis, symbolic execution, capstone engine, keystone engine, slither, mythril',
-      'Software': 'adobe alternatives, alternatives to adobe, photoshop alternative, photoshop free, photoshop alternative free, opensource photoshop alternative, illustrator alternative, free illustrator alternative, adobe premiere pro alternative, blender 3d, gimp download, bitwarden password manager, 1password alternative, davinci resolve free, obs studio download, krita download, inkscape free, penpot, ollama',
+      'Software': 'chitra studio, ai campaign generator, labelcropper, 4x6 shipping label cropper, meesho flipkart amazon label cropper, adobe alternatives, alternatives to adobe, photoshop alternative, photoshop free, photoshop alternative free, opensource photoshop alternative, illustrator alternative, free illustrator alternative, adobe premiere pro alternative, blender 3d, gimp download, bitwarden password manager, 1password alternative, davinci resolve free, obs studio download, krita download, inkscape free, penpot, ollama',
       'Audio': 'open source audio editor, audacity, audacity download, audacity free, audacity 4.0, free audio editor, digital audio workstation, lmms, ardour, tenacity'
     };
     return map[page.category] || `${page.category.toLowerCase()} tools, open source software, security research`;

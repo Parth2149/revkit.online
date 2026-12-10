@@ -116,7 +116,7 @@ assert.ok(robotsTxt.includes('Allow: /llms.txt'), 'robots.txt missing Allow: /ll
 
 const llmsTxt = await readFile(path.join(root, 'llms.txt'), 'utf8');
 assert.ok(llmsTxt.includes('# RevKit.online'), 'llms.txt missing valid title');
-assert.ok(home.includes('<b>958</b> curated tools'), 'Home page tool count must be exactly 958');
+assert.ok(home.includes(`<b>${seed.tools.filter(t=>t.category!=='Comparisons').length}</b> curated tools`), 'Home page tool count must match dataset');
 
 console.log(`PASS: ${pages.length} HTML pages; internal links, unique SEO metadata, canonical URLs, schema graphs, breadcrumbs, three alternatives, sitemap, social image, and page budgets (220KB full directory; 100KB other pages).`);
 console.log(`PASS: Security & Zero-Leak Audit — 0 source maps, 0 secret tokens, strict headers & IndexNow verified.`);
