@@ -560,7 +560,7 @@ export function toolPageDescription(tool) {
   return best;
 }
 
-export const defaultKeywords = 'reverse engineering tools, open source alternatives, free decompiler, github reverse engineering, ai reverse engineering, github alternatives, open source chatgpt alternatives, opencode, open source software directory, ghidra, x64dbg, wireshark, cheat engine, jadx, dnspy, radare2, binwalk, audacity, gimp, blender, static analysis, dynamic analysis';
+export const defaultKeywords = 'reverse engineering tools, open source alternatives, free decompiler, github reverse engineering, ai reverse engineering, github alternatives, open source chatgpt alternatives, opencode, open source software directory, ghidra, x64dbg, wireshark, cheat engine, jadx, dnspy, radare2, binwalk, audacity, gimp, blender, static analysis, dynamic analysis, free photoshop alternative, free premiere pro alternative, free notion alternative, free microsoft office alternative, free ida pro alternative, self hosted alternatives, free ai video generator, ai ugc ad generator, 4x6 shipping label cropper, best open source software 2026, free developer tools, github trending tools';
 
 export function keywordsFor(page) {
   if (page.kind === 'tool' && page.tool) {
@@ -579,19 +579,19 @@ export function keywordsFor(page) {
   }
   if (page.category) {
     const map = {
-      'Disassemblers & Decompilers': 'ghidra, ghidra decompiler, download ghidra, github ghidra, decompiler, online decompiler, disassembler, ida pro free, ida pro price, ida pro 9.5, hex-rays decompiler, hopper disassembler, binary ninja decompiler, x86 decompiler, arm decompiler',
-      'Debuggers': 'debugger, what is a debugger, python debugger, gdb, online gdb, gdb compiler, x64dbg, x64dbg download, x64dbg tutorial, ollydbg 64 bit, ollydbg 1.10, ollydbg plugins, microsoft windbg, windbg download, windbg preview, dynamic binary analysis',
-      'Android': 'jadx, jadx github, jadx decompiler, jadx gui, apk decompiler, android apk decompiler, apk decompiler online, decompile apk, dex decompiler, apktool, apktool android, apktool download, apktool github, frida android, mobsf',
-      '.NET': 'dnspy, dnspyex, dnspy download github, how to use dnspy, ilspy, ilspy download, ilspycmd, .net decompiler, c# decompiler, de4dot, dotnet deobfuscator',
-      'Java': 'java decompiler, best java decompiler, download java decompiler, class to java decompiler, java decompiler gui, bytecode viewer, dex2jar, cfr decompiler',
-      'Network': 'wireshark, wireshark download, wireshark download for windows 11, wireshark filter, wireshark github, tshark, packet sniffer, network packet sniffer, packet sniffer free, burp suite, portswigger burp suite, burp suite community, mitmproxy',
-      'Game RE': 'cheat engine, download cheat engine, cheat engine table, cheat table, mod engine, cheat engine pc, game reverse engineering tools, memory scanner, reclassex',
-      'Firmware & Embedded': 'firmware analysis, binwalk, binwalk extract, binwalk windows, binwalk command, uefi analysis, iot reverse engineering, uefitool, firmae',
-      'Distros & Environments': 'malware analysis, malware analysis sandbox, malware analysis online, dynamic malware analysis, malware analysis training, remnux, volatility memory forensics, yara malware rules, flare vm, cape sandbox',
-      'Analysis Utilities': '7zip, 7zip download, 7zip for windows 11, 7zip download for windows, winrar free alternative, upx github, upx executable packer, pe elf binary inspection, detect it easy, die, bpftrace, capa, pe-sieve',
-      'Binary Analysis Frameworks': 'radare2, radare2 windows, radare2 cutter, radare2 gui, radare2 tutorial, binary analysis framework, angr binary analysis, symbolic execution, capstone engine, keystone engine, slither, mythril',
-      'Software': 'chitra studio, ai campaign generator, labelcropper, 4x6 shipping label cropper, meesho flipkart amazon label cropper, adobe alternatives, alternatives to adobe, photoshop alternative, photoshop free, photoshop alternative free, opensource photoshop alternative, illustrator alternative, free illustrator alternative, adobe premiere pro alternative, blender 3d, gimp download, bitwarden password manager, 1password alternative, davinci resolve free, obs studio download, krita download, inkscape free, penpot, ollama',
-      'Audio': 'open source audio editor, audacity, audacity download, audacity free, audacity 4.0, free audio editor, digital audio workstation, lmms, ardour, tenacity'
+      'Disassemblers & Decompilers': 'ghidra, ghidra decompiler, download ghidra, github ghidra, decompiler, online decompiler, disassembler, ida pro free, ida pro price, ida pro 9.5, hex-rays decompiler, hopper disassembler, binary ninja decompiler, x86 decompiler, arm decompiler, free ida pro alternative, decompile exe to c, arm64 disassembler, cutter decompiler, reverse engineering tools',
+      'Debuggers': 'debugger, what is a debugger, python debugger, gdb, online gdb, gdb compiler, x64dbg, x64dbg download, x64dbg tutorial, ollydbg 64 bit, ollydbg 1.10, ollydbg plugins, microsoft windbg, windbg download, windbg preview, dynamic binary analysis, pwndbg, gef, lldb debugger, windows kernel debugger',
+      'Android': 'jadx, jadx github, jadx decompiler, jadx gui, apk decompiler, android apk decompiler, apk decompiler online, decompile apk, dex decompiler, apktool, apktool android, apktool download, apktool github, frida android, mobsf, apk to java online, frida ssl pinning bypass, smali disassembler, android reverse engineering 2026',
+      '.NET': 'dnspy, dnspyex, dnspy download github, how to use dnspy, ilspy, ilspy download, ilspycmd, .net decompiler, c# decompiler, de4dot, dotnet deobfuscator, il disassembly, unity c# reverse engineering',
+      'Java': 'java decompiler, best java decompiler, download java decompiler, class to java decompiler, java decompiler gui, bytecode viewer, dex2jar, cfr decompiler, fernflower decompiler, jar decompiler online',
+      'Network': 'wireshark, wireshark download, wireshark download for windows 11, wireshark filter, wireshark github, tshark, packet sniffer, network packet sniffer, packet sniffer free, burp suite, portswigger burp suite, burp suite community, mitmproxy, free postman alternative, bruno api client, hoppscotch, http traffic interceptor',
+      'Game RE': 'cheat engine, download cheat engine, cheat engine table, cheat table, mod engine, cheat engine pc, game reverse engineering tools, memory scanner, reclassex, reclass net, ue4ss, il2cpp dumper',
+      'Firmware & Embedded': 'firmware analysis, binwalk, binwalk extract, binwalk windows, binwalk command, uefi analysis, iot reverse engineering, uefitool, firmae, router firmware extraction, jtag reverse engineering',
+      'Distros & Environments': 'malware analysis, malware analysis sandbox, malware analysis online, dynamic malware analysis, malware analysis training, remnux, volatility memory forensics, yara malware rules, flare vm, cape sandbox, cuckoo sandbox alternative, memory dump analysis',
+      'Analysis Utilities': '7zip, 7zip download, 7zip for windows 11, 7zip download for windows, winrar free alternative, upx github, upx executable packer, pe elf binary inspection, detect it easy, die, bpftrace, capa, pe-sieve, pe-bear, pestudio',
+      'Binary Analysis Frameworks': 'radare2, radare2 windows, radare2 cutter, radare2 gui, radare2 tutorial, binary analysis framework, angr binary analysis, symbolic execution, capstone engine, keystone engine, slither, mythril, smart contract static analysis, rizin',
+      'Software': 'chitra studio, ai campaign generator, labelcropper, 4x6 shipping label cropper, meesho flipkart amazon label cropper, adobe alternatives, alternatives to adobe, photoshop alternative, photoshop free, photoshop alternative free, opensource photoshop alternative, illustrator alternative, free illustrator alternative, adobe premiere pro alternative, blender 3d, gimp download, bitwarden password manager, 1password alternative, davinci resolve free, obs studio download, krita download, inkscape free, penpot, ollama, free notion alternative, appflowy, docmost, libreoffice download, free microsoft office alternative, stirling pdf, n8n workflow automation, activepieces, plane jira alternative, capcut alternative',
+      'Audio': 'open source audio editor, audacity, audacity download, audacity free, audacity 4.0, free audio editor, digital audio workstation, lmms, ardour, tenacity, free fl studio alternative, open source daw 2026'
     };
     return map[page.category] || `${page.category.toLowerCase()} tools, open source software, security research`;
   }
@@ -769,8 +769,8 @@ export const pages = [
   {
     route: '/',
     kind: 'directory',
-    title: 'Top Reverse Engineering Tools & Open Source Software (2026)',
-    description: 'Explore the curated directory of reverse engineering tools, free decompilers, debuggers, binary analysis suites, and open-source GitHub alternatives in 2026.'
+    title: 'Top Reverse Engineering Tools & Open Source Alternatives (2026)',
+    description: 'Discover 960+ free reverse engineering tools, decompilers, debuggers, AI creative studios & open-source alternatives to Adobe, IDA Pro, Notion & Office (2026).'
   },
   {
     route: '/categories/',
@@ -969,7 +969,7 @@ export function schemaFor(page) {
       license: tool.license,
       url: tool.url || url,
       softwareVersion: tool.release || '2026.1',
-      dateModified: tool.lastCommit || '2026-11-23',
+      dateModified: tool.lastCommit || '2026-12-11',
       mainEntityOfPage: { '@id': url + '#webpage' },
       ...(tool.github ? { sameAs: tool.github, codeRepository: tool.github } : {}),
       ...(tool.stars ? {

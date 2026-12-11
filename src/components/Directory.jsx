@@ -12,7 +12,7 @@ export default function Directory({ category }) {
 
   return <>
     <section className="hero">
-      <div className="hero-kicker">A curious mind deserves a great toolkit</div>
+      <div className="hero-kicker">December 2026 Update · Global 196-Country Directory</div>
       <h1>
         {isSoftware ? (
           <>Best Free Open Source <br/><span className="text-gradient">Software Alternatives (2026).</span></>
@@ -27,6 +27,18 @@ export default function Directory({ category }) {
       <p>{category ? categoryDescriptions[category] : <>Explore the curated directory of reverse engineering tools, open source alternatives, free decompilers, debuggers, and GitHub software in 2026.</>}</p>
       <div className="hero-stats"><span><b>{list.length}</b> curated tools</span><span><b>{category ? `1 of ${categories.length}` : categories.length}</b> {category ? 'category' : 'categories'}</span><span><b>One place.</b> More possibilities.</span></div>
       <div className="hero-category-links" aria-label="Popular categories">{['Disassemblers & Decompilers', 'Debuggers', 'Android', '.NET', 'Software', 'Binary Analysis Frameworks'].map(name => <a key={name} href={href(`/category/${slug(name)}/`)}>{name} ↗</a>)}</div>
+      {!category && (
+        <div className="hero-hubs" aria-label="Trending alternatives and top tools">
+          <span className="hero-hubs-lbl">Trending Hubs:</span>
+          <a href={href('/tools/chitra-studio/')}>Chitra Studio</a>
+          <a href={href('/tools/labelcropper/')}>LabelCropper</a>
+          <a href={href('/alternatives/photoshop/')}>Photoshop Alt</a>
+          <a href={href('/alternatives/ida-pro/')}>IDA Pro Alt</a>
+          <a href={href('/alternatives/postman/')}>Postman Alt</a>
+          <a href={href('/alternatives/notion/')}>Notion Alt</a>
+          <a href={href('/alternatives/premiere/')}>Premiere Alt</a>
+        </div>
+      )}
     </section>
 
     {isSoftware && <SavingsCalculator defaultSelected={['adobe', 'postman', 'notion', 'figma']} />}
