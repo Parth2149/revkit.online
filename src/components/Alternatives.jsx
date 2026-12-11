@@ -45,16 +45,17 @@ export default function Alternatives({ target }) {
   }
 
   // Detail view for a specific proprietary software replacement hub
+  const dispName = target.displayName || target.name;
   return (
     <>
       <section className="page-intro">
-        <div className="eyebrow">OPEN SOURCE REPLACEMENTS · {target.category.toUpperCase()}</div>
+        <div className="eyebrow">FREE &amp; OPEN SOURCE ALTERNATIVES · {target.category.toUpperCase()}</div>
         <h1>
-          Best Free Open Source <br />
-          <span className="text-gradient">{target.name} Alternatives (2026)</span>
+          Best Free {dispName} <br />
+          <span className="text-gradient">Alternatives (2026)</span>
         </h1>
         <p className="lead">
-          Looking for a free, open-source replacement for <strong>{target.name}</strong>? Compare {target.tools.length} verified alternatives that run natively on {target.platforms} with zero subscription fees and full offline privacy.
+          Looking for the best free alternative to <strong>{dispName}</strong>? Compare {target.tools.length} verified tools on {target.platforms} with zero mandatory enterprise subscriptions.
         </p>
 
         {/* Cost Savings Banner */}

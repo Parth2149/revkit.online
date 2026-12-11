@@ -83,7 +83,7 @@ export const licenses = [...new Set(tools.map(tool => tool.license))].sort();
 export const prices = [...new Set(tools.map(tool => tool.pricing))];
 
 export const categoryTitles = {
-  'Disassemblers & Decompilers': 'Best Decompilers & Disassemblers (2026) — Ghidra, IDA Free & Binary Ninja',
+  'Disassemblers & Decompilers': 'Best IDA Pro Alternatives & Decompilers (2026) — Ghidra & Binary Ninja',
   'Debuggers': 'Best Reverse Engineering Debuggers (2026) — x64dbg, GDB & WinDbg',
   'Android': 'Best Android Reverse Engineering Tools (2026) — JADX, APKTool & Frida',
   '.NET': 'Best .NET Decompilers & C# RE Tools (2026) — dnSpyEx & ILSpy',
@@ -94,7 +94,7 @@ export const categoryTitles = {
   'Distros & Environments': 'Best Malware Analysis Distros & Sandboxes (2026) — FLARE VM & REMnux',
   'Java': 'Best Java Decompilers & Bytecode Tools (2026) — Bytecode Viewer & CFR',
   'Game RE': 'Best Game Reverse Engineering Tools (2026) — Cheat Engine & Memory Scanners',
-  'Software': 'Best Free Open Source Software Alternatives (2026) — Desktop & Creative Apps',
+  'Software': 'Best Free Open Source Software Alternatives (2026) — Canva, Figma, Notion & Office',
   'Audio': 'Best Free Open Source Audio Editors & DAWs (2026) — Sound Design & Recording'
 };
 
@@ -103,27 +103,76 @@ export const categoryDescriptions = {
   'Debuggers': 'Top debuggers & dynamic binary analysis tools: x64dbg, GDB, WinDbg, OllyDbg 64-bit, and Python debuggers for memory inspection and vulnerability research.',
   'Android': 'Top Android APK decompilers, DEX disassemblers, Dalvik bytecode inspection, and dynamic instrumentation tools (JADX, APKTool, Frida Android, MobSF).',
   '.NET': 'Top open-source .NET decompilers, C# assembly editors, and deobfuscation utilities: dnSpyEx, ILSpy, and de4dot for managed binary analysis.',
-  'Analysis Utilities': 'Essential binary analysis utilities: 7-Zip file extraction, Detect It Easy (DiE) packer detection, UPX executable unpacking, and PE/ELF inspectors.',
+  'Analysis Utilities': 'Essential binary analysis utilities: 7-Zip (WinRAR alternative), Detect It Easy (DiE) packer detection, UPX executable unpacking, and PE/ELF inspectors.',
   'Binary Analysis Frameworks': 'Leading binary analysis frameworks for symbolic execution, intermediate representations (IR), disassembly, and automated analysis (Radare2, Angr, Capstone).',
   'Firmware & Embedded': 'Top firmware reverse engineering tools: Binwalk ROM extraction, UEFITool, FirmAE IoT emulation, and embedded hardware analysis utilities.',
   'Network': 'Top network packet sniffers, traffic interceptors, and API reverse engineering tools: Wireshark, Burp Suite Community, and mitmproxy.',
   'Distros & Environments': 'Top dedicated reverse engineering and malware analysis operating systems: FLARE VM, REMnux, Volatility memory forensics, and YARA rule sandboxes.',
   'Java': 'Top Java decompilers and bytecode inspection tools: Bytecode Viewer, CFR, Fernflower, and Procyon for decompiling compiled JAR and class files.',
   'Game RE': 'Top game reverse engineering tools, memory scanners, cheat engine tables, runtime struct inspection, and memory debuggers for research.',
-  'Software': 'Top free open-source alternatives to Adobe Creative Cloud, Microsoft 365, Postman, 1Password, and commercial software: Blender, GIMP, Krita, and Bitwarden.',
+  'Software': 'Top free open-source & web alternatives to Canva, Figma, Adobe Creative Cloud, CapCut, Midjourney, Runway, Notion, Microsoft 365 (Excel), Acrobat, Postman, TeamViewer & 1Password.',
   'Audio': 'Top free open-source audio editors, digital audio workstations, and Audacity alternatives for multi-track sound recording, editing, and mixing.'
 };
 
 export const metaDescription = text => text.length <= 160 ? text : text.slice(0, 157).replace(/\s+\S*$/, '') + '…';
 
+const BRAND_ALIASES = {
+  'adobe photoshop': 'Photoshop',
+  'photoshop object selection': 'Photoshop',
+  'photoshop generative fill': 'Photoshop',
+  'photoshop gif export': 'Photoshop',
+  'adobe premiere pro': 'Premiere',
+  'adobe premiere': 'Premiere',
+  'premiere elements': 'Premiere',
+  'adobe illustrator': 'Illustrator',
+  'adobe illustrator live trace': 'Illustrator',
+  'adobe acrobat': 'Acrobat',
+  'adobe acrobat pro': 'Acrobat',
+  'adobe acrobat dc': 'Acrobat',
+  'adobe acrobat reader': 'Acrobat',
+  'adobe acrobat page sorter': 'Acrobat',
+  'chatgpt plus': 'ChatGPT',
+  'chatgpt plus for private documents': 'ChatGPT',
+  'chatgpt desktop': 'ChatGPT',
+  'postman grpc': 'Postman',
+  'ida pro on macos': 'IDA Pro',
+  'canva pro': 'Canva',
+  'canva magic eraser': 'Canva',
+  'canva design engine': 'Canva',
+  'canva suite': 'Canva',
+  'canva graphics': 'Canva',
+  'microsoft 365': 'Office',
+  'microsoft office': 'Office',
+  'microsoft excel': 'Excel',
+  'atlassian confluence': 'Confluence'
+};
+
+function normalizeBrand(raw) {
+  if (!raw) return null;
+  let b = raw.replace(/ Replacement$/i, '').replace(/ Conversational$/i, '').replace(/ \(.*\)$/, '').trim();
+  if (!b) return null;
+  return BRAND_ALIASES[b.toLowerCase()] || b;
+}
+
 export function getTargetBrand(tool) {
   if (tool.tag && tool.tag.endsWith(' Replacement')) {
-    return tool.tag.replace(' Replacement', '').trim();
+    return normalizeBrand(tool.tag);
   }
   if (!tool.replaces) return null;
-  let brand = tool.replaces.split('/')[0].split('(')[0].trim();
-  brand = brand.replace(/ Conversational$/, '').replace(/ \(.*\)$/, '').trim();
-  return brand;
+  return normalizeBrand(tool.replaces.split('/')[0]);
+}
+
+export function getAllTargetBrands(tool) {
+  const brands = new Set();
+  const primary = getTargetBrand(tool);
+  if (primary) brands.add(primary);
+  if (tool.replaces) {
+    for (const part of tool.replaces.split('/')) {
+      const b = normalizeBrand(part);
+      if (b) brands.add(b);
+    }
+  }
+  return [...brands];
 }
 
 export const catRoles = {
@@ -499,16 +548,16 @@ export function toolTitle(tool) {
   const candidates = [];
   if (brand) {
     candidates.push(
+      `${tool.name} — Free ${brand} Alternative (2026)`,
       `${tool.name} — Free ${brand} Alternative (${plat})`,
-      `${tool.name} — ${brand} Alternative (${plat})`,
+      `${tool.name} — ${brand} Alternative (2026)`,
       `${tool.name} — Free ${brand} Alternative`,
       `${tool.name} — ${brand} Alternative`,
-      `${tool.name} — ${shortRole} (${plat})`,
       `${tool.name} — ${shortRole}`
     );
   } else {
     candidates.push(
-      `${tool.name} — ${role} (${plat})`,
+      `${tool.name} — ${role} (2026)`,
       `${tool.name} — ${shortRole} (${plat})`,
       `${tool.name} — ${role}`,
       `${tool.name} — ${shortRole}`
@@ -516,7 +565,7 @@ export function toolTitle(tool) {
   }
 
   for (const c of candidates) {
-    if (c.length + 9 <= 60) return c;
+    if (c.length + 9 <= 65) return c;
   }
   return candidates[candidates.length - 1];
 }
@@ -527,28 +576,27 @@ export function toolPageDescription(tool) {
   const plat = platStr(tool);
   const catKw = catKeywords[tool.category] || 'reverse engineering tool';
   const lic = tool.license;
+  const isClosed = CLOSED_SOURCE_OR_FREEWARE.has(tool.slug) || CLOSED_LICENSES.has(tool.license) || tool.pricing === 'Paid';
 
   const candidates = [];
   if (brand) {
     candidates.push(
-      `Download ${tool.name}: free open-source ${brand} alternative and ${catKw} for ${plat}. ${lic} licensed with zero subscription fees.`,
-      `Download ${tool.name}: the free ${brand} alternative & ${catKw} for ${plat}. Free open-source ${lic} software with zero fees.`,
-      `${tool.name} is a free open-source ${brand} alternative & ${catKw} for ${plat}. Verified ${lic} license with zero fees.`,
-      `Get ${tool.name}: free open-source ${brand} alternative & ${catKw} on ${plat}. ${lic} licensed with zero subscription fees.`,
-      `${tool.name} is a free open-source ${brand} replacement and ${catKw} for ${plat}. ${lic} licensed with full offline privacy.`
+      `Download ${tool.name}: best free ${brand} replacement & ${isClosed ? '' : 'open-source '}${catKw} for ${plat} (2026). ${lic} licensed.`,
+      `Download ${tool.name}: free ${brand} alternative & ${catKw} for ${plat} (2026). ${lic} licensed with zero fees.`,
+      `${tool.name} is a free ${brand} alternative & ${catKw} for ${plat} (2026). Verified ${lic} license.`,
+      `Get ${tool.name}: free ${brand} alternative & ${catKw} on ${plat}. ${lic} licensed with zero subscription fees.`
     );
   } else {
     candidates.push(
-      `Download ${tool.name}: open-source ${catKw} for ${plat}. ${tool.pricing} under ${lic} license for analysis and research.`,
-      `${tool.name} is an open-source ${catKw} for ${plat}. Published under ${lic} license: ${tool.description}`,
-      `Download ${tool.name}, the open-source ${catKw} for ${plat}. Free ${lic} software for inspection and development.`,
-      `${tool.name} is an open-source ${catKw} for ${plat}. ${lic} licensed, free to download with full source code on GitHub.`,
-      `Explore ${tool.name}: open-source ${catKw} for ${plat}. ${tool.pricing} under ${lic} license with complete privacy and control.`
+      `Download ${tool.name}: ${isClosed ? '' : 'open-source '}${catKw} for ${plat} (2026). ${tool.pricing} under ${lic} license.`,
+      `${tool.name} is ${isClosed ? 'a' : 'an open-source'} ${catKw} for ${plat}. Published under ${lic} license: ${tool.description}`,
+      `Download ${tool.name}, the ${catKw} for ${plat} (2026). ${tool.pricing} ${lic} software for analysis and development.`,
+      `Explore ${tool.name}: ${catKw} for ${plat}. ${tool.pricing} under ${lic} license with complete privacy and control.`
     );
   }
 
   for (const c of candidates) {
-    if (c.length >= 135 && c.length <= 155) return c;
+    if (c.length >= 125 && c.length <= 155) return c;
   }
   for (const c of candidates) {
     if (c.length <= 155) return c;
@@ -560,19 +608,25 @@ export function toolPageDescription(tool) {
   return best;
 }
 
-export const defaultKeywords = 'reverse engineering tools, open source alternatives, free decompiler, github reverse engineering, ai reverse engineering, github alternatives, open source chatgpt alternatives, opencode, open source software directory, ghidra, x64dbg, wireshark, cheat engine, jadx, dnspy, radare2, binwalk, audacity, gimp, blender, static analysis, dynamic analysis, free photoshop alternative, free premiere pro alternative, free notion alternative, free microsoft office alternative, free ida pro alternative, self hosted alternatives, free ai video generator, ai ugc ad generator, 4x6 shipping label cropper, best open source software 2026, free developer tools, github trending tools';
+export const defaultKeywords = 'reverse engineering tools, open source alternatives, free decompiler, github reverse engineering, ai reverse engineering, github alternatives, open source chatgpt alternatives, opencode, open source software directory, ghidra, x64dbg, wireshark, cheat engine, jadx, dnspy, radare2, binwalk, audacity, gimp, blender, static analysis, dynamic analysis, free photoshop alternative, free premiere pro alternative, free notion alternative, free microsoft office alternative, free ida pro alternative, self hosted alternatives, free ai video generator, ai ugc ad generator, 4x6 shipping label cropper, best open source software 2026, free developer tools, github trending tools, free canva alternative, free figma alternative, free capcut alternative, free excel alternative, free acrobat alternative, free teamviewer alternative, burp suite alternative';
 
 export function keywordsFor(page) {
   if (page.kind === 'tool' && page.tool) {
     if (page.tool.seo_keywords) return page.tool.seo_keywords;
     const t = page.tool;
-    const brand = getTargetBrand(t);
-    const brandKws = brand ? `, ${brand.toLowerCase()} replacement, ${brand.toLowerCase()} alternative, free ${brand.toLowerCase()} replacement, open source ${brand.toLowerCase()}` : '';
+    const isClosed = CLOSED_SOURCE_OR_FREEWARE.has(t.slug) || CLOSED_LICENSES.has(t.license) || t.pricing === 'Paid';
+    const allBrands = getAllTargetBrands(t);
+    const brandKws = allBrands.map(b => `${b.toLowerCase()} alternative, free ${b.toLowerCase()} alternative 2026, best ${b.toLowerCase()} replacement`).join(', ');
     const tagKws = t.tag ? `, ${t.tag.toLowerCase()}` : '';
-    return `${t.name}, download ${t.name}, ${t.name} github, ${t.name} alternative, ${t.name} open source, ${t.category.toLowerCase()} tools, ${t.platforms.join(', ').toLowerCase()}, ${t.license}${brandKws}${tagKws}`;
+    const ghKw = t.github ? `, ${t.name} github` : '';
+    const ossKw = isClosed ? '' : `, ${t.name} open source`;
+    return `${t.name}, ${t.name} download, download ${t.name}${ghKw}, ${t.name} alternative${ossKw}, ${t.category.toLowerCase()} tools, ${t.platforms.join(', ').toLowerCase()}, ${t.license}${brandKws ? ', ' + brandKws : ''}${tagKws}`;
   }
   if (page.kind === 'alternative' && page.target) {
-    return `${page.target.name.toLowerCase()} alternative, free ${page.target.name.toLowerCase()} alternative, open source ${page.target.name.toLowerCase()}, replace ${page.target.name.toLowerCase()}, best ${page.target.name.toLowerCase()} alternatives 2026, self hosted ${page.target.name.toLowerCase()}`;
+    const tName = (page.target.displayName || page.target.name).toLowerCase();
+    const shortName = page.target.name.toLowerCase();
+    const toolNames = page.target.tools.slice(0, 6).map(t => t.name.toLowerCase()).join(', ');
+    return `${tName} alternative, free ${tName} alternative 2026, best ${shortName} alternatives, open source ${shortName} replacement, replace ${shortName}, ${shortName} free alternative, ${toolNames}`;
   }
   if (page.kind === 'stack' && page.stack) {
     return `${page.stack.slug.replace(/-/g, ' ')}, ${page.stack.name.toLowerCase()}, open source toolchain, ${page.stack.tools.map(t => t.name.toLowerCase()).join(', ')}`;
@@ -590,7 +644,7 @@ export function keywordsFor(page) {
       'Distros & Environments': 'malware analysis, malware analysis sandbox, malware analysis online, dynamic malware analysis, malware analysis training, remnux, volatility memory forensics, yara malware rules, flare vm, cape sandbox, cuckoo sandbox alternative, memory dump analysis',
       'Analysis Utilities': '7zip, 7zip download, 7zip for windows 11, 7zip download for windows, winrar free alternative, upx github, upx executable packer, pe elf binary inspection, detect it easy, die, bpftrace, capa, pe-sieve, pe-bear, pestudio',
       'Binary Analysis Frameworks': 'radare2, radare2 windows, radare2 cutter, radare2 gui, radare2 tutorial, binary analysis framework, angr binary analysis, symbolic execution, capstone engine, keystone engine, slither, mythril, smart contract static analysis, rizin',
-      'Software': 'chitra studio, ai campaign generator, labelcropper, 4x6 shipping label cropper, meesho flipkart amazon label cropper, adobe alternatives, alternatives to adobe, photoshop alternative, photoshop free, photoshop alternative free, opensource photoshop alternative, illustrator alternative, free illustrator alternative, adobe premiere pro alternative, blender 3d, gimp download, bitwarden password manager, 1password alternative, davinci resolve free, obs studio download, krita download, inkscape free, penpot, ollama, free notion alternative, appflowy, docmost, libreoffice download, free microsoft office alternative, stirling pdf, n8n workflow automation, activepieces, plane jira alternative, capcut alternative',
+      'Software': 'chitra studio, ai campaign generator, labelcropper, 4x6 shipping label cropper, meesho flipkart amazon label cropper, canva alternative, free canva alternative, canva pro alternative, figma alternative, open source figma alternative, midjourney alternative, free midjourney alternative, runway alternative, excel alternative, free excel alternative, adobe acrobat alternative, free pdf editor, teamviewer alternative, rustdesk, adobe alternatives, alternatives to adobe, photoshop alternative, photoshop free, photoshop alternative free, opensource photoshop alternative, illustrator alternative, free illustrator alternative, adobe premiere pro alternative, blender 3d, gimp download, bitwarden password manager, 1password alternative, davinci resolve free, obs studio download, krita download, inkscape free, penpot, ollama, free notion alternative, appflowy, docmost, libreoffice download, free microsoft office alternative, stirling pdf, n8n workflow automation, activepieces, plane jira alternative, capcut alternative',
       'Audio': 'open source audio editor, audacity, audacity download, audacity free, audacity 4.0, free audio editor, digital audio workstation, lmms, ardour, tenacity, free fl studio alternative, open source daw 2026'
     };
     return map[page.category] || `${page.category.toLowerCase()} tools, open source software, security research`;
@@ -641,45 +695,83 @@ export function alternatives(tool) {
     .sort((a, b) => b.score - a.score).slice(0, 3).map(item => item.tool);
 }
 
-// Group tools into dedicated Alternative Hubs
+// Group tools into dedicated Alternative Hubs (supporting multi-brand indexing)
+const HUB_DISPLAY_NAMES = {
+  office: 'Microsoft Office & 365',
+  premiere: 'Adobe Premiere Pro',
+  photoshop: 'Adobe Photoshop',
+  acrobat: 'Adobe Acrobat',
+  illustrator: 'Adobe Illustrator',
+  canva: 'Canva Pro'
+};
 const rawHubs = {};
 for (const tool of tools) {
-  const brand = getTargetBrand(tool);
-  if (brand) {
+  const brands = getAllTargetBrands(tool);
+  for (const brand of brands) {
     const s = slug(brand);
+    if (!s) continue;
     if (!rawHubs[s]) {
-      const isCreative = ['Photoshop', 'Premiere', 'Illustrator', 'Lightroom', 'After Effects', 'InDesign', 'Maya', '3ds Max', 'Cinema 4D', 'Canva', 'Figma'].some(k => brand.includes(k));
+      const isCreative = ['Photoshop', 'Premiere', 'Illustrator', 'Lightroom', 'After Effects', 'InDesign', 'Maya', '3ds Max', 'Cinema 4D', 'Canva', 'Figma', 'Midjourney', 'Runway', 'CapCut'].some(k => brand.includes(k));
       const isSec = ['IDA', 'JEB', 'Burp', 'PEiD', 'WinDbg', '010 Editor', 'Peach Fuzzer'].some(k => brand.includes(k));
-      const isOffice = ['Office', 'Word', 'Excel', 'PowerPoint', '365', 'Notion', 'Slack', 'Trello', 'Evernote'].some(k => brand.includes(k));
+      const isOffice = ['Office', 'Word', 'Excel', 'PowerPoint', '365', 'Notion', 'Slack', 'Trello', 'Evernote', 'Acrobat'].some(k => brand.includes(k));
       const costUSD = isSec ? 1800 : isCreative ? 540 : isOffice ? 180 : 120;
       const costINR = Math.round(costUSD * 86);
 
       rawHubs[s] = {
         name: brand,
+        displayName: HUB_DISPLAY_NAMES[s] || brand,
         slug: s,
         category: tool.category,
         platforms: 'Windows, Mac & Linux',
         costUSD,
         costINR,
         tools: [],
-        faqs: [
-          {
-            question: `What is the best free open-source alternative to ${brand}?`,
-            answer: `The top open-source alternatives to ${brand} include ${tool.name}. These alternatives run natively with zero monthly subscription fees and complete data ownership.`
-          },
-          {
-            question: `Can I use ${brand} open-source alternatives commercially?`,
-            answer: `Yes. Tools licensed under MIT, Apache-2.0, BSD, and GPL allow commercial development, research, and production workflows.`
-          },
-          {
-            question: `How much can I save by replacing ${brand}?`,
-            answer: `Organizations and individual developers save approximately $${costUSD} (₹${costINR.toLocaleString('en-IN')}) per seat annually by eliminating commercial ${brand} licensing.`
-          }
-        ]
+        faqs: []
       };
     }
-    rawHubs[s].tools.push(tool);
+    if (!rawHubs[s].tools.some(existing => existing.slug === tool.slug)) {
+      rawHubs[s].tools.push(tool);
+    }
   }
+}
+
+for (const hub of Object.values(rawHubs)) {
+  // Majority-vote category so hubs like Canva use Software instead of first-tool category
+  const catCounts = {};
+  for (const t of hub.tools) catCounts[t.category] = (catCounts[t.category] || 0) + 1;
+  hub.category = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0][0];
+
+  // Prioritize flagship & highest-starred tools first
+  const prioritySlugs = new Set(['chitra-studio', 'labelcropper']);
+  hub.tools.sort((a, b) => {
+    const pa = prioritySlugs.has(a.slug) ? 1 : 0;
+    const pb = prioritySlugs.has(b.slug) ? 1 : 0;
+    if (pa !== pb) return pb - pa;
+    return (b.stars || 0) - (a.stars || 0);
+  });
+
+  // Dynamic platform list
+  const platSet = new Set(hub.tools.flatMap(t => t.platforms));
+  hub.platforms = ['Windows', 'macOS', 'Linux'].every(p => platSet.has(p))
+    ? 'Windows, Mac & Linux'
+    : [...platSet].join(', ');
+
+  const topNames = hub.tools.slice(0, 4).map(t => t.name).join(', ');
+  const disp = hub.displayName;
+  hub.faqs = [
+    {
+      question: `What is the best free alternative to ${disp} in 2026?`,
+      answer: `The top free alternatives to ${disp} include ${topNames}. These tools run across ${hub.platforms} with zero mandatory enterprise subscriptions.`
+    },
+    {
+      question: `Can I use ${disp} alternatives commercially?`,
+      answer: `Yes. Open-source alternatives licensed under MIT, Apache-2.0, BSD, and GPL allow commercial work, and freeware/freemium options provide accessible tiers for individuals and teams.`
+    },
+    {
+      question: `How much can I save by replacing ${disp}?`,
+      answer: `Organizations and individual users save approximately $${hub.costUSD} (₹${hub.costINR.toLocaleString('en-IN')}) per seat annually by switching from paid ${disp} licenses.`
+    }
+  ];
 }
 
 export const alternativeHubs = Object.fromEntries(
@@ -791,13 +883,17 @@ export const pages = [
     title: 'Free Open Source Alternatives to Paid Software (2026)',
     description: 'Find free open-source alternatives to proprietary software: Adobe, IDA Pro, Postman, 1Password, Notion, and commercial development suites.'
   },
-  ...Object.values(alternativeHubs).map(hub => ({
-    route: `/alternatives/${hub.slug}/`,
-    kind: 'alternative',
-    target: hub,
-    title: metaDescription(`Best Free Open Source ${hub.name} Alternatives in 2026 (${hub.platforms}) | RevKit`),
-    description: metaDescription(`Compare the top free open-source alternatives to ${hub.name} for ${hub.platforms}. Save on software licenses with verified ${hub.category.toLowerCase()} tools.`)
-  })),
+  ...Object.values(alternativeHubs).map(hub => {
+    const disp = hub.displayName || hub.name;
+    const top3 = hub.tools.slice(0, 3).map(t => t.name).join(', ');
+    return {
+      route: `/alternatives/${hub.slug}/`,
+      kind: 'alternative',
+      target: hub,
+      title: `Best Free ${disp} Alternatives (2026)`,
+      description: metaDescription(`Compare ${hub.tools.length} best free ${disp} alternatives in 2026: ${top3}. Save ~$${hub.costUSD}/yr on ${hub.platforms} with zero subscriptions.`)
+    };
+  }),
   {
     route: '/stacks/',
     kind: 'stacks',
@@ -808,7 +904,7 @@ export const pages = [
     route: `/stacks/${stack.slug}/`,
     kind: 'stack',
     stack,
-    title: metaDescription(`${stack.name} — Curated Open Source Toolchain (2026) | RevKit`),
+    title: `${stack.name} (2026)`,
     description: metaDescription(stack.description)
   })),
   ...tools.map(tool => ({
@@ -964,10 +1060,11 @@ export function schemaFor(page) {
       description: page.description,
       applicationCategory: tool.category === 'Software' || tool.category === 'Audio' ? 'MultimediaApplication, ProductivityApplication' : 'DeveloperApplication, SecurityApplication',
       applicationSubCategory: brand ? `${brand} Replacement · Open Source Alternative` : `${tool.category} Software`,
-      keywords: tool.seo_keywords || (brand ? `${tool.name}, ${brand} replacement, ${brand} alternative, open source alternative, ${tool.category}` : `${tool.name}, open source tool, alternative, ${tool.category}`),
+      keywords: tool.seo_keywords || (brand ? `${tool.name}, ${tool.name} download, ${brand} replacement, ${brand} alternative, free ${brand} alternative 2026, ${tool.category}` : `${tool.name}, ${tool.name} download, alternative, ${tool.category}`),
       operatingSystem: tool.platforms.join(', '),
       license: tool.license,
       url: tool.url || url,
+      downloadUrl: tool.github ? `${tool.github}/releases` : (tool.url || url),
       softwareVersion: tool.release || '2026.1',
       dateModified: tool.lastCommit || '2026-12-11',
       mainEntityOfPage: { '@id': url + '#webpage' },
@@ -982,12 +1079,13 @@ export function schemaFor(page) {
         }
       } : {})
     };
-    if (brand) {
-      software.isSimilarTo = {
+    const allBrands = getAllTargetBrands(tool);
+    if (allBrands.length > 0) {
+      software.isSimilarTo = allBrands.map(b => ({
         '@type': 'SoftwareApplication',
-        name: brand,
-        description: `Commercial software replaced by open-source ${tool.name}`
-      };
+        name: b,
+        description: `Commercial software replaced by ${tool.name}`
+      }));
     }
     if (tool.pricing === 'Free') {
       software.offers = {
@@ -1104,7 +1202,7 @@ export function schemaFor(page) {
   }
 
   let entries;
-  if (page.kind === 'directory') entries = (page.category ? tools.filter(tool => tool.category === page.category) : tools.slice(0, 1)).map(tool => ({ name: tool.name, url: canonical(`/tools/${tool.slug}/`) }));
+  if (page.kind === 'directory') entries = (page.category ? tools.filter(tool => tool.category === page.category) : tools.slice(0, 20)).map(tool => ({ name: tool.name, url: canonical(`/tools/${tool.slug}/`) }));
   if (page.kind === 'categories') entries = categories.map(category => ({ name: category, url: canonical(`/category/${slug(category)}/`) }));
   if (page.kind === 'comparisons') entries = pairs.map(pair => ({ name: `${pair[0].name} vs ${pair[1].name}`, url: canonical(pairRoute(pair)) }));
   if (page.kind === 'alternatives') entries = Object.values(alternativeHubs).map(hub => ({ name: `${hub.name} Alternatives`, url: canonical(`/alternatives/${hub.slug}/`) }));

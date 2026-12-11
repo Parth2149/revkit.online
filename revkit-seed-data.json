@@ -237,7 +237,7 @@
       ],
       "description": "Edits documents, spreadsheets, and presentations with full Microsoft Office support.",
       "tag": "Office Replacement",
-      "replaces": "Microsoft 365 (Word/Excel/PPT)"
+      "replaces": "Microsoft 365 / Word / Excel / PowerPoint"
     },
     {
       "name": "Audacity",
@@ -300,7 +300,7 @@
       ],
       "description": "Edits multi-track audio and video with color grading, effects, and GPU acceleration.",
       "tag": "Premiere Replacement",
-      "replaces": "Adobe Premiere Pro"
+      "replaces": "Adobe Premiere Pro / CapCut"
     },
     {
       "name": "ShortGPT",
@@ -407,7 +407,7 @@
         "macOS"
       ],
       "description": "Designs vector UI/UX interfaces and interactive web prototypes collaboratively.",
-      "replaces": "Figma / Adobe XD"
+      "replaces": "Figma / Sketch / Canva"
     },
     {
       "name": "Hoppscotch",
@@ -1032,7 +1032,7 @@
       ],
       "description": "Edits DOCX, XLSX, and PPTX documents collaboratively with formatting parity.",
       "tag": "Office Replacement",
-      "replaces": "Microsoft Office 365"
+      "replaces": "Microsoft Office / Word / Excel / PowerPoint"
     },
     {
       "name": "Shotcut",
@@ -1048,7 +1048,7 @@
       ],
       "description": "Composes multi-format 4K timelines with audio filters, transitions, and speed ramping.",
       "tag": "Premiere Replacement",
-      "replaces": "Adobe Premiere Pro"
+      "replaces": "Adobe Premiere Pro / CapCut"
     },
     {
       "name": "LMMS",
@@ -1691,7 +1691,7 @@
     {
       "name": "Upscayl",
       "category": "Analysis Utilities",
-      "tag": "Canva Replacement",
+      "tag": "Topaz Gigapixel AI Replacement",
       "url": "https://upscayl.org",
       "github": "https://github.com/upscayl/upscayl",
       "license": "AGPL-3.0",
@@ -1723,7 +1723,7 @@
     {
       "name": "Remotion",
       "category": "Analysis Utilities",
-      "tag": "Canva Replacement",
+      "tag": "Adobe Premiere Replacement",
       "url": "https://remotion.dev",
       "github": "https://github.com/remotion-dev/remotion",
       "license": "Custom",
@@ -1739,7 +1739,7 @@
     {
       "name": "Potrace",
       "category": "Analysis Utilities",
-      "tag": "Canva Replacement",
+      "tag": "Illustrator Replacement",
       "url": "https://potrace.sourceforge.net/",
       "license": "GPL-2.0",
       "pricing": "Free",
