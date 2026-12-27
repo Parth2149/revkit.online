@@ -126,6 +126,7 @@ assert.ok(robotsTxt.includes('Allow: /alternatives/'), 'robots.txt missing Allow
 assert.ok(robotsTxt.includes('Allow: /llms.txt'), 'robots.txt missing Allow: /llms.txt');
 
 const llmsTxt = await readFile(path.join(root, 'llms.txt'), 'utf8');
+for (const [url] of llmsTxt.matchAll(/https:\/\/revkit\.online\/[^)\s]*\//g)) assert.ok(canonicalUrls.has(url), `Dead link in llms.txt: ${url}`);
 assert.ok(llmsTxt.includes('# RevKit.online'), 'llms.txt missing valid title');
 assert.ok(home.includes(`<b>${seed.tools.filter(t=>t.category!=='Comparisons').length}</b> curated tools`), 'Home page tool count must match dataset');
 

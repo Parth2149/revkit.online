@@ -61,7 +61,7 @@ export default function About() {
             </div>
             <p>
               Proprietary reverse engineering suites and scraping cloud platforms charge thousands of dollars in annual seat licenses. 
-              RevKit champions open-source alternatives that run locally on your own hardware with zero telemetry and zero subscriptions.
+              RevKit champions open-source alternatives that run locally on your own hardware without a subscription.
             </p>
           </div>
 
@@ -72,7 +72,7 @@ export default function About() {
             </div>
             <p>
               Certified <strong>Minimal Risk</strong> by McAfee TrustedSource. Every listing directs users exclusively to official developer repositories 
-              and authentic release archives. We never host third-party installers, run intrusive advertising, or track user browsing.
+              and authentic release archives. We never host third-party installers or run intrusive advertising.
             </p>
           </div>
 
@@ -82,8 +82,7 @@ export default function About() {
               <h3>Global Accessibility</h3>
             </div>
             <p>
-              Engineered with ultra-light static HTML and cold-load budgets under 100KB so students, hobbyists, and professionals in all 196 countries 
-              can access vital technical tooling even on low-bandwidth connections.
+              Built as static HTML that works without an account, so students, hobbyists, and professionals can use it anywhere, even on slow connections.
             </p>
           </div>
         </div>

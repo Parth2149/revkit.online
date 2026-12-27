@@ -12,7 +12,7 @@ export default function Directory({ category }) {
 
   return <>
     <section className="hero">
-      <div className="hero-kicker">December 2026 Update · Global 196-Country Directory</div>
+      <div className="hero-kicker">Updated December 2026</div>
       <h1>
         {isSoftware ? (
           <>Best Free Open Source <br/><span className="text-gradient">Software Alternatives (2026).</span></>
@@ -118,7 +118,7 @@ export default function Directory({ category }) {
         </div>
       </div>
       <div className="guide-card single">
-        <p>{categoryDescriptions[category]} RevKit curates verified open-source and commercial tools to support security researchers, malware analysts, and developers. Compare features, licenses, and supported platforms to choose the right software for your analysis pipeline.</p>
+        <p>{categoryDescriptions[category]} Compare the listed tools by license, price, and platform to find one that fits your work.</p>
       </div>
     </section>}
     <section className="contribute"><div><span className="eyebrow">BETTER TOGETHER</span><h2>Great tools deserve to be discovered.</h2><p>Know a project we should include? Share it with the community.</p></div><a className="button" href={href('/submit/')}>Submit a tool ↗</a></section>

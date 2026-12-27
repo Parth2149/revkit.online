@@ -1,6 +1,6 @@
 # RevKit.online
 
-> RevKit (https://revkit.online) is a curated, high-performance, open-access directory and comparison engine for reverse engineering tools, binary analysis utilities, decompilers, debuggers, security research environments, and free open-source software alternatives.
+> RevKit (https://revkit.online) is a directory and comparison site for reverse engineering tools, binary analysis utilities, decompilers, debuggers, security research environments, and free open-source software alternatives.
 
 ## Core Categories
 
@@ -21,13 +21,12 @@
 ## Proprietary Software Alternative Hubs
 
 - [Best IDA Pro Alternatives](https://revkit.online/alternatives/ida-pro/): Top open-source replacements include Ghidra, Cutter, Binary Ninja, Radare2.
-- [Best Adobe Photoshop Alternatives](https://revkit.online/alternatives/adobe-photoshop/): Top open-source replacements include GIMP, Krita, Photopea.
-- [Best Adobe Premiere Pro Alternatives](https://revkit.online/alternatives/adobe-premiere-pro/): Top open-source replacements include Kdenlive, DaVinci Resolve, Shotcut.
+- [Best Adobe Photoshop Alternatives](https://revkit.online/alternatives/photoshop/): Top open-source replacements include GIMP, Krita, Photopea.
+- [Best Adobe Premiere Pro Alternatives](https://revkit.online/alternatives/premiere/): Top open-source replacements include Kdenlive, DaVinci Resolve, Shotcut.
 - [Best Postman Alternatives](https://revkit.online/alternatives/postman/): Top open-source replacements include Bruno, Hoppscotch.
-- [Best Burp Suite Alternatives](https://revkit.online/alternatives/burp-suite/): Top open-source replacements include mitmproxy, OWASP ZAP, Caido.
 - [Best Notion Alternatives](https://revkit.online/alternatives/notion/): Top open-source replacements include AppFlowy, Obsidian, Logseq.
 - [Best 1Password Alternatives](https://revkit.online/alternatives/1password/): Top open-source replacements include Bitwarden, KeePassXC.
-- [Best ChatGPT Plus Alternatives](https://revkit.online/alternatives/chatgpt-plus/): Top open-source replacements include Ollama, LocalAI.
+- [Best ChatGPT Plus Alternatives](https://revkit.online/alternatives/chatgpt/): Top open-source replacements include Ollama, LocalAI.
 - [Best Figma Alternatives](https://revkit.online/alternatives/figma/): Top open-source replacements include Penpot.
 - [Best Slack Alternatives](https://revkit.online/alternatives/slack/): Top open-source replacements include Mattermost, Zulip, Element.
 
@@ -74,5 +73,5 @@
 
 ## Full Knowledge Base
 
-Access the complete machine-readable index of all 950+ curated tools, licenses, platforms, and official repository links:
+Access the complete machine-readable index of all 940+ curated tools, licenses, platforms, and official repository links:
 - https://revkit.online/llms-full.txt

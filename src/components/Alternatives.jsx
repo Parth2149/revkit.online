@@ -16,7 +16,7 @@ export default function Alternatives({ target }) {
             <span className="text-gradient">to Commercial Software.</span>
           </h1>
           <p className="lead">
-            Eliminate recurring subscription fees. Browse {list.length}+ proprietary tools and switch to transparent, verified open-source and self-hosted alternatives with complete data ownership.
+            Eliminate recurring subscription fees. Browse {list.length}+ proprietary tools and compare free and open-source alternatives by license, platform, and features.
           </p>
         </section>
 
@@ -32,7 +32,7 @@ export default function Alternatives({ target }) {
                 </a>
               </h2>
               <p>
-                Save up to <strong>${hub.costUSD}/yr (₹{hub.costINR.toLocaleString('en-IN')}/yr)</strong>. Top open-source replacements: {hub.tools.slice(0, 3).map(t => t.name).join(', ')}.
+                Options include {hub.tools.slice(0, 3).map(t => t.name).join(', ')}.
               </p>
               <a className="text-link" href={href(`/alternatives/${hub.slug}/`)}>
                 Explore {hub.name} Alternatives →
@@ -55,42 +55,16 @@ export default function Alternatives({ target }) {
           <span className="text-gradient">Alternatives (2026)</span>
         </h1>
         <p className="lead">
-          Looking for the best free alternative to <strong>{dispName}</strong>? Compare {target.tools.length} verified tools on {target.platforms} with zero mandatory enterprise subscriptions.
+          Looking for the best free alternative to <strong>{dispName}</strong>? Compare {target.tools.length} tools by license, platform, and features.
         </p>
 
-        {/* Cost Savings Banner */}
-        <div className="savings-banner" style={{
-          background: '#D5C8E6',
-          border: '1.5px solid #3A0F34',
-          borderRadius: '12px',
-          padding: '18px 24px',
-          margin: '24px 0',
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '16px'
-        }}>
-          <div>
-            <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px', color: '#6B4D66' }}>
-              ANNUAL COST SAVINGS PER SEAT
-            </div>
-            <div style={{ fontSize: '20px', fontWeight: 800, color: '#3A0F34', marginTop: '2px' }}>
-              Save approx. ${target.costUSD} / seat / year (₹{target.costINR.toLocaleString('en-IN')})
-            </div>
-          </div>
-          <a className="button" href="#calculator">
-            Calculate Team Savings 🧮
-          </a>
-        </div>
       </section>
 
       {/* Summary Comparison Table */}
-      <div className="table-header-row">
-        <h2>{target.name} vs Top Open Source Alternatives</h2>
-      </div>
-
       <div className="comparison-table-desktop">
+        <div className="table-header-row">
+          <h2>{target.name} alternatives compared</h2>
+        </div>
         <div className="table-wrap">
           <table>
             <thead>
@@ -122,45 +96,6 @@ export default function Alternatives({ target }) {
           </table>
         </div>
       </div>
-
-      {/* Interactive Savings Calculator */}
-      <section id="calculator" className="tool-section" style={{ marginTop: '40px' }}>
-        <h2>Cost Savings Calculator: Switching from {target.name}</h2>
-        <div className="highlight-card" style={{ padding: '24px' }}>
-          <p style={{ margin: '0 0 16px', color: '#3A0F34', fontSize: '14px' }}>
-            Calculate how much your engineering team or creative studio saves annually by transitioning to free open-source software:
-          </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
-            <div style={{ background: '#fff', border: '1.5px solid #C9B8DB', borderRadius: '8px', padding: '16px' }}>
-              <div style={{ fontSize: '12px', color: '#6B4D66', fontWeight: 700 }}>Single Developer / Student</div>
-              <div style={{ fontSize: '22px', fontWeight: 800, color: '#3A0F34', marginTop: '6px' }}>
-                ${target.costUSD} <span style={{ fontSize: '14px', fontWeight: 600 }}>/ yr</span>
-              </div>
-              <div style={{ fontSize: '13px', color: '#047857', fontWeight: 700, marginTop: '2px' }}>
-                ₹{target.costINR.toLocaleString('en-IN')} Saved
-              </div>
-            </div>
-            <div style={{ background: '#fff', border: '1.5px solid #C9B8DB', borderRadius: '8px', padding: '16px' }}>
-              <div style={{ fontSize: '12px', color: '#6B4D66', fontWeight: 700 }}>Small Team (5 Seats)</div>
-              <div style={{ fontSize: '22px', fontWeight: 800, color: '#3A0F34', marginTop: '6px' }}>
-                ${(target.costUSD * 5).toLocaleString()} <span style={{ fontSize: '14px', fontWeight: 600 }}>/ yr</span>
-              </div>
-              <div style={{ fontSize: '13px', color: '#047857', fontWeight: 700, marginTop: '2px' }}>
-                ₹{(target.costINR * 5).toLocaleString('en-IN')} Saved
-              </div>
-            </div>
-            <div style={{ background: '#fff', border: '1.5px solid #C9B8DB', borderRadius: '8px', padding: '16px' }}>
-              <div style={{ fontSize: '12px', color: '#6B4D66', fontWeight: 700 }}>Department (25 Seats)</div>
-              <div style={{ fontSize: '22px', fontWeight: 800, color: '#3A0F34', marginTop: '6px' }}>
-                ${(target.costUSD * 25).toLocaleString()} <span style={{ fontSize: '14px', fontWeight: 600 }}>/ yr</span>
-              </div>
-              <div style={{ fontSize: '13px', color: '#047857', fontWeight: 700, marginTop: '2px' }}>
-                ₹{(target.costINR * 25).toLocaleString('en-IN')} Saved
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Tool Cards Grid */}
       <section className="tool-section">

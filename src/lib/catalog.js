@@ -58,11 +58,6 @@ export const tools = seed.tools.filter(tool => tool.category !== 'Comparisons').
     } catch (e) {}
   }
 
-  // Determine CLI and MCP capabilities based on category and tool traits
-  const isCliNative = ['Debuggers', 'Analysis Utilities', 'Binary Analysis Frameworks', 'Firmware & Embedded', 'Network'].includes(tool.category) ||
-    tool.name.toLowerCase().includes('cli') || (tool.description && (tool.description.toLowerCase().includes('command-line') || tool.description.toLowerCase().includes('terminal')));
-  const hasMcpNative = ['ghidra', 'binary-ninja', 'burp-suite', 'jadx', 'radare2', 'ollama'].includes(toolSlug);
-
   return {
     ...tool,
     slug: toolSlug,
@@ -70,9 +65,7 @@ export const tools = seed.tools.filter(tool => tool.category !== 'Comparisons').
     stars: realStars,
     status: metrics?.status || metrics?.maintenance_status || (isClosed ? 'Stable' : 'Active'),
     lastCommit: lastCommitDate,
-    lastCommitFormatted,
-    has_cli: tool.has_cli ?? isCliNative,
-    has_mcp: tool.has_mcp ?? hasMcpNative
+    lastCommitFormatted
   };
 });
 
@@ -242,138 +235,15 @@ export function platStr(tool) {
   return tool.platforms.join(', ');
 }
 
-// Category-Aware Specs helper
-export function getCategorySpecs(tool) {
-  const cat = tool.category;
-  if (cat === 'Disassemblers & Decompilers' || cat === 'Binary Analysis Frameworks' || cat === 'Debuggers') {
-    return {
-      architectures: 'x86, x64, ARM, AArch64, MIPS, RISC-V, WebAssembly',
-      formats: 'PE (Windows), ELF (Linux), Mach-O (macOS), Raw Binary',
-      focus: 'Binary disassembly, control-flow graph (CFG) analysis, and machine-code decompilation',
-      isRE: true
-    };
-  }
-  if (cat === 'Android') {
-    return {
-      architectures: 'ARM64, ARMv7, x86_64, Dalvik / ART Virtual Machine',
-      formats: 'APK, AAB, XAPK, DEX, Smali, JAR',
-      focus: 'Dalvik bytecode decompilation, Smali disassembling, and manifest inspection',
-      isRE: true
-    };
-  }
-  if (cat === '.NET') {
-    return {
-      architectures: 'Any CPU, x86, x64, ARM64 (.NET Runtime)',
-      formats: 'DLL, EXE, CIL/MSIL, Managed Assemblies',
-      focus: 'C# decompilation, intermediate language (IL) editing, and symbol deobfuscation',
-      isRE: true
-    };
-  }
-  if (cat === 'Java') {
-    return {
-      architectures: 'JVM (Java Virtual Machine)',
-      formats: 'JAR, CLASS, WAR, EAR',
-      focus: 'Java bytecode recovery, class file parsing, and constant pool analysis',
-      isRE: true
-    };
-  }
-  if (cat === 'Network') {
-    return {
-      architectures: 'All standard network interfaces and sockets',
-      formats: 'PCAP, PCAPNG, HAR, JSON, XML, Protocol Buffers',
-      focus: 'Packet sniffing, protocol dissection, TLS interception, and API payload analysis',
-      isRE: false
-    };
-  }
-  if (cat === 'Firmware & Embedded') {
-    return {
-      architectures: 'ARM, MIPS, PowerPC, Xtensa, AVR, ARC',
-      formats: 'Raw ROM dumps, SquashFS, CramFS, JFFS2, UEFI Firmware Volumes',
-      focus: 'Firmware header identification, filesystem carving, and IoT device emulation',
-      isRE: true
-    };
-  }
-  if (cat === 'Software') {
-    if (tool.formats) {
-      return {
-        architectures: 'Native 64-bit & ARM64 execution',
-        formats: tool.formats,
-        focus: 'Productivity and creative workflows with zero licensing fees',
-        isRE: false
-      };
-    }
-    const tSlug = tool.slug || '';
-    const desc = (tool.description || '').toLowerCase();
-    const replaces = (tool.replaces || '').toLowerCase();
+// Licenses that restrict use or do not publish source under open-source terms
+const NOT_OPEN_SOURCE = new Set([...CLOSED_LICENSES, 'BSL-1.1', 'Sustainable Use License', 'ELv2', 'Elastic License 2.0', 'Any Source Available', 'CC-BY-NC-4.0', 'Timescale License / Apache-2.0', 'Custom']);
+export const isOpenSource = tool => !NOT_OPEN_SOURCE.has(tool.license) && !CLOSED_SOURCE_OR_FREEWARE.has(tool.slug) && tool.pricing !== 'Paid';
 
-    let formats = null;
-    if (tSlug.includes('blender') || desc.includes('3d') || desc.includes('mesh') || replaces.includes('maya') || replaces.includes('3ds') || replaces.includes('autocad')) {
-      formats = '3D models, OBJ, FBX, glTF, STL, and .blend scenes';
-    } else if (desc.includes('video') || replaces.includes('premiere') || replaces.includes('after-effects') || tSlug.includes('kdenlive') || tSlug.includes('shotcut') || tSlug.includes('davinci')) {
-      formats = 'MP4, MKV, MOV, WebM, and ProRes video streams';
-    } else if (desc.includes('photo') || desc.includes('raster') || replaces.includes('photoshop') || replaces.includes('lightroom') || tSlug.includes('gimp') || tSlug.includes('krita') || tSlug.includes('photopea')) {
-      formats = 'PNG, JPEG, WebP, TIFF, PSD, and XCF raster images';
-    } else if (desc.includes('vector') || replaces.includes('illustrator') || replaces.includes('figma') || replaces.includes('sketch') || replaces.includes('canva') || tSlug.includes('inkscape') || tSlug.includes('penpot')) {
-      formats = 'SVG, PDF, EPS, and open vector standards';
-    } else if (desc.includes('office') || desc.includes('document') || desc.includes('spreadsheet') || replaces.includes('office') || replaces.includes('excel') || replaces.includes('google-workspace') || tSlug.includes('libreoffice') || tSlug.includes('onlyoffice')) {
-      formats = 'ODT, DOCX, ODS, XLSX, and PDF documents';
-    } else if (desc.includes('note') || desc.includes('markdown') || replaces.includes('notion') || replaces.includes('evernote') || tSlug.includes('obsidian') || tSlug.includes('logseq')) {
-      formats = 'Markdown, Canvas, Plain Text, and JSON';
-    } else if (desc.includes('api') || replaces.includes('postman') || replaces.includes('insomnia') || tSlug.includes('bruno') || tSlug.includes('hoppscotch')) {
-      formats = 'JSON, YAML, REST, and GraphQL collections';
-    } else if (desc.includes('archive') || desc.includes('zip') || replaces.includes('winrar')) {
-      formats = '7Z, ZIP, TAR, GZ, and RAR archives';
-    } else if (desc.includes('password') || replaces.includes('1password') || replaces.includes('bitwarden') || tSlug.includes('bitwarden') || tSlug.includes('keepass')) {
-      formats = 'Encrypted vaults, KDBX, and JSON exports';
-    }
-
-    return {
-      architectures: 'Native 64-bit & ARM64 execution',
-      formats,
-      focus: 'Desktop productivity, creative workflows, complete offline privacy, and zero licensing fees',
-      isRE: false
-    };
-  }
-  if (cat === 'Audio') {
-    return {
-      architectures: 'Native multi-core DSP audio engines',
-      formats: 'WAV, FLAC, MP3, OGG, AIFF, MIDI, VST plugins',
-      focus: 'Multi-track sound recording, non-destructive editing, mixing, and digital mastering',
-      isRE: false
-    };
-  }
-  return {
-    architectures: 'Native multi-platform execution',
-    formats: 'Standard binary, document, or network formats',
-    focus: 'Specialized analysis and execution with zero vendor lock-in',
-    isRE: false
-  };
-}
-
-export function getCategoryAltTitle(tool) {
-  const brand = getTargetBrand(tool);
-  if (tool.category === 'Software' || tool.category === 'Audio') {
-    return brand ? `Free ${brand} Alternative & Open-Source Productivity Profile` : `Open-Source ${tool.category} Software Profile`;
-  }
-  return brand ? `Free ${brand} Replacement & Reverse Engineering Profile` : `${tool.category} Security & Binary Analysis Profile`;
-}
-
-export function getCategoryAltSummary(tool) {
-  const brand = getTargetBrand(tool);
-  const isClosed = CLOSED_SOURCE_OR_FREEWARE.has(tool.slug) || CLOSED_LICENSES.has(tool.license) || tool.pricing === 'Paid';
-  if (tool.category === 'Software') {
-    if (isClosed) {
-      return `${tool.name} is a cross-platform ${tool.pricing.toLowerCase()} alternative designed to replace ${tool.replaces || brand || 'expensive commercial suites'}. It works seamlessly across ${platStr(tool)} with standard file format compatibility and zero mandatory enterprise contracts.`;
-    }
-    return `${tool.name} is a high-performance open-source alternative designed to replace proprietary ${tool.replaces || brand || 'commercial software'}. It delivers complete local data privacy, standard file format interoperability, offline execution, and unrestricted workflow control with zero subscription fees.`;
-  }
-  if (tool.category === 'Audio') {
-    return `${tool.name} is an open-source audio workstation providing multi-track recording, non-destructive editing, sound synthesis, and high-fidelity mastering with complete offline privacy and zero licensing fees.`;
-  }
-  if (tool.category === 'Network') {
-    return `${tool.name} is a proven open-source tool for network traffic analysis, packet inspection, protocol debugging, and security auditing across ${platStr(tool)}.`;
-  }
-  return `${tool.name} is an industry-standard open-source solution for ${tool.category.toLowerCase()}, binary analysis, assembly inspection, and vulnerability research.`;
+// Plain facts from the dataset only: no performance, privacy, or price claims we cannot source
+export function toolSummary(tool) {
+  const kind = isOpenSource(tool) ? `open source (${tool.license})` : `released under ${withArticle(tool.license)} license`;
+  const price = { Free: 'free to use', Freemium: 'free to start, with paid plans', Paid: 'a paid product', Commercial: 'a commercial product' }[tool.pricing] || tool.pricing;
+  return `${tool.name} is ${price} and ${kind}. It runs on ${tool.platforms.join(', ')}. People usually consider it in place of ${tool.replaces}.`;
 }
 
 // Grammatically extracted workflow use case for comparisons
@@ -411,122 +281,6 @@ export function getWorkflowUseCase(tool) {
   return d.charAt(0).toLowerCase() + d.slice(1);
 }
 
-// Category-Aware Quick Start Steps
-export function getQuickStartSteps(tool) {
-  const repoName = tool.github ? new URL(tool.github).pathname.slice(1) : null;
-  const platformStr = tool.platforms.length === 3 ? 'Windows, macOS, Linux' : tool.platforms.join(' / ');
-  const cat = tool.category;
-  const name = tool.name;
-
-  if (cat === 'Disassemblers & Decompilers' || cat === 'Binary Analysis Frameworks') {
-    const prereq = name.toLowerCase().includes('ghidra') ? 'Java JDK 17+ or 21+' : 'Standard 64-bit OS';
-    return [
-      { step: '1', title: 'Download Release Archive', text: repoName ? `Go to the GitHub repository (${repoName}) releases section and download the latest zip/tarball for ${platformStr}.` : `Download the latest verified standalone package from the official project page for ${platformStr}.` },
-      { step: '2', title: 'Verify Prerequisites & Extract', text: `Extract the archive into your security lab directory. Ensure ${prereq} is installed.` },
-      { step: '3', title: 'Launch Standalone Binary', text: `Execute the main runner (${name} executable or launch script) with no cloud registration or telemetry.` },
-      { step: '4', title: 'Import Target & Decompile', text: `Open or drag-and-drop your target binary (PE, ELF, Mach-O) to analyze assembly instructions, control-flow graphs, and decompiled C/C++ code.` }
-    ];
-  }
-
-  if (cat === 'Debuggers' || cat === 'Game RE') {
-    return [
-      { step: '1', title: 'Get Verified Build', text: repoName ? `Download the latest binary release from GitHub (${repoName}) or your package manager.` : `Obtain the official installer for ${platformStr}.` },
-      { step: '2', title: 'Unpack & Configure Permissions', text: `Extract to your local tools folder. Ensure debugging privileges or kernel driver permissions (if applicable) are granted.` },
-      { step: '3', title: 'Attach or Launch Process', text: `Launch ${name} and either attach to an active process PID or spawn a new target binary under debugger supervision.` },
-      { step: '4', title: 'Set Breakpoints & Inspect Memory', text: `Step through instructions, examine register states, and inspect runtime memory structures with zero telemetry.` }
-    ];
-  }
-
-  if (cat === 'Android') {
-    return [
-      { step: '1', title: 'Download Official Package', text: repoName ? `Obtain the latest release archive or jar from GitHub (${repoName}).` : `Download the verified package for ${platformStr}.` },
-      { step: '2', title: 'Verify Java Environment', text: `Ensure Java Runtime (JRE/JDK 11+) is installed and accessible on PATH for bytecode parsing.` },
-      { step: '3', title: 'Load Target APK or DEX', text: `Open ${name} and import your target Android APK, XAPK, or classes.dex file.` },
-      { step: '4', title: 'Inspect Smali & Resources', text: `Decompile Dalvik bytecode to Java source, inspect AndroidManifest.xml, and examine app resources and signatures.` }
-    ];
-  }
-
-  if (cat === '.NET') {
-    return [
-      { step: '1', title: 'Download Release', text: repoName ? `Download the latest release from GitHub (${repoName}).` : `Obtain the official installer for ${platformStr}.` },
-      { step: '2', title: 'Verify .NET Runtime', text: `Ensure .NET 6/8/9 Runtime or Desktop Runtime is installed on ${platformStr}.` },
-      { step: '3', title: 'Load Assembly DLL / EXE', text: `Launch ${name} and open your managed .NET assembly or executable.` },
-      { step: '4', title: 'Decompile C# & Edit IL', text: `Inspect high-level C# decompilation, analyze intermediate language (IL) opcodes, and deobfuscate symbols.` }
-    ];
-  }
-
-  if (cat === 'Java') {
-    return [
-      { step: '1', title: 'Download Jar or Binary', text: repoName ? `Download the latest release jar from GitHub (${repoName}).` : `Obtain the official package for ${platformStr}.` },
-      { step: '2', title: 'Verify Java Environment', text: `Ensure Java JDK 17+ or 21+ is installed on your workstation.` },
-      { step: '3', title: 'Open Target Archive', text: `Launch ${name} and open your compiled JAR, WAR, or class file.` },
-      { step: '4', title: 'Decompile Bytecode to Source', text: `Review recovered Java source code, analyze JVM bytecode instructions, and search string constants.` }
-    ];
-  }
-
-  if (cat === 'Network') {
-    return [
-      { step: '1', title: 'Obtain Verified Installer', text: repoName ? `Download the latest build from GitHub (${repoName}) or official site.` : `Download the official installer for ${platformStr}.` },
-      { step: '2', title: 'Configure Packet Capture Driver', text: `Install on ${platformStr} with required packet capture drivers (Npcap/libpcap) or proxy certificates.` },
-      { step: '3', title: 'Select Network Interface', text: `Launch ${name} and select your active network adapter or configure local HTTP/SOCKS proxy listener.` },
-      { step: '4', title: 'Analyze Protocols & Traffic', text: `Capture live packets, filter protocols (DNS, TLS, HTTP/2, WebSockets), and inspect packet payloads.` }
-    ];
-  }
-
-  if (cat === 'Firmware & Embedded') {
-    return [
-      { step: '1', title: 'Obtain Tool or Image', text: repoName ? `Clone repository (${repoName}) or download latest release archive.` : `Download official package for ${platformStr}.` },
-      { step: '2', title: 'Install System Dependencies', text: `Ensure extraction utilities (lzma, cramfs, squashfs-tools) are available on ${platformStr}.` },
-      { step: '3', title: 'Load ROM or Firmware Image', text: `Execute ${name} targeting your raw firmware binary or flash dump.` },
-      { step: '4', title: 'Extract Filesystems & Headers', text: `Scan headers, carve compressed file systems, and inspect bootloader signatures and embedded configurations.` }
-    ];
-  }
-
-  if (cat === 'Analysis Utilities') {
-    return [
-      { step: '1', title: 'Download Utility', text: repoName ? `Download the latest release binary from GitHub (${repoName}).` : `Obtain verified installer for ${platformStr}.` },
-      { step: '2', title: 'Add to System PATH', text: `Extract the standalone utility to your local tools directory or add to environment PATH.` },
-      { step: '3', title: 'Run File / PE Inspection', text: `Execute ${name} against target files, archives, or process IDs.` },
-      { step: '4', title: 'Examine Analysis Output', text: `Inspect detected capabilities, packer signatures, section headers, or extracted payloads with zero telemetry.` }
-    ];
-  }
-
-  if (cat === 'Distros & Environments') {
-    return [
-      { step: '1', title: 'Download Appliance / Script', text: repoName ? `Download the VM image or install script from GitHub (${repoName}).` : `Obtain the official environment image.` },
-      { step: '2', title: 'Configure Hypervisor', text: `Import into VMware, VirtualBox, or Proxmox with host-only isolated networking.` },
-      { step: '3', title: 'Initialize Sandboxed OS', text: `Boot the guest operating system and take a clean baseline snapshot.` },
-      { step: '4', title: 'Execute Dynamic Analysis', text: `Detonate malware samples, monitor behavioral changes, and capture memory artifacts safely.` }
-    ];
-  }
-
-  if (cat === 'Audio') {
-    return [
-      { step: '1', title: 'Download Native Installer', text: repoName ? `Download the official installer for ${platformStr} from GitHub (${repoName}) or official site.` : `Download the installer for ${platformStr}.` },
-      { step: '2', title: 'Install Audio Application', text: `Run the installer or unpack the portable package without mandatory cloud account registration.` },
-      { step: '3', title: 'Configure Audio Device', text: `Launch ${name} and configure your input/output devices, sample rate, and ASIO/CoreAudio drivers.` },
-      { step: '4', title: 'Record, Edit & Export', text: `Import audio files (WAV, MP3, FLAC), record multi-track sessions, apply effects, and export high-fidelity audio with zero fees.` }
-    ];
-  }
-
-  if (cat === 'Software') {
-    return [
-      { step: '1', title: 'Download Native Installer', text: repoName ? `Download the installer or binary for ${platformStr} from GitHub (${repoName}) or official site.` : `Download the installer for ${platformStr}.` },
-      { step: '2', title: 'Quick Local Setup', text: `Complete standard installation on ${platformStr} with zero telemetry, tracker scripts, or forced subscriptions.` },
-      { step: '3', title: 'Open Local Workspace', text: `Launch ${name} and create or import your local projects, documents, or data files.` },
-      { step: '4', title: 'Work with Total Sovereignty', text: `Enjoy unrestricted offline performance, open standards compatibility, and export your work with zero recurring fees.` }
-    ];
-  }
-
-  return [
-    { step: '1', title: 'Download Verified Package', text: repoName ? `Download the release binary from GitHub (${repoName}).` : `Download the official installer for ${platformStr}.` },
-    { step: '2', title: 'Local Installation', text: `Install or extract the package on ${platformStr} without mandatory cloud logins.` },
-    { step: '3', title: 'Launch Application', text: `Open ${name} to configure your preferences and local storage location.` },
-    { step: '4', title: 'Run Offline Workflow', text: `Operate freely with full privacy, zero vendor lock-in, and complete control over your data.` }
-  ];
-}
-
-// Generate Package Manager / CLI Installation Commands (ONLY if explicitly verified)
 export function getInstallCommands(tool) {
   if (tool.install_command && typeof tool.install_command === 'string' && tool.install_command.trim().length > 0) {
     return [{
@@ -571,40 +325,15 @@ export function toolTitle(tool) {
 
 export function toolPageDescription(tool) {
   if (tool.seo_description) return metaDescription(tool.seo_description);
-  const brand = getTargetBrand(tool);
-  const plat = platStr(tool);
-  const catKw = catKeywords[tool.category] || 'reverse engineering tool';
-  const lic = tool.license;
-  const isClosed = CLOSED_SOURCE_OR_FREEWARE.has(tool.slug) || CLOSED_LICENSES.has(tool.license) || tool.pricing === 'Paid';
-
-  const candidates = [];
-  if (brand) {
-    candidates.push(
-      `Download ${tool.name}: best free ${brand} replacement & ${isClosed ? '' : 'open-source '}${catKw} for ${plat} (2026). ${lic} licensed.`,
-      `Download ${tool.name}: free ${brand} alternative & ${catKw} for ${plat} (2026). ${lic} licensed with zero fees.`,
-      `${tool.name} is a free ${brand} alternative & ${catKw} for ${plat} (2026). Verified ${lic} license.`,
-      `Get ${tool.name}: free ${brand} alternative & ${catKw} on ${plat}. ${lic} licensed with zero subscription fees.`
-    );
-  } else {
-    candidates.push(
-      `Download ${tool.name}: ${isClosed ? '' : 'open-source '}${catKw} for ${plat} (2026). ${tool.pricing} under ${lic} license.`,
-      `${tool.name} is ${isClosed ? 'a' : 'an open-source'} ${catKw} for ${plat}. Published under ${lic} license: ${tool.description}`,
-      `Download ${tool.name}, the ${catKw} for ${plat} (2026). ${tool.pricing} ${lic} software for analysis and development.`,
-      `Explore ${tool.name}: ${catKw} for ${plat}. ${tool.pricing} under ${lic} license with complete privacy and control.`
-    );
-  }
-
-  for (const c of candidates) {
-    if (c.length >= 125 && c.length <= 155) return c;
-  }
-  for (const c of candidates) {
-    if (c.length <= 155) return c;
-  }
-  let best = candidates[0];
-  if (best.length > 155) {
-    best = best.slice(0, 154).replace(/\s+\S*$/, '') + '.';
-  }
-  return best;
+  const facts = `${tool.pricing}${isOpenSource(tool) ? ', open source' : ''}`;
+  const base = `${tool.name}: ${tool.description}`;
+  const candidates = [
+    `${base} ${facts} (${tool.license}) for ${platStr(tool)}. Compare it with similar tools.`,
+    `${base} ${facts} for ${platStr(tool)}. Compare similar tools.`,
+    `${base} ${facts} for ${platStr(tool)}.`,
+    `${base} ${facts}.`
+  ];
+  return candidates.find(text => text.length <= 158) || metaDescription(base);
 }
 
 export const defaultKeywords = 'reverse engineering tools, open source alternatives, free decompiler, github reverse engineering, ai reverse engineering, github alternatives, open source chatgpt alternatives, opencode, open source software directory, ghidra, x64dbg, wireshark, cheat engine, jadx, dnspy, radare2, binwalk, audacity, gimp, blender, static analysis, dynamic analysis, free photoshop alternative, free premiere pro alternative, free notion alternative, free microsoft office alternative, free ida pro alternative, self hosted alternatives, free ai video generator, ai ugc ad generator, 4x6 shipping label cropper, best open source software 2026, free developer tools, github trending tools, free canva alternative, free figma alternative, free capcut alternative, free excel alternative, free acrobat alternative, free teamviewer alternative, burp suite alternative';
@@ -661,11 +390,11 @@ export const homepageFaqs = [
   },
   {
     question: 'Are tools on RevKit completely free and open source?',
-    answer: 'Yes. The vast majority of software indexed on RevKit is published under verified open-source licenses (GPL, MIT, Apache 2.0) with zero subscription fees, native local execution, and public GitHub repositories.'
+    answer: `Most are, but not all. ${tools.filter(isOpenSource).length} of the ${tools.length} tools listed use an open-source license, and ${tools.filter(tool => tool.pricing === 'Free').length} are free to use. Each tool page shows its license and price.`
   },
   {
     question: 'How do I choose between open-source alternatives and commercial tools?',
-    answer: 'Open-source tools offer complete offline privacy, auditable source code, and freedom from vendor lock-in or recurring seat licenses. Compare tool capabilities, supported platforms, and community activity to match your exact pipeline requirements.'
+    answer: 'Start with the file types and platforms you work on, then check the license, price, and how recently the project was updated. Open-source tools let you read and change the code; commercial tools often include paid support.'
   }
 ];
 
@@ -688,13 +417,38 @@ export const pairs = config.comparisons.map(pair => pair.map(id => {
 }));
 export const pairRoute = ([a, b]) => `/compare/${a.slug}-vs-${b.slug}/`;
 
+const STOP_WORDS = new Set('a an and or the for of to in on with from into by as at is are it its that this you your all any no up via across using without including tool tools software app application program platform free open source opensource based multi complete modern native support supporting supports built real time high performance powerful fast lightweight popular easy simple advanced community hard fork full fully run runs running dedicated designed allow allowing provide providing provides feature featuring features replacement alternative create creating windows linux macos'.split(' '));
+const wordsOf = tool => new Set((`${tool.description} ${tool.tag || ''}`.toLowerCase().match(/[a-z0-9.+#]{2,}/g) || []).map(word => word.replace(/[.]+$/, '').replace(/(?<=..)s$/, '')).filter(word => !STOP_WORDS.has(word)));
+const toolWords = new Map(tools.map(tool => [tool.slug, wordsOf(tool)]));
+const wordCounts = {};
+for (const words of toolWords.values()) for (const word of words) wordCounts[word] = (wordCounts[word] || 0) + 1;
+const weight = word => Math.log(tools.length / wordCounts[word]) ** 2;
+const lengths = new Map([...toolWords].map(([id, words]) => [id, Math.sqrt([...words].reduce((sum, word) => sum + weight(word), 0)) || 1]));
+const brandSlugs = new Map(tools.map(tool => [tool.slug, new Set(getAllTargetBrands(tool).map(slug))]));
+// Site promotions are compared with unrelated tools, so those pairs do not signal similarity
+const PROMOTED = new Set(['chitra-studio', 'labelcropper']);
+const comparedWith = new Set(config.comparisons.filter(pair => !pair.some(id => PROMOTED.has(id))).flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
+
+// Rank by same job: curated comparison, shared replacement target, then similarity of what the tools do
 export function alternatives(tool) {
-  return tools.filter(item => item.slug !== tool.slug)
-    .map(item => ({ tool: item, score: (item.category === tool.category ? 100 : 0) + item.platforms.filter(p => tool.platforms.includes(p)).length * 2 + (item.pricing === tool.pricing ? 1 : 0) }))
-    .sort((a, b) => b.score - a.score).slice(0, 3).map(item => item.tool);
+  const brands = brandSlugs.get(tool.slug);
+  const words = toolWords.get(tool.slug);
+  return tools.filter(item => item.slug !== tool.slug).map(item => {
+    const itemWords = toolWords.get(item.slug);
+    const itemBrands = brandSlugs.get(item.slug);
+    const shared = [...brands].filter(brand => itemBrands.has(brand)).length;
+    const similarity = [...words].filter(word => itemWords.has(word)).reduce((sum, word) => sum + weight(word), 0) / (lengths.get(tool.slug) * lengths.get(item.slug));
+    const score = similarity * 100
+      + (comparedWith.has(`${tool.slug}|${item.slug}`) ? 35 : 0)
+      + Math.min(shared, 2) * 20
+      + (itemBrands.has(tool.slug) || brands.has(item.slug) ? 25 : 0)
+      + (item.category === tool.category ? 15 : 0)
+      + item.platforms.filter(platform => tool.platforms.includes(platform)).length
+      + (item.stars ? Math.log10(item.stars) : 0);
+    return { tool: item, score };
+  }).sort((a, b) => b.score - a.score).slice(0, 3).map(item => item.tool);
 }
 
-// Group tools into dedicated Alternative Hubs (supporting multi-brand indexing)
 const HUB_DISPLAY_NAMES = {
   office: 'Microsoft Office & 365',
   premiere: 'Adobe Premiere Pro',
@@ -710,20 +464,12 @@ for (const tool of tools) {
     const s = slug(brand);
     if (!s) continue;
     if (!rawHubs[s]) {
-      const isCreative = ['Photoshop', 'Premiere', 'Illustrator', 'Lightroom', 'After Effects', 'InDesign', 'Maya', '3ds Max', 'Cinema 4D', 'Canva', 'Figma', 'Midjourney', 'Runway', 'CapCut'].some(k => brand.includes(k));
-      const isSec = ['IDA', 'JEB', 'Burp', 'PEiD', 'WinDbg', '010 Editor', 'Peach Fuzzer'].some(k => brand.includes(k));
-      const isOffice = ['Office', 'Word', 'Excel', 'PowerPoint', '365', 'Notion', 'Slack', 'Trello', 'Evernote', 'Acrobat'].some(k => brand.includes(k));
-      const costUSD = isSec ? 1800 : isCreative ? 540 : isOffice ? 180 : 120;
-      const costINR = Math.round(costUSD * 86);
-
       rawHubs[s] = {
         name: brand,
         displayName: HUB_DISPLAY_NAMES[s] || brand,
         slug: s,
         category: tool.category,
         platforms: 'Windows, Mac & Linux',
-        costUSD,
-        costINR,
         tools: [],
         faqs: []
       };
@@ -755,20 +501,21 @@ for (const hub of Object.values(rawHubs)) {
     ? 'Windows, Mac & Linux'
     : [...platSet].join(', ');
 
-  const topNames = hub.tools.slice(0, 4).map(t => t.name).join(', ');
+  const freeTools = hub.tools.filter(t => t.pricing === 'Free');
+  const topNames = freeTools.slice(0, 4).map(t => `${t.name} (${t.license})`).join(', ');
   const disp = hub.displayName;
   hub.faqs = [
-    {
-      question: `What is the best free alternative to ${disp} in 2026?`,
-      answer: `The top free alternatives to ${disp} include ${topNames}. These tools run across ${hub.platforms} with zero mandatory enterprise subscriptions.`
-    },
+    ...(topNames ? [{
+      question: `What is a free alternative to ${disp}?`,
+      answer: `Free options listed on RevKit include ${topNames}. Compare their licenses, platforms, and features on this page.`
+    }] : []),
     {
       question: `Can I use ${disp} alternatives commercially?`,
-      answer: `Yes. Open-source alternatives licensed under MIT, Apache-2.0, BSD, and GPL allow commercial work, and freeware/freemium options provide accessible tiers for individuals and teams.`
+      answer: 'It depends on the license. MIT, Apache-2.0, BSD, and GPL tools can be used commercially, but GPL and AGPL set conditions if you distribute or host modified versions. Freeware and source-available licenses may restrict commercial use, so check each tool first.'
     },
     {
-      question: `How much can I save by replacing ${disp}?`,
-      answer: `Organizations and individual users save approximately $${hub.costUSD} (₹${hub.costINR.toLocaleString('en-IN')}) per seat annually by switching from paid ${disp} licenses.`
+      question: `Which ${disp} alternatives are open source?`,
+      answer: hub.tools.some(isOpenSource) ? `${hub.tools.filter(isOpenSource).map(t => t.name).join(', ')}.` : `None of the ${disp} alternatives listed here use an open-source license.`
     }
   ];
 }
@@ -890,7 +637,7 @@ export const pages = [
       kind: 'alternative',
       target: hub,
       title: `Best Free ${disp} Alternatives (2026)`,
-      description: metaDescription(`Compare ${hub.tools.length} best free ${disp} alternatives in 2026: ${top3}. Save ~$${hub.costUSD}/yr on ${hub.platforms} with zero subscriptions.`)
+      description: metaDescription(`Compare ${hub.tools.length} best free ${disp} alternatives in 2026: ${top3}. Licenses, platforms, and features side by side.`)
     };
   }),
   {
@@ -956,22 +703,19 @@ export function getToolFaqs(tool) {
   if (tool.custom_faqs && Array.isArray(tool.custom_faqs) && tool.custom_faqs.length > 0) {
     return tool.custom_faqs;
   }
-  const brand = getTargetBrand(tool);
-  const isClosed = CLOSED_SOURCE_OR_FREEWARE.has(tool.slug) || CLOSED_LICENSES.has(tool.license) || tool.pricing === 'Paid';
+  const similar = alternatives(tool).map(item => item.name);
   return [
     {
-      question: isClosed ? `Is ${tool.name} free to use?` : `Is ${tool.name} free and open source?`,
-      answer: isClosed
-        ? `${tool.name} is available under ${withArticle(tool.license)} license (${tool.pricing} tier) across ${platStr(tool)}.`
-        : `Yes. ${tool.name} is ${tool.pricing === 'Free' ? 'completely free and open source' : tool.pricing} under the ${tool.license} license, with full source code available on GitHub.`
+      question: `Is ${tool.name} free and open source?`,
+      answer: `${isOpenSource(tool) ? 'Yes' : 'Not fully open source'}. ${toolSummary(tool).split('. It runs on')[0]}.`
     },
     {
-      question: `How to access or download ${tool.name} for ${platStr(tool)}?`,
-      answer: `You can access ${tool.name} for ${platStr(tool)} directly from its official site (${tool.url || 'project website'})${tool.github ? ` or official GitHub repository (${tool.github})` : ''}.`
+      question: `Where can I download ${tool.name}?`,
+      answer: `Get it from ${tool.url}${tool.github && tool.github !== tool.url ? ` or its GitHub repository, ${tool.github}` : ''}. It is available for ${tool.platforms.join(', ')}.`
     },
     {
-      question: `What is ${tool.name} an alternative to?`,
-      answer: `${tool.name} is a high-performance alternative to ${brand ? `${tool.replaces || brand}` : `commercial ${tool.category.toLowerCase()} software`}, offering fast cross-platform workflows on ${platStr(tool)}.`
+      question: `What are the alternatives to ${tool.name}?`,
+      answer: `Similar tools include ${similar.join(', ')}. ${tool.name} is itself used in place of ${tool.replaces}.`
     }
   ];
 }
@@ -1058,7 +802,7 @@ export function schemaFor(page) {
       name: tool.name,
       description: page.description,
       applicationCategory: tool.category === 'Software' || tool.category === 'Audio' ? 'MultimediaApplication, ProductivityApplication' : 'DeveloperApplication, SecurityApplication',
-      applicationSubCategory: brand ? `${brand} Replacement · Open Source Alternative` : `${tool.category} Software`,
+      applicationSubCategory: brand ? `${brand} alternative` : tool.category,
       keywords: tool.seo_keywords || (brand ? `${tool.name}, ${tool.name} download, ${brand} replacement, ${brand} alternative, free ${brand} alternative 2026, ${tool.category}` : `${tool.name}, ${tool.name} download, alternative, ${tool.category}`),
       operatingSystem: tool.platforms.join(', '),
       license: tool.license,
@@ -1072,8 +816,7 @@ export function schemaFor(page) {
     if (allBrands.length > 0) {
       software.isSimilarTo = allBrands.map(b => ({
         '@type': 'SoftwareApplication',
-        name: b,
-        description: `Commercial software replaced by ${tool.name}`
+        name: b
       }));
     }
     if (tool.pricing === 'Free') {
@@ -1101,19 +844,6 @@ export function schemaFor(page) {
       }))
     });
 
-    const steps = getQuickStartSteps(tool);
-    graph.push({
-      '@type': 'HowTo',
-      '@id': url + '#howto',
-      name: `How to Install and Run ${tool.name}`,
-      description: `Step-by-step setup and operational guide for ${tool.name}.`,
-      step: steps.map((s, idx) => ({
-        '@type': 'HowToStep',
-        position: idx + 1,
-        name: s.title,
-        text: s.text
-      }))
-    });
   }
 
   // Dynamic FAQPage for Comparison pages
@@ -1150,7 +880,7 @@ export function schemaFor(page) {
           name: `Are ${toolA.name} and ${toolB.name} free and open source?`,
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `${toolA.name} is ${toolA.pricing === 'Free' ? 'free' : toolA.pricing} under ${toolA.license}, and ${toolB.name} is ${toolB.pricing === 'Free' ? 'free' : toolB.pricing} under ${toolB.license}. Both offer local execution without cloud vendor lock-in.`
+            text: `${toolA.name} is ${toolA.pricing === 'Free' ? 'free' : toolA.pricing} under ${toolA.license}, and ${toolB.name} is ${toolB.pricing === 'Free' ? 'free' : toolB.pricing} under ${toolB.license}.`
           }
         }
       ]

@@ -28,7 +28,6 @@ const script = page.kind === 'directory' ? 'directory.js' : page.kind === 'submi
     <link rel="canonical" href={canonical(page.route)} />
     <link rel="alternate" hreflang="x-default" href={canonical(page.route)} />
     <link rel="alternate" hreflang="en" href={canonical(page.route)} />
-    <!-- Global 196 Countries Reach & Geotargeting -->
     <meta name="coverage" content="Worldwide" />
     <meta name="distribution" content="Global" />
     <meta name="rating" content="General" />
@@ -69,7 +68,7 @@ const script = page.kind === 'directory' ? 'directory.js' : page.kind === 'submi
     <link rel="apple-touch-icon" sizes="180x180" href={href('/apple-touch-icon.png')} />
     <link rel="icon" sizes="any" href={href('/favicon.ico')} />
     <link rel="shortcut icon" href={href('/favicon.ico')} />
-    <link rel="stylesheet" href={href('/assets/style.css?v=17')} />
+    <link rel="stylesheet" href={href('/assets/style.css?v=18')} />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\u003c')} />}
   </head>
   <body>

@@ -4,15 +4,11 @@ import {
   href,
   seed,
   getTargetBrand,
-  getQuickStartSteps,
   catRoles,
-  catKeywords,
   platStr,
   pairs,
   pairRoute,
-  getCategorySpecs,
-  getCategoryAltTitle,
-  getCategoryAltSummary,
+  toolSummary,
   getInstallCommands,
   alternativeHubs,
   starterStacks,
@@ -23,16 +19,18 @@ import ToolCard, { Badges } from './ToolCard';
 
 export default function ToolDetail({ tool }) {
   const brand = getTargetBrand(tool);
-  const steps = getQuickStartSteps(tool);
   const platforms = platStr(tool);
   const catRole = catRoles[tool.category] || tool.category;
-  const catKw = catKeywords[tool.category] || 'software';
   const h1Title = tool.h1_title || (brand ? `${tool.name} — Free ${brand} Alternative` : `${tool.name} — ${catRole}`);
   const toolFaqs = getToolFaqs(tool);
 
-  const specs = getCategorySpecs(tool);
-  const altTitle = getCategoryAltTitle(tool);
-  const altSummary = getCategoryAltSummary(tool);
+  const similar = alternatives(tool);
+  const factors = [
+    ['What it does', item => item.description],
+    ['Price', item => item.pricing],
+    ['License', item => item.license],
+    ['Platforms', item => item.platforms.join(', ')]
+  ];
   const installCmds = getInstallCommands(tool);
 
   const brandSlug = brand ? slug(brand) : null;
@@ -66,16 +64,15 @@ export default function ToolDetail({ tool }) {
         </div>
 
         <div className="alt-highlight">
-          <div className="alt-highlight-badge">{tool.tag || (brand ? `${brand} Replacement` : 'Verified Open Source')}</div>
-          <h3>{altTitle}</h3>
-          <p>{altSummary}</p>
+          <h2>What is {tool.name}?</h2>
+          <p>{toolSummary(tool)}</p>
         </div>
 
         {/* Section 1: Intent-Driven Download & Package Manager Heading */}
         <div className="tool-section">
           <h2>Download &amp; Install {tool.name} ({platforms})</h2>
           <p className="section-intro">
-            Official binaries, release archives, and source code for {tool.name} are available for <strong>{platforms}</strong> under the <strong>{tool.license}</strong> license. Download or install via verified channels:
+            {tool.name} is available for <strong>{platforms}</strong> under the <strong>{tool.license}</strong> license. Use the project's own links:
           </p>
 
           {/* Quick Install Snippet - ONLY rendered if verified install command exists */}
@@ -107,10 +104,7 @@ export default function ToolDetail({ tool }) {
           <div className="download-cta-box">
             <div className="download-cta-details">
               <strong>{tool.name} ({tool.pricing})</strong>
-              <span>License: {tool.license} · Architecture: {platforms} · Offline Privacy Guaranteed</span>
-              <span style={{ display: 'block', fontSize: '11px', color: '#6B4D66', marginTop: '4px' }}>
-                Global 196-Country Access · Zero Telemetry · Free from Geoblocking
-              </span>
+              <span>License: {tool.license} · Platforms: {platforms}</span>
             </div>
             <div className="download-cta-actions">
               {tool.url && <a className="button" href={tool.url} target="_blank" rel="noopener noreferrer">Download Official ↗</a>}
@@ -119,177 +113,52 @@ export default function ToolDetail({ tool }) {
           </div>
         </div>
 
-        {/* Section 2: Intent-Driven Category-Aware Why Use Heading */}
-        <div className="tool-section">
-          <h2>Why Use {tool.name} for {catKw}?</h2>
-          <div className="highlights-grid">
-            {specs.isRE ? (
-              <>
-                <div className="highlight-card">
-                  <h4>Architectures &amp; Formats</h4>
-                  <p>Analyzes {specs.architectures} binaries and {specs.formats} formats.</p>
-                </div>
-                <div className="highlight-card">
-                  <h4>Local-first privacy</h4>
-                  <p>Runs natively on {platforms} with zero telemetry, data tracking, or mandatory cloud accounts.</p>
-                </div>
-                <div className="highlight-card">
-                  <h4>Zero subscription fees</h4>
-                  <p>Licensed under {tool.license} with 100% {tool.pricing.toLowerCase()} access for security analysts and developers.</p>
-                </div>
-              </>
-            ) : (
-              <>
-                {specs.formats ? (
-                  <div className="highlight-card">
-                    <h4>Open standards &amp; file compatibility</h4>
-                    <p>Works natively with {specs.formats} with zero vendor lock-in or proprietary paywalls.</p>
-                  </div>
-                ) : (
-                  <div className="highlight-card">
-                    <h4>Open standards &amp; data privacy</h4>
-                    <p>Works natively with open industry standards with complete local control and zero vendor lock-in.</p>
-                  </div>
-                )}
-                <div className="highlight-card">
-                  <h4>Local-first privacy</h4>
-                  <p>Runs natively on {platforms} with zero telemetry, tracking scripts, or compulsory cloud accounts.</p>
-                </div>
-                <div className="highlight-card">
-                  <h4>Zero subscription fees</h4>
-                  <p>Licensed under {tool.license} with 100% {tool.pricing.toLowerCase()} access for developers, creators, and teams.</p>
-                </div>
-              </>
-            )}
-          </div>
-          <ul className="feature-list" style={{ marginTop: '1.25rem' }}>
-            <li>{tool.description}</li>
-            {brand && (
-              <li>
-                {['Commercial', 'Freeware', 'Proprietary', 'Closed Source'].includes(tool.license)
-                  ? `Direct alternative to ${tool.replaces || brand} accessible across ${platforms}.`
-                  : `Direct open-source replacement for ${tool.replaces || brand} with full data sovereignty and zero vendor lock-in.`}
-              </li>
-            )}
-            {specs.isRE ? (
-              <>
-                <li>Supported CPU architectures: {specs.architectures}.</li>
-                <li>Supported file formats: {specs.formats}.</li>
-                <li>Primary capability: {specs.focus}.</li>
-              </>
-            ) : (
-              <>
-                <li>Supported document &amp; media formats: {specs.formats}.</li>
-                <li>Primary workflow advantage: {specs.focus}.</li>
-              </>
-            )}
-            <li>Native cross-platform execution on {platforms}.</li>
-            <li>
-              {['Commercial', 'Freeware', 'Proprietary', 'Closed Source'].includes(tool.license)
-                ? `Distributed under ${tool.license} license (${tool.pricing} tier).`
-                : `Fully verifiable open-source codebase licensed under ${tool.license}.`}
-            </li>
-          </ul>
-        </div>
-
-        {/* Section 3: Brand Comparison Table (if brand exists) */}
-        {brand && (
+        {tool.formats && (
           <div className="tool-section">
-            <div className="table-header-row">
-              <h2>{tool.name} vs {brand} — Quick Comparison</h2>
-            </div>
-
-            {/* Desktop Full Table View */}
-            <div className="comparison-table-desktop">
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col" style={{ width: '25%' }}>Comparison Factor</th>
-                      <th scope="col" style={{ width: '38%' }}>{tool.name} (Open Source)</th>
-                      <th scope="col" style={{ width: '37%' }}>{brand} (Commercial)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row"><strong>Cost &amp; Pricing</strong></th>
-                      <td>{tool.pricing === 'Free' ? '100% Free' : tool.pricing} ({tool.license})</td>
-                      <td>Paid Subscription / Per-Seat Fees</td>
-                    </tr>
-                    <tr>
-                      <th scope="row"><strong>Data Privacy &amp; Hosting</strong></th>
-                      <td>100% Local ({platforms})</td>
-                      <td>Cloud Hosted / Proprietary Servers</td>
-                    </tr>
-                    <tr>
-                      <th scope="row"><strong>Source Code &amp; Auditing</strong></th>
-                      <td>Fully Auditable on GitHub</td>
-                      <td>Closed Proprietary Black Box</td>
-                    </tr>
-                    <tr>
-                      <th scope="row"><strong>Workflow &amp; Formats</strong></th>
-                      <td>Open standards with zero lock-in</td>
-                      <td>Strict Vendor Lock-in &amp; API Limits</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* Mobile Fitted Comparison Cards */}
-            <div className="comparison-cards-mobile">
-              <div className="spec-card">
-                <div className="spec-card-factor">Cost &amp; Pricing</div>
-                <div className="spec-card-rows">
-                  <div className="spec-card-row spec-row-tool">
-                    <span className="spec-lbl">{tool.name}</span>
-                    <span className="spec-val">{tool.pricing === 'Free' ? '100% Free' : tool.pricing} ({tool.license})</span>
-                  </div>
-                  <div className="spec-card-row spec-row-brand">
-                    <span className="spec-lbl">{brand}</span>
-                    <span className="spec-val">Paid Subscription / Per-Seat</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="spec-card">
-                <div className="spec-card-factor">Data Privacy &amp; Hosting</div>
-                <div className="spec-card-rows">
-                  <div className="spec-card-row spec-row-tool">
-                    <span className="spec-lbl">{tool.name}</span>
-                    <span className="spec-val">100% Local ({platforms})</span>
-                  </div>
-                  <div className="spec-card-row spec-row-brand">
-                    <span className="spec-lbl">{brand}</span>
-                    <span className="spec-val">Cloud Hosted / Remote Servers</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="spec-card">
-                <div className="spec-card-factor">Source Code &amp; Auditing</div>
-                <div className="spec-card-rows">
-                  <div className="spec-card-row spec-row-tool">
-                    <span className="spec-lbl">{tool.name}</span>
-                    <span className="spec-val">Fully Auditable on GitHub</span>
-                  </div>
-                  <div className="spec-card-row spec-row-brand">
-                    <span className="spec-lbl">{brand}</span>
-                    <span className="spec-val">Closed Proprietary Black Box</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {hub && (
-              <p style={{ marginTop: '16px' }}>
-                <a className="text-link" href={href(`/alternatives/${hub.slug}/`)}>
-                  View all {hub.tools.length} open-source alternatives to {brand} →
-                </a>
-              </p>
-            )}
+            <h2>Supported formats</h2>
+            <p>{tool.formats}</p>
           </div>
         )}
+
+        {/* Compare against tools that do the same job, using dataset fields only */}
+        <div className="tool-section">
+          <div className="table-header-row"><h2>{tool.name} compared with similar tools</h2></div>
+          <div className="comparison-table-desktop similar-tools">
+            <div className="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Tool</th>{factors.map(([label]) => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+                <tbody>
+                  {[tool, ...similar].map(item => (
+                    <tr key={item.slug}>
+                      <th scope="row">{item.slug === tool.slug ? item.name : <a className="text-link" href={href(`/tools/${item.slug}/`)}>{item.name}</a>}</th>
+                      {factors.map(([label, value]) => <td key={label}>{value(item)}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="comparison-cards-mobile">
+            {factors.map(([label, value]) => (
+              <div className="spec-card" key={label}>
+                <div className="spec-card-factor">{label}</div>
+                <div className="spec-card-rows">
+                  {[tool, ...similar].map(item => (
+                    <div className={`spec-card-row ${item.slug === tool.slug ? 'spec-row-tool' : 'spec-row-brand'}`} key={item.slug}>
+                      <span className="spec-lbl">{item.name}</span>
+                      <span className="spec-val">{value(item)}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          {hub && (
+            <p style={{ marginTop: '16px' }}>
+              <a className="text-link" href={href(`/alternatives/${hub.slug}/`)}>View all {hub.tools.length} alternatives to {brand} →</a>
+            </p>
+          )}
+        </div>
 
         {/* Section 4: Only render CLI / MCP / Automation if tool actually supports it */}
         {(tool.has_mcp || tool.has_cli) && (
@@ -350,7 +219,6 @@ export default function ToolDetail({ tool }) {
             <dt>Repository</dt><dd>{tool.github ? <a href={tool.github} target="_blank" rel="noopener noreferrer">{new URL(tool.github).pathname.slice(1)} ↗</a> : 'Not listed'}</dd>
             <dt>Dataset date</dt><dd>{seed.generated}</dd>
           </dl>
-          <p className="small muted">Open source allows direct inspection, customization, and local execution. Review license terms for deployment.</p>
         </div>
 
         {matchingStacks.length > 0 && (
@@ -388,27 +256,6 @@ export default function ToolDetail({ tool }) {
           </div>
         )}
 
-        <div className="quickstart-box">
-          <span className="eyebrow">QUICK START GUIDE</span>
-          <h3 className="quickstart-title">How to Install &amp; Run {tool.name}</h3>
-          <ol className="quickstart-steps">
-            {steps.map(s => (
-              <li key={s.step} className="quickstart-step">
-                <div className="step-header">
-                  <span className="step-badge">{s.step}</span>
-                  <span className="step-name">{s.title}</span>
-                </div>
-                <p className="step-desc">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-          {tool.github && (
-            <a className="quickstart-link" href={tool.github} target="_blank" rel="noopener noreferrer">
-              <span>View repo &amp; releases</span>
-              <span>↗</span>
-            </a>
-          )}
-        </div>
       </aside>
     </section>
 
@@ -419,9 +266,9 @@ export default function ToolDetail({ tool }) {
           <span className="eyebrow">COMPARE &amp; REPLACE</span>
           <h2>{tool.name} vs Alternatives</h2>
         </div>
-        <span className="muted small">Ranked by category, then platform overlap</span>
+        <span className="muted small">Ranked by what they replace and what they do</span>
       </div>
-      <div className="tool-grid">{alternatives(tool).map(item => <ToolCard key={item.slug} tool={item}/>)}</div>
+      <div className="tool-grid">{similar.map(item => <ToolCard key={item.slug} tool={item}/>)}</div>
     </section>
   </>;
 }

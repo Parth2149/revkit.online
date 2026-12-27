@@ -1189,3 +1189,33 @@ html, body {
   margin: 28px auto 0;
   border: 0;
 }
+
+/* Let wide tables scroll inside their column instead of stretching the page */
+.detail > *,
+.tool-section {
+  min-width: 0;
+}
+.similar-tools th,
+.similar-tools td {
+  width: auto;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.similar-tools td:nth-child(2) {
+  width: 42%;
+  min-width: 200px;
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  .brand-domain {
+    display: none;
+  }
+  header nav {
+    gap: 14px;
+    font-size: 13px;
+  }
+  .nav-submit {
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+}

@@ -121,7 +121,7 @@ export default function Stacks({ stack }) {
               <span className="step-name">Execute Analysis &amp; Production</span>
             </div>
             <p className="step-desc">
-              Chain tools across your workflow with complete data sovereignty and zero vendor lock-in.
+              Use the tools together, passing the output of one into the next.
             </p>
           </li>
         </ol>
@@ -138,7 +138,7 @@ export default function Stacks({ stack }) {
         <div className="faq-grid">
           <article className="faq-card">
             <h3>Is this entire stack free for commercial use?</h3>
-            <p>Yes. The tools in this stack are licensed under verified open-source licenses allowing commercial research and development.</p>
+            <p>Not necessarily. Licenses differ between tools, and some are freeware or proprietary. Check the license on each tool page before commercial use.</p>
           </article>
           <article className="faq-card">
             <h3>Which operating systems are supported?</h3>
