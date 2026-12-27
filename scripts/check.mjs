@@ -108,6 +108,14 @@ for (const file of allDistFiles) {
 assert.ok(await stat(path.join(root, 'e8f49a37c15b4970a2f96e48bc72d1a3.txt')).catch(()=>false), 'Missing IndexNow key in dist');
 assert.ok(await stat(path.join(root, '_headers')).catch(()=>false), 'Missing _headers in dist');
 
+// Vercel ignores public/_redirects, so the live redirects are the ones in vercel.json
+const redirects = JSON.parse(await readFile('vercel.json', 'utf8')).redirects;
+assert.equal(new Set(redirects.map(r => r.source)).size, redirects.length, 'Duplicate redirect source in vercel.json');
+for (const { source, destination } of redirects) {
+  assert.ok(!sitemapUrls.some(url => new URL(url).pathname === source), `Redirect hides a real page: ${source}`);
+  assert.ok(sitemapUrls.some(url => new URL(url).pathname === destination), `Redirect target missing: ${source} -> ${destination}`);
+}
+
 // Verify robots.txt and llms.txt public accessibility
 const robotsTxt = await readFile(path.join(root, 'robots.txt'), 'utf8');
 assert.ok(robotsTxt.includes('User-agent: Googlebot'), 'robots.txt missing Googlebot');
