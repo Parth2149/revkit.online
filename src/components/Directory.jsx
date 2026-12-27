@@ -71,6 +71,7 @@ export default function Directory({ category }) {
       </form>
       <div className="results-bar"><p id="result-count" role="status" aria-live="polite">{list.length} tools to explore</p></div>
       <div className="tool-grid" id="tool-grid">{list.map(tool => <ToolCard key={tool.slug} tool={tool} />)}</div>
+      <button type="button" id="load-more" className="button load-more" hidden>Load more tools</button>
       <div id="empty" className="empty" hidden><h3>No matching tools</h3><p>Try another search or reset your filters.</p><button id="empty-reset" className="button">Reset filters</button></div>
       <noscript><p>All tools are listed above. Enable JavaScript to use search and filters.</p></noscript>
       <p className="dataset-note">Collection updated {seed.generated}. Check official documentation for details.</p>

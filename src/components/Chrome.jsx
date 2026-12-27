@@ -3,7 +3,7 @@ import { href } from '../lib/catalog';
 
 export function Logo() {
   return <>
-    <img src={href('/assets/logo.png')} alt="" width="32" height="32" className="brand-logo-img" />
+    <img src={href('/assets/logo-96.png')} alt="" width="32" height="32" className="brand-logo-img" />
     <span>Rev<span className="brand-kit">Kit</span><span className="brand-domain">.online</span></span>
   </>;
 }

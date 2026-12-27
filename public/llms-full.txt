@@ -117,8 +117,8 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: Manual Frida Scripting
-- GitHub: https://github.com/wyozi/medusa
-- Official: https://github.com/wyozi/medusa
+- GitHub: https://github.com/Ch0pin/medusa
+- Official: https://github.com/Ch0pin/medusa
 
 ### [Relic](https://revkit.online/tools/relic/)
 - Description: Applies automated binary patches, decompilation scripts, and analysis to Ghidra.
@@ -178,7 +178,7 @@
 - Pricing: Free
 - Replaces: IDA Pro
 - GitHub: https://github.com/inguma/bokken
-- Official: https://inguma.eu/projects/bokken
+- Official: https://github.com/inguma/bokken
 
 ### [Medusa Disassembler](https://revkit.online/tools/medusa-disassembler/)
 - Description: Modular interactive disassembler framework supporting multiple architectures and automated binary slicing.
@@ -187,8 +187,8 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: IDA Pro
-- GitHub: https://github.com/wjp/medusa
-- Official: https://github.com/wjp/medusa
+- GitHub: https://github.com/wisk/medusa
+- Official: https://github.com/wisk/medusa
 
 ### [Reko Decompiler](https://revkit.online/tools/reko-decompiler/)
 - Description: Open-source binary decompiler supporting multiple architectures, micro-architectures, and file formats.
@@ -207,7 +207,7 @@
 - License: BSD-3-Clause
 - Pricing: Free
 - Replaces: Hex-Rays Decompiler
-- GitHub: https://github.com/boomerang-project/boomerang
+- GitHub: https://github.com/BoomerangDecompiler/boomerang
 - Official: https://boomerang.sourceforge.net/
 
 ### [Pyew](https://revkit.online/tools/pyew/)
@@ -307,8 +307,8 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: Hopper Disassembler
-- GitHub: https://github.com/ant4g0nist/Mac-A-Mal
-- Official: https://github.com/ant4g0nist/Mac-A-Mal
+- GitHub: https://github.com/phdphuc/mac-a-mal
+- Official: https://github.com/phdphuc/mac-a-mal
 
 ### [Ovd Decompiler](https://revkit.online/tools/ovd-decompiler/)
 - Description: Experimental open-source static binary decompiler with semantic AST type recovery.
@@ -327,8 +327,8 @@
 - License: Apache-2.0
 - Pricing: Free
 - Replaces: 010 Editor
-- GitHub: https://github.com/codisec/veles
-- Official: https://codisec.com/veles/
+- GitHub: https://github.com/codilime/veles
+- Official: https://github.com/codilime/veles
 
 ### [HexRaysCodeXplorer](https://revkit.online/tools/hexrayscodexplorer/)
 - Description: Hex-Rays Decompiler plugin for C++ type reconstruction and virtual table exploration.
@@ -824,7 +824,6 @@
 - License: BSD-3-Clause
 - Pricing: Free
 - Replaces: Brave / Incognito Mode
-- GitHub: https://github.com/torproject/tor-browser
 - Official: https://www.torproject.org
 
 ### [Apache Guacamole](https://revkit.online/tools/apache-guacamole/)
@@ -954,7 +953,6 @@
 - License: GPL-2.0
 - Pricing: Free
 - Replaces: Argus Flow
-- GitHub: https://github.com/cmu-sei/yaf
 - Official: https://tools.netsa.cert.org/yaf/
 
 ### [Netwox Toolbox](https://revkit.online/tools/netwox-toolbox/)
@@ -1246,7 +1244,6 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: Adobe Premiere Pro / Final Cut
-- GitHub: https://github.com/blackmagic-design/davinci-resolve
 - Official: https://www.blackmagicdesign.com/products/davinciresolve
 
 ### [Penpot](https://revkit.online/tools/penpot/)
@@ -1456,7 +1453,6 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: Adobe Acrobat DC
-- GitHub: https://github.com/GEEKYGIZMO/PDF24
 - Official: https://www.pdf24.org
 
 ### [Stirling-PDF](https://revkit.online/tools/stirling-pdf/)
@@ -1746,7 +1742,6 @@
 - License: MIT
 - Pricing: Free
 - Replaces: Canva Pro
-- GitHub: https://github.com/lavrton/polotno-studio
 - Official: https://studio.polotno.com
 
 ### [OpenDesign](https://revkit.online/tools/opendesign/)
@@ -1776,8 +1771,8 @@
 - License: Apache-2.0
 - Pricing: Free
 - Replaces: ElevenLabs
-- GitHub: https://github.com/ResembleAI/chatterbox
-- Official: https://github.com/ResembleAI/chatterbox
+- GitHub: https://github.com/resemble-ai/chatterbox
+- Official: https://github.com/resemble-ai/chatterbox
 
 ### [OpenSEO](https://revkit.online/tools/openseo/)
 - Description: Audits website search health, tracks keyword rankings, and monitors backlinks.
@@ -1826,7 +1821,6 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: Affinity Designer / Illustrator
-- GitHub: https://github.com/jarek-foksa/boxy-svg
 - Official: https://boxy-svg.com
 
 ### [Pinta](https://revkit.online/tools/pinta/)
@@ -1856,7 +1850,7 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: Final Cut Pro / Premiere
-- GitHub: https://github.com/olive-video-editor/olive
+- GitHub: https://github.com/olive-editor/olive
 - Official: https://www.olivevideoeditor.org
 
 ### [SadTalker](https://revkit.online/tools/sadtalker/)
@@ -1896,8 +1890,8 @@
 - License: Apache-2.0
 - Pricing: Free
 - Replaces: Descript
-- GitHub: https://github.com/ml-explore/autocut
-- Official: https://github.com/ml-explore/autocut
+- GitHub: https://github.com/mli/autocut
+- Official: https://github.com/mli/autocut
 
 ### [OpenShot](https://revkit.online/tools/openshot/)
 - Description: Edits video clips with keyframe animations, 3D animated titles, and audio waveforms.
@@ -1926,7 +1920,7 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: Adobe After Effects / Lottie
-- GitHub: https://github.com/Glaxnimate/Glaxnimate
+- GitHub: https://github.com/KDE/glaxnimate
 - Official: https://glaxnimate.mattbas.org
 
 ### [Ardour](https://revkit.online/tools/ardour/)
@@ -2207,7 +2201,7 @@
 - Pricing: Free
 - Replaces: WeTransfer
 - GitHub: https://github.com/timvisee/send
-- Official: https://send.viscon.io
+- Official: https://send.vis.ee
 
 ### [BorgBackup](https://revkit.online/tools/borgbackup/)
 - Description: Creates deduplicated, authenticated, and cryptographically encrypted system backups.
@@ -2436,7 +2430,6 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: GitHub / Gitea Commercial
-- GitHub: https://github.com/forgejo/forgejo
 - Official: https://forgejo.org
 
 ### [OneDev](https://revkit.online/tools/onedev/)
@@ -2446,7 +2439,7 @@
 - License: MIT
 - Pricing: Free
 - Replaces: GitHub / Jira Software
-- GitHub: https://github.com/thedevops/onedev
+- GitHub: https://github.com/theonedev/onedev
 - Official: https://onedev.io
 
 ### [Drone CI](https://revkit.online/tools/drone-ci/)
@@ -2586,7 +2579,7 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: Postman gRPC
-- GitHub: https://github.com/kreya-app/kreya
+- GitHub: https://github.com/riok/Kreya
 - Official: https://kreya.app
 
 ### [Redoc](https://revkit.online/tools/redoc/)
@@ -2716,7 +2709,7 @@
 - License: Apache-2.0
 - Pricing: Free
 - Replaces: Splunk Log Viewer
-- GitHub: https://github.com/logdyhq/logdy
+- GitHub: https://github.com/logdyhq/logdy-core
 - Official: https://logdy.dev
 
 ### [Dozzle](https://revkit.online/tools/dozzle/)
@@ -2857,7 +2850,7 @@
 - Pricing: Free
 - Replaces: Langflow / Zapier Central
 - GitHub: https://github.com/FlowiseAI/Flowise
-- Official: https://flowiseai.com
+- Official: https://github.com/FlowiseAI/Flowise
 
 ### [Langflow](https://revkit.online/tools/langflow/)
 - Description: Visual dynamic graph framework that allows anyone to build multi-agent and RAG applications with Python and LangChain.
@@ -3237,7 +3230,7 @@
 - Pricing: Free
 - Replaces: OpenAI Playground
 - GitHub: https://github.com/lm-sys/FastChat
-- Official: https://chat.lmsys.org
+- Official: https://github.com/lm-sys/FastChat
 
 ### [MinIO](https://revkit.online/tools/minio/)
 - Description: High-performance, S3-compatible object storage server designed for large-scale AI/ML workloads and cloud-native infrastructure.
@@ -3256,7 +3249,7 @@
 - License: AGPL-3.0
 - Pricing: Free
 - Replaces: AWS S3
-- GitHub: https://github.com/dxflrs/garage
+- GitHub: https://github.com/deuxfleurs-org/garage
 - Official: https://garagehq.deuxfleurs.fr
 
 ### [SeaweedFS](https://revkit.online/tools/seaweedfs/)
@@ -3417,7 +3410,7 @@
 - Pricing: Free
 - Replaces: MongoDB Atlas
 - GitHub: https://github.com/FerretDB/FerretDB
-- Official: https://www.ferretdb.com
+- Official: https://github.com/FerretDB/FerretDB
 
 ### [SurrealDB](https://revkit.online/tools/surrealdb/)
 - Description: Multi-model cloud database for web, mobile, and serverless apps integrating documents, graphs, and geospatial data into SQL-like queries.
@@ -3796,7 +3789,6 @@
 - License: GPL-2.0
 - Pricing: Free
 - Replaces: SketchUp / Chief Architect
-- GitHub: https://github.com/archiloque/sweethome3d
 - Official: https://www.sweethome3d.com
 
 ### [Dust3D](https://revkit.online/tools/dust3d/)
@@ -3806,7 +3798,7 @@
 - License: MIT
 - Pricing: Free
 - Replaces: ZBrush Base Meshing
-- GitHub: https://github.com/sunspider/dust3d
+- GitHub: https://github.com/huxingyi/dust3d
 - Official: https://dust3d.org
 
 ### [MeshLab](https://revkit.online/tools/meshlab/)
@@ -3956,7 +3948,6 @@
 - License: GPL-2.0
 - Pricing: Free
 - Replaces: Toon Boom Animation
-- GitHub: https://github.com/maefloresta/tupitube
 - Official: https://www.tupitube.com
 
 ### [Flowblade](https://revkit.online/tools/flowblade/)
@@ -4067,7 +4058,7 @@
 - Pricing: Free
 - Replaces: Corel Painter
 - GitHub: https://github.com/mypaint/mypaint
-- Official: https://mypaint.org
+- Official: https://www.mypaint.app/
 
 ### [Pixelorama](https://revkit.online/tools/pixelorama/)
 - Description: Free and open source 2D sprite editor and pixel art animator made with the Godot Engine with timeline and onion skinning.
@@ -4177,7 +4168,7 @@
 - Pricing: Free
 - Replaces: ZBrush Web Sculptor
 - GitHub: https://github.com/stephomi/sculptgl
-- Official: https://stephomi.github.io/sculptgl
+- Official: https://stephaneginier.com/sculptgl/
 
 ### [TreeIt](https://revkit.online/tools/treeit/)
 - Description: Free real-time 3D tree and foliage generator designed to create realistic vegetation models for games and CGI renders.
@@ -4186,7 +4177,6 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: SpeedTree
-- GitHub: https://github.com/TreeIt/treeit
 - Official: https://www.evolved-software.com/treeit/treeit
 
 ### [Wick Editor](https://revkit.online/tools/wick-editor/)
@@ -4196,7 +4186,7 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: Adobe Flash / Animate
-- GitHub: https://github.com/Wick-Editor/wick-editor
+- GitHub: https://github.com/Wicklets/wick-editor
 - Official: https://www.wickeditor.com
 
 ### [OpenBoard](https://revkit.online/tools/openboard/)
@@ -4276,7 +4266,6 @@
 - License: GPL-2.0
 - Pricing: Free
 - Replaces: Sibelius / Cubase MIDI
-- GitHub: https://github.com/rosegardenmusic/rosegarden
 - Official: https://www.rosegardenmusic.com
 
 ### [MuseScore](https://revkit.online/tools/musescore/)
@@ -4336,7 +4325,6 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: Renoise / Modular Synths
-- GitHub: https://github.com/nightradio/sunvox
 - Official: https://warmplace.ru/soft/sunvox
 
 ### [Bespoke Synth](https://revkit.online/tools/bespoke-synth/)
@@ -4416,7 +4404,7 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: Arturia Oberheim SEM
-- GitHub: https://github.com/discoDSP/ob-xd
+- GitHub: https://github.com/reales/OB-Xd
 - Official: https://www.discodsp.com/obxd
 
 ### [Helm](https://revkit.online/tools/helm/)
@@ -4456,7 +4444,6 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: Native Instruments Battery 4
-- GitHub: https://github.com/apisonic/speedrum
 - Official: https://apisoniclabs.com/speedrum-lite.html
 
 ### [LinuxSampler](https://revkit.online/tools/linuxsampler/)
@@ -4476,7 +4463,6 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: Native Instruments Kontakt
-- GitHub: https://github.com/decent-audio/decent-sampler
 - Official: https://www.decentsamples.com
 
 ### [LSP Plugins](https://revkit.online/tools/lsp-plugins/)
@@ -4516,7 +4502,6 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: Soundtoys Audio Plugins
-- GitHub: https://github.com/Chowdhury-DSP/ChowDSP
 - Official: https://chowdsp.com
 
 ### [Odin 2 Synthesizer](https://revkit.online/tools/odin-2-synthesizer/)
@@ -4626,7 +4611,6 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: Apple Music Desktop
-- GitHub: https://github.com/gnumdk/lollypop
 - Official: https://wiki.gnome.org/Apps/Lollypop
 
 ### [Navidrome](https://revkit.online/tools/navidrome/)
@@ -4666,7 +4650,6 @@
 - License: AGPL-3.0
 - Pricing: Free
 - Replaces: SoundCloud / Bandcamp
-- GitHub: https://github.com/funkwhale/funkwhale
 - Official: https://funkwhale.audio
 
 ### [MusicBrainz Picard](https://revkit.online/tools/musicbrainz-picard/)
@@ -4696,7 +4679,6 @@
 - License: GPL-2.0
 - Pricing: Free
 - Replaces: Adobe Audition
-- GitHub: https://github.com/traverso-daw/traverso
 - Official: https://traverso-daw.org
 
 ### [Giada](https://revkit.online/tools/giada/)
@@ -4706,7 +4688,7 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: Ableton Live Session View
-- GitHub: https://github.com/sinapsi-medialab/giada
+- GitHub: https://github.com/monocasual/giada
 - Official: https://giadamusic.com
 
 ### [Carla Plugin Host](https://revkit.online/tools/carla-plugin-host/)
@@ -5007,7 +4989,7 @@
 - Pricing: Free
 - Replaces: Trello / Sticky Notes
 - GitHub: https://github.com/apankrat/nullboard
-- Official: https://apankrat.net/nullboard
+- Official: https://github.com/apankrat/nullboard
 
 ### [Restyaboard](https://revkit.online/tools/restyaboard/)
 - Description: Trello-like kanban board with smart search, offline support, chat, multiple layouts, and enterprise security.
@@ -5086,7 +5068,6 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: Adobe Acrobat
-- GitHub: https://github.com/sejda/sejda
 - Official: https://www.sejda.com/desktop
 
 ### [Okular](https://revkit.online/tools/okular/)
@@ -5166,7 +5147,7 @@
 - License: AGPL-3.0
 - Pricing: Free
 - Replaces: DocuSign / Adobe Sign
-- GitHub: https://github.com/OpenSign-Labs/OpenSign
+- GitHub: https://github.com/OpenSignLabs/OpenSign
 - Official: https://www.opensignlabs.com
 
 ### [Typebot](https://revkit.online/tools/typebot/)
@@ -5257,7 +5238,7 @@
 - Pricing: Free
 - Replaces: Zoom / Google Meet
 - GitHub: https://github.com/miroslavpejic85/mirotalk
-- Official: https://mirotalk.app
+- Official: https://p2p.mirotalk.com/
 
 ### [Rocket.Chat](https://revkit.online/tools/rocket-chat/)
 - Description: Communication platform putting data privacy first with team collaboration, omnichannel customer support, and federation.
@@ -5416,7 +5397,7 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: TeamSpeak
-- GitHub: https://github.com/bearware/teamtalk
+- GitHub: https://github.com/BearWare/TeamTalk5
 - Official: https://bearware.dk
 
 ### [Discourse](https://revkit.online/tools/discourse/)
@@ -5536,7 +5517,7 @@
 - License: MPL-2.0
 - Pricing: Free
 - Replaces: Microsoft Outlook Desktop
-- GitHub: https://github.com/thundernest/thunderbird-patches
+- GitHub: https://github.com/thunderbird/thunderbird-desktop
 - Official: https://www.thunderbird.net
 
 ### [Mailcow](https://revkit.online/tools/mailcow/)
@@ -5726,7 +5707,7 @@
 - License: AGPL-3.0
 - Pricing: Free
 - Replaces: Slack / Microsoft Teams
-- GitHub: https://github.com/kopano-dev/kchat
+- GitHub: https://github.com/Kopano-dev/kopano-core
 - Official: https://kopano.io
 
 ### [SuiteCRM](https://revkit.online/tools/suitecrm/)
@@ -5997,7 +5978,7 @@
 - Pricing: Free
 - Replaces: Personal Capital / Wealthfront
 - GitHub: https://github.com/maybe-finance/maybe
-- Official: https://maybe.co
+- Official: https://github.com/maybe-finance/maybe
 
 ### [GnuCash](https://revkit.online/tools/gnucash/)
 - Description: Professional accounting software that implements double-entry bookkeeping, checkbook registers, and multi-currency exchange.
@@ -6037,7 +6018,7 @@
 - Pricing: Free
 - Replaces: Subby / Bobby Subscription Trackers
 - GitHub: https://github.com/ellite/Wallos
-- Official: https://wallos.app
+- Official: https://wallosapp.com/
 
 ### [Kresus](https://revkit.online/tools/kresus/)
 - Description: Self-hosted personal finance manager that automatically connects to your bank accounts to import balances and categorize transactions.
@@ -6346,7 +6327,6 @@
 - License: MPL-2.0
 - Pricing: Free
 - Replaces: Google Chrome / Firefox
-- GitHub: https://github.com/librewolf-community/browser
 - Official: https://librewolf.net
 
 ### [Brave Browser](https://revkit.online/tools/brave-browser/)
@@ -6376,7 +6356,7 @@
 - License: MPL-2.0
 - Pricing: Free
 - Replaces: Google Chrome
-- GitHub: https://github.com/Waterfox/Waterfox
+- GitHub: https://github.com/BrowserWorks/waterfox
 - Official: https://www.waterfox.net
 
 ### [Thorium Browser](https://revkit.online/tools/thorium-browser/)
@@ -6466,7 +6446,6 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: Driver Booster / Driver Easy
-- GitHub: https://github.com/GlennDelahoy/snappy-driver-installer-origin
 - Official: https://www.snappy-driver-installer.org
 
 ### [Rufus](https://revkit.online/tools/rufus/)
@@ -6677,7 +6656,7 @@
 - Pricing: Free
 - Replaces: Scrivener
 - GitHub: https://github.com/olivierkes/manuskript
-- Official: https://www.themanuskript.net/
+- Official: https://www.theologeek.ch/manuskript/
 
 ### [NovelWriter App](https://revkit.online/tools/novelwriter-app/)
 - Description: Markdown-like text editor designed for writing novels, screenplays, and multi-chapter manuscripts.
@@ -7004,8 +6983,8 @@
 - License: GPL-2.0
 - Pricing: Free
 - Replaces: PECompact
-- GitHub: https://github.com/mrfearless/TitanEngine
-- Official: https://github.com/mrfearless/TitanEngine
+- GitHub: https://github.com/x64dbg/TitanEngine
+- Official: https://github.com/x64dbg/TitanEngine
 
 ### [x64dbgpy](https://revkit.online/tools/x64dbgpy/)
 - Description: Official Python 3 scripting automation binding for x64dbg and x32dbg dynamic analysis pipelines.
@@ -7044,7 +7023,6 @@
 - License: GPL-2.0
 - Pricing: Free
 - Replaces: Visual Studio Debugger
-- GitHub: https://github.com/GNOME/nemiver
 - Official: https://wiki.gnome.org/Apps/Nemiver
 
 ### [BugChecker](https://revkit.online/tools/bugchecker/)
@@ -7054,8 +7032,8 @@
 - License: MIT
 - Pricing: Free
 - Replaces: WinDbg
-- GitHub: https://github.com/bugchecker/bugchecker
-- Official: https://github.com/bugchecker/bugchecker
+- GitHub: https://github.com/vitoplantamura/BugChecker
+- Official: https://github.com/vitoplantamura/BugChecker
 
 ### [WinDbgX Extension](https://revkit.online/tools/windbgx-extension/)
 - Description: Enhanced analysis scripts and automation harness for Windows kernel and user-mode memory dumps.
@@ -7176,8 +7154,8 @@
 - License: MIT
 - Pricing: Free
 - Replaces: Android Memory Dumpers
-- GitHub: https://github.com/curz46/DexDump
-- Official: https://github.com/curz46/DexDump
+- GitHub: https://github.com/hluwa/frida-dexdump
+- Official: https://github.com/hluwa/frida-dexdump
 
 ### [GDA](https://revkit.online/tools/gda/)
 - Description: Decompiles and audits Android APK files rapidly in C++ with malware analysis tools.
@@ -7566,8 +7544,7 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: Adobe Acrobat Pro
-- GitHub: https://github.com/dzzie/pdfstreamdumper
-- Official: https://github.com/dzzie/pdfstreamdumper
+- Official: https://sandsprite.com/blogs/index.php?uid=7&pid=57
 
 ### [PDFResurrect](https://revkit.online/tools/pdfresurrect/)
 - Description: Extracts previous revision history and overwritten data from edited PDF files.
@@ -7732,8 +7709,8 @@
 - License: MIT
 - Pricing: Free
 - Replaces: TitanHide / Anti-Anti-Debug
-- GitHub: https://github.com/NtQuery/ScyllaHide
-- Official: https://github.com/NtQuery/ScyllaHide
+- GitHub: https://github.com/x64dbg/ScyllaHide
+- Official: https://github.com/x64dbg/ScyllaHide
 
 ### [TrID](https://revkit.online/tools/trid/)
 - Description: Identifies actual file types and formats using an extensive binary signature library.
@@ -7801,7 +7778,6 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: CleanMyMac X
-- GitHub: https://github.com/titanium-software/OnyX
 - Official: https://www.titanium-software.fr/en/onyx.html
 
 ### [TestDisk & PhotoRec](https://revkit.online/tools/testdisk-photorec/)
@@ -7922,7 +7898,7 @@
 - Pricing: Free
 - Replaces: Pipl / Spokeo
 - GitHub: https://github.com/sherlock-project/sherlock
-- Official: https://sherlock-project.github.io
+- Official: https://github.com/sherlock-project/sherlock
 
 ### [Holehe](https://revkit.online/tools/holehe/)
 - Description: Checks if an email is attached to an account on sites like Twitter, Instagram, and Discord using password recovery endpoints without alerts.
@@ -8091,7 +8067,6 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: PEStudio Pro
-- GitHub: https://github.com/pestudio/pestudio
 - Official: https://www.winitor.com/
 
 ### [Cuckoo Sandbox](https://revkit.online/tools/cuckoo-sandbox/)
@@ -8131,7 +8106,6 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: IDA Pro
-- GitHub: https://github.com/bminor/binutils-gdb
 - Official: https://www.gnu.org/software/binutils/
 
 ### [MachOView](https://revkit.online/tools/machoview/)
@@ -8191,7 +8165,6 @@
 - License: GPL-2.0
 - Pricing: Free
 - Replaces: PEiD
-- GitHub: https://github.com/inAudible-NG/signsrch
 - Official: https://aluigi.altervista.org/mytoolz.htm#signsrch
 
 ### [Strings2 Utility](https://revkit.online/tools/strings2-utility/)
@@ -8211,8 +8184,7 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: 010 Editor
-- GitHub: https://github.com/joxeankoret/bytehist
-- Official: https://github.com/joxeankoret/bytehist
+- Official: https://www.cert.at/en/downloads/software/software-bytehist
 
 ### [PShill PE Inspector](https://revkit.online/tools/pshill-pe-inspector/)
 - Description: Lightweight inspection tool for Windows Portable Executable headers, TLS callbacks, and imports.
@@ -8311,8 +8283,8 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: pahole
-- GitHub: https://github.com/sektioneins/dwarfexplorer
-- Official: https://github.com/sektioneins/dwarfexplorer
+- GitHub: https://github.com/sevaa/dwex
+- Official: https://github.com/sevaa/dwex
 
 ## Category: .NET
 
@@ -8323,8 +8295,8 @@
 - License: MIT
 - Pricing: Free
 - Replaces: .NET Reflector / dotPeek
-- GitHub: https://github.com/dnSpyEx/dnSpyEx
-- Official: https://github.com/dnSpyEx/dnSpyEx
+- GitHub: https://github.com/dnSpyEx/dnSpy
+- Official: https://github.com/dnSpyEx/dnSpy
 
 ### [ILSpy](https://revkit.online/tools/ilspy/)
 - Description: Decompiles .NET assemblies and PDB debug symbols into readable C# source code.
@@ -8382,8 +8354,7 @@
 - License: Apache-2.0
 - Pricing: Free
 - Replaces: .NET Reflector
-- GitHub: https://github.com/telerik/justdecompileengine
-- Official: https://github.com/telerik/justdecompileengine
+- Official: https://www.telerik.com/products/decompiler.aspx
 
 ### [Covenant](https://revkit.online/tools/covenant/)
 - Description: .NET command and control framework that aims to highlight the attack surface of .NET and facilitate red team operations.
@@ -8413,7 +8384,7 @@
 - Pricing: Free
 - Replaces: Redgate .NET Reflector
 - GitHub: https://github.com/Washi1337/AsmResolver
-- Official: https://asmresolver.readthedocs.io/
+- Official: https://docs.washi.dev/asmresolver/
 
 ### [Reflexil Editor](https://revkit.online/tools/reflexil-editor/)
 - Description: Assembly editor extension for Reflector, ILSpy, and dnSpy allowing direct IL bytecode patching.
@@ -8433,7 +8404,7 @@
 - Pricing: Free
 - Replaces: Redgate Reflector
 - GitHub: https://github.com/jbevain/cecil
-- Official: https://www.mono-project.com/docs/tools+libraries/libraries/cecil/
+- Official: https://www.mono-project.com/docs/tools+libraries/libraries/Mono.Cecil/
 
 ### [DotNetId Scanner](https://revkit.online/tools/dotnetid-scanner/)
 - Description: Lightweight PE identifier detecting .NET compilers, obfuscators, and native wrappers in binaries.
@@ -8472,8 +8443,8 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: Dotfuscator
-- GitHub: https://github.com/TheDarkProgrammer/de4dot-cex
-- Official: https://github.com/TheDarkProgrammer/de4dot-cex
+- GitHub: https://github.com/ViRb3/de4dot-cex
+- Official: https://github.com/ViRb3/de4dot-cex
 
 ### [ILVerify Tool](https://revkit.online/tools/ilverify-tool/)
 - Description: Cross-platform tool checking .NET assemblies for ECMA-335 type safety and valid IL instructions.
@@ -8613,8 +8584,8 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: Cheat Engine
-- GitHub: https://github.com/CrySearch/CrySearch
-- Official: https://www.crysearch.net/
+- GitHub: https://github.com/evolution536/crysearch-memory-scanner
+- Official: https://github.com/evolution536/crysearch-memory-scanner
 
 ### [UnityPy Extractor](https://revkit.online/tools/unitypy-extractor/)
 - Description: Python library for extracting and unpacking assets from Unity game engines across platforms.
@@ -8673,8 +8644,8 @@
 - License: MIT
 - Pricing: Free
 - Replaces: Intel PIN
-- GitHub: https://github.com/blankwall/PinCTF
-- Official: https://github.com/blankwall/PinCTF
+- GitHub: https://github.com/ChrisTheCoolHut/PinCTF
+- Official: https://github.com/ChrisTheCoolHut/PinCTF
 
 ### [KeroEngine Scanner](https://revkit.online/tools/keroengine-scanner/)
 - Description: Lightweight open-source memory scanner for finding variable values and freeze values in games.
@@ -9003,7 +8974,7 @@
 - License: GPL-2.0
 - Pricing: Free
 - Replaces: Defensics
-- GitHub: https://github.com/guilhermesgs/spike
+- GitHub: https://github.com/guilhermeferreira/spikepp
 - Official: https://www.immunitysec.com/resources-freesoftware.shtml
 
 ### [Mayhem Symbolic](https://revkit.online/tools/mayhem-symbolic/)
@@ -9013,7 +8984,6 @@
 - License: BSD-3-Clause
 - Pricing: Free
 - Replaces: Synopsys Mayhem
-- GitHub: https://github.com/cmu-safebounds/mayhem
 - Official: https://forallsecure.com/mayhem
 
 ### [QSYM Fuzzer](https://revkit.online/tools/qsym-fuzzer/)
@@ -9115,7 +9085,6 @@
 - License: GPL-2.0
 - Pricing: Free
 - Replaces: DirtyJOE
-- GitHub: https://github.com/contra/jbe
 - Official: https://set.ee/jbe/
 
 ### [DirtyJOE Java](https://revkit.online/tools/dirtyjoe-java/)
@@ -9125,7 +9094,6 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: JEB Decompiler
-- GitHub: https://github.com/DirtyJOE/DirtyJOE
 - Official: https://dirty-joe.com/
 
 ### [ASM Framework](https://revkit.online/tools/asm-framework/)
@@ -9135,7 +9103,6 @@
 - License: BSD-3-Clause
 - Pricing: Free
 - Replaces: Javassist
-- GitHub: https://github.com/ow2-asm/asm
 - Official: https://asm.ow2.io/
 
 ### [Javassist Toolkit](https://revkit.online/tools/javassist-toolkit/)
@@ -9175,7 +9142,6 @@
 - License: Freeware
 - Pricing: Free
 - Replaces: JEB Decompiler
-- GitHub: https://github.com/reversing-suite/jad
 - Official: https://varaneckas.com/jad/
 
 ### [JavaSnoop](https://revkit.online/tools/javasnoop/)
@@ -9225,8 +9191,8 @@
 - License: BSD-3-Clause
 - Pricing: Free
 - Replaces: JEB Decompiler
-- GitHub: https://github.com/albs/bytecode-outline
-- Official: https://github.com/albs/bytecode-outline
+- GitHub: https://github.com/iloveeclipse/plugins
+- Official: https://github.com/iloveeclipse/plugins
 
 ### [Recaf Modern Bytecode](https://revkit.online/tools/recaf-modern-bytecode/)
 - Description: Modern, easy-to-use Java bytecode editor abstracting away Java bytecode instructions with high-level views.
@@ -9236,7 +9202,7 @@
 - Pricing: Free
 - Replaces: JEB Decompiler
 - GitHub: https://github.com/Col-E/Recaf
-- Official: https://recaf.dirty-joe.com/
+- Official: https://recaf.coley.software/
 
 ## Category: Firmware & Embedded
 
@@ -9417,7 +9383,7 @@
 - License: CC-BY-SA-3.0
 - Pricing: Free
 - Replaces: Lauterbach Trace32
-- GitHub: https://github.com/grandidea/jtagulator
+- GitHub: https://github.com/grandideastudio/jtagulator
 - Official: https://www.grandideastudio.com/jtagulator/
 
 ### [PulseView Sigrok](https://revkit.online/tools/pulseview-sigrok/)
@@ -9437,7 +9403,6 @@
 - License: GPL-2.0
 - Pricing: Free
 - Replaces: Lauterbach Trace32
-- GitHub: https://github.com/urjtag/urjtag
 - Official: https://urjtag.org/
 
 ### [U-Boot Tools](https://revkit.online/tools/u-boot-tools/)
@@ -9549,7 +9514,7 @@
 - Pricing: Free
 - Replaces: Cellebrite
 - GitHub: https://github.com/santoku/santoku-linux
-- Official: https://santoku-linux.com/
+- Official: https://github.com/santoku/santoku-linux
 
 ### [Tsurugi Linux](https://revkit.online/tools/tsurugi-linux/)
 - Description: Digital forensics and threat intelligence Linux OS packed with memory and disk forensics tools.
@@ -9558,7 +9523,6 @@
 - License: GPL-3.0
 - Pricing: Free
 - Replaces: EnCase Forensics
-- GitHub: https://github.com/tsurugi-linux/tsurugi
 - Official: https://tsurugi-linux.org/
 
 ### [BlackArch Linux](https://revkit.online/tools/blackarch-linux/)
@@ -9600,6 +9564,5 @@
 - License: GPL-2.0
 - Pricing: Free
 - Replaces: Cubase
-- GitHub: https://github.com/tedfelix/rosegarden-git
 - Official: https://www.rosegardenmusic.com/
 

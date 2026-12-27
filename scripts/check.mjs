@@ -22,6 +22,8 @@ for(const file of pages){
  assert.ok(!titles.has(title),`Duplicate title: ${title}`);
  assert.ok(!descriptions.has(description),`Duplicate description: ${description}`);
  assert.ok(description.length<=160,`Description too long: ${file}`);
+ assert.ok(title.length<=65,`Title too long: ${file}`);
+ assert.doesNotMatch(html,/aggregateRating/,`Ratings must come from real reviews: ${file}`);
  assert.equal(new URL(canonical).search,'',`Query parameters in canonical: ${file}`);
  canonicalUrls.add(canonical);titles.add(title);descriptions.add(description);
  assert.match(html,/<meta name="twitter:image"/);

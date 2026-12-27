@@ -83,19 +83,19 @@ export const licenses = [...new Set(tools.map(tool => tool.license))].sort();
 export const prices = [...new Set(tools.map(tool => tool.pricing))];
 
 export const categoryTitles = {
-  'Disassemblers & Decompilers': 'Best IDA Pro Alternatives & Decompilers (2026) — Ghidra & Binary Ninja',
-  'Debuggers': 'Best Reverse Engineering Debuggers (2026) — x64dbg, GDB & WinDbg',
-  'Android': 'Best Android Reverse Engineering Tools (2026) — JADX, APKTool & Frida',
-  '.NET': 'Best .NET Decompilers & C# RE Tools (2026) — dnSpyEx & ILSpy',
-  'Analysis Utilities': 'Best Binary Analysis Utilities & Unpackers (2026) — 7-Zip, DiE & UPX',
-  'Binary Analysis Frameworks': 'Best Binary Analysis Frameworks (2026) — Radare2, Angr & Capstone',
-  'Firmware & Embedded': 'Best Firmware Reverse Engineering Tools (2026) — Binwalk & UEFITool',
-  'Network': 'Best Network Reverse Engineering Tools (2026) — Wireshark & Burp Suite',
-  'Distros & Environments': 'Best Malware Analysis Distros & Sandboxes (2026) — FLARE VM & REMnux',
-  'Java': 'Best Java Decompilers & Bytecode Tools (2026) — Bytecode Viewer & CFR',
-  'Game RE': 'Best Game Reverse Engineering Tools (2026) — Cheat Engine & Memory Scanners',
-  'Software': 'Best Free Open Source Software Alternatives (2026) — Canva, Figma, Notion & Office',
-  'Audio': 'Best Free Open Source Audio Editors & DAWs (2026) — Sound Design & Recording'
+  'Disassemblers & Decompilers': 'Best Decompilers & IDA Pro Alternatives (2026)',
+  'Debuggers': 'Best Debuggers (2026) — x64dbg, GDB & WinDbg',
+  'Android': 'Best Android RE Tools (2026) — JADX, APKTool & Frida',
+  '.NET': 'Best .NET Decompilers (2026) — dnSpyEx & ILSpy',
+  'Analysis Utilities': 'Best Binary Analysis Utilities & Unpackers (2026)',
+  'Binary Analysis Frameworks': 'Best Binary Analysis Frameworks (2026)',
+  'Firmware & Embedded': 'Best Firmware Reverse Engineering Tools (2026)',
+  'Network': 'Best Network Analysis Tools (2026) — Wireshark & More',
+  'Distros & Environments': 'Best Malware Analysis Distros & Sandboxes (2026)',
+  'Java': 'Best Java Decompilers & Bytecode Tools (2026)',
+  'Game RE': 'Best Game Reverse Engineering Tools (2026)',
+  'Software': 'Best Free Open Source Software Alternatives (2026)',
+  'Audio': 'Best Free Open Source Audio Editors & DAWs (2026)'
 };
 
 export const categoryDescriptions = {
@@ -861,7 +861,7 @@ export const pages = [
   {
     route: '/',
     kind: 'directory',
-    title: 'Top Reverse Engineering Tools & Open Source Alternatives (2026)',
+    title: 'Reverse Engineering Tools & Open Source Alternatives',
     description: 'Discover 960+ free reverse engineering tools, decompilers, debuggers, AI creative studios & open-source alternatives to Adobe, IDA Pro, Notion & Office (2026).'
   },
   {
@@ -1068,16 +1068,7 @@ export function schemaFor(page) {
       softwareVersion: tool.release || '2026.1',
       dateModified: tool.lastCommit || '2026-12-11',
       mainEntityOfPage: { '@id': url + '#webpage' },
-      ...(tool.github ? { sameAs: tool.github, codeRepository: tool.github } : {}),
-      ...(tool.stars ? {
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.8',
-          ratingCount: Math.max(25, Math.min(1250, Math.round(tool.stars / 100))),
-          bestRating: '5',
-          worstRating: '1'
-        }
-      } : {})
+      ...(tool.github ? { sameAs: tool.github, codeRepository: tool.github } : {})
     };
     const allBrands = getAllTargetBrands(tool);
     if (allBrands.length > 0) {

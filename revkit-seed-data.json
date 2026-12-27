@@ -19,7 +19,7 @@
       "formats": "PNG, JPEG, WebP, MP4 (16:9 & 9:16), WAV, MP3, and SRT/VTT captions",
       "has_mcp": true,
       "has_cli": false,
-      "seo_title": "Chitra Studio — AI Product Campaigns, Video, UGC Ads & Audio",
+      "seo_title": "Chitra Studio — AI Product Campaigns, Video & UGC Ads",
       "h1_title": "Chitra Studio — Best AI Creative Studio for Product Campaigns, Video & UGC Ads",
       "seo_description": "Create AI product campaigns, image-to-video, AI UGC ads, voiceovers & captions in one workspace. Best alternative to Adobe Firefly, Midjourney, Runway & ElevenLabs.",
       "seo_keywords": "chitra studio, chitrastudio ai, ai product photography, ai ugc ad generator, image to video ai, adobe firefly alternative, midjourney alternative, runway alternative, elevenlabs alternative, higgsfield alternative, kling 3.0 studio, seedream 5 pro, ai voiceover and captions, mcp ai studio",
@@ -59,7 +59,7 @@
       "formats": "PDF, 4x6 Thermal Labels (Meesho, Flipkart, Amazon, Snapdeal), and XLSX/CSV",
       "has_mcp": false,
       "has_cli": false,
-      "seo_title": "LabelCropper — Best Free 4x6 Label Cropper & Seller Hisab",
+      "seo_title": "LabelCropper — Free 4x6 Label Cropper & Seller Hisab",
       "h1_title": "LabelCropper — Best Free 4x6 Shipping Label Cropper & Seller Hisab Tool",
       "seo_description": "Crop Meesho, Flipkart, Amazon & Snapdeal shipping labels to 4x6 thermal format 100% free. Best alternative to QuickLabelCrop, E-Cropper, PDF Cropper & paid Hisab tools.",
       "seo_keywords": "labelcropper, meesho label cropper, flipkart label cropper, amazon label cropper, snapdeal label cropper, 4x6 thermal label cropper, quicklabelcrop alternative, e-cropper alternative, pdf cropper free, amazon flipkart meesho hisab tool, meesho profit calculator, flipkart profit calculator, amazon profit calculator, sku pick-list generator",
@@ -322,7 +322,6 @@
       "name": "DaVinci Resolve",
       "category": "Software",
       "url": "https://www.blackmagicdesign.com/products/davinciresolve",
-      "github": "https://github.com/blackmagic-design/davinci-resolve",
       "license": "Freeware",
       "pricing": "Free",
       "platforms": [
@@ -564,8 +563,8 @@
     {
       "name": "dnSpyEx",
       "category": ".NET",
-      "url": "https://github.com/dnSpyEx/dnSpyEx",
-      "github": "https://github.com/dnSpyEx/dnSpyEx",
+      "url": "https://github.com/dnSpyEx/dnSpy",
+      "github": "https://github.com/dnSpyEx/dnSpy",
       "license": "MIT",
       "pricing": "Free",
       "platforms": [
@@ -1102,7 +1101,6 @@
       "name": "PDF24 Creator",
       "category": "Software",
       "url": "https://www.pdf24.org",
-      "github": "https://github.com/GEEKYGIZMO/PDF24",
       "license": "Freeware",
       "pricing": "Free",
       "platforms": [
@@ -1581,8 +1579,7 @@
     {
       "name": "PDF Stream Dumper",
       "category": "Analysis Utilities",
-      "url": "https://github.com/dzzie/pdfstreamdumper",
-      "github": "https://github.com/dzzie/pdfstreamdumper",
+      "url": "https://sandsprite.com/blogs/index.php?uid=7&pid=57",
       "license": "Freeware",
       "pricing": "Free",
       "platforms": [
@@ -1895,8 +1892,8 @@
     {
       "name": "DexDump",
       "category": "Android",
-      "url": "https://github.com/curz46/DexDump",
-      "github": "https://github.com/curz46/DexDump",
+      "url": "https://github.com/hluwa/frida-dexdump",
+      "github": "https://github.com/hluwa/frida-dexdump",
       "license": "MIT",
       "pricing": "Free",
       "platforms": [
@@ -2169,8 +2166,7 @@
     {
       "name": "JustDecompile",
       "category": ".NET",
-      "url": "https://github.com/telerik/justdecompileengine",
-      "github": "https://github.com/telerik/justdecompileengine",
+      "url": "https://www.telerik.com/products/decompiler.aspx",
       "license": "Apache-2.0",
       "pricing": "Free",
       "platforms": [
@@ -2254,8 +2250,8 @@
     {
       "name": "Medusa",
       "category": "Disassemblers & Decompilers",
-      "url": "https://github.com/wyozi/medusa",
-      "github": "https://github.com/wyozi/medusa",
+      "url": "https://github.com/Ch0pin/medusa",
+      "github": "https://github.com/Ch0pin/medusa",
       "license": "GPL-3.0",
       "pricing": "Free",
       "platforms": [
@@ -2546,8 +2542,8 @@
     {
       "name": "ScyllaHide",
       "category": "Analysis Utilities",
-      "url": "https://github.com/NtQuery/ScyllaHide",
-      "github": "https://github.com/NtQuery/ScyllaHide",
+      "url": "https://github.com/x64dbg/ScyllaHide",
+      "github": "https://github.com/x64dbg/ScyllaHide",
       "license": "MIT",
       "pricing": "Free",
       "platforms": [
@@ -2908,7 +2904,6 @@
       "name": "Polotno Studio",
       "category": "Software",
       "url": "https://studio.polotno.com",
-      "github": "https://github.com/lavrton/polotno-studio",
       "license": "MIT",
       "pricing": "Free",
       "platforms": [
@@ -2956,8 +2951,8 @@
       "name": "Chatterbox",
       "category": "Software",
       "tag": "ElevenLabs Replacement",
-      "url": "https://github.com/ResembleAI/chatterbox",
-      "github": "https://github.com/ResembleAI/chatterbox",
+      "url": "https://github.com/resemble-ai/chatterbox",
+      "github": "https://github.com/resemble-ai/chatterbox",
       "license": "Apache-2.0",
       "pricing": "Free",
       "platforms": [
@@ -3036,7 +3031,6 @@
       "name": "Boxy SVG",
       "category": "Software",
       "url": "https://boxy-svg.com",
-      "github": "https://github.com/jarek-foksa/boxy-svg",
       "license": "Freeware",
       "pricing": "Free",
       "platforms": [
@@ -3084,7 +3078,7 @@
       "name": "Olive Video Editor",
       "category": "Software",
       "url": "https://www.olivevideoeditor.org",
-      "github": "https://github.com/olive-video-editor/olive",
+      "github": "https://github.com/olive-editor/olive",
       "license": "GPL-3.0",
       "pricing": "Free",
       "platforms": [
@@ -3145,8 +3139,8 @@
     {
       "name": "AutoCut",
       "category": "Software",
-      "url": "https://github.com/ml-explore/autocut",
-      "github": "https://github.com/ml-explore/autocut",
+      "url": "https://github.com/mli/autocut",
+      "github": "https://github.com/mli/autocut",
       "license": "Apache-2.0",
       "pricing": "Free",
       "platforms": [
@@ -3194,7 +3188,7 @@
       "name": "Glaxnimate",
       "category": "Software",
       "url": "https://glaxnimate.mattbas.org",
-      "github": "https://github.com/Glaxnimate/Glaxnimate",
+      "github": "https://github.com/KDE/glaxnimate",
       "license": "GPL-3.0",
       "pricing": "Free",
       "platforms": [
@@ -3643,7 +3637,7 @@
     {
       "name": "Send",
       "category": "Software",
-      "url": "https://send.viscon.io",
+      "url": "https://send.vis.ee",
       "github": "https://github.com/timvisee/send",
       "license": "MPL-2.0",
       "pricing": "Free",
@@ -3790,7 +3784,6 @@
       "name": "OnyX",
       "category": "Analysis Utilities",
       "url": "https://www.titanium-software.fr/en/onyx.html",
-      "github": "https://github.com/titanium-software/OnyX",
       "license": "Freeware",
       "pricing": "Free",
       "platforms": [
@@ -4092,7 +4085,6 @@
       "name": "Forgejo",
       "category": "Software",
       "url": "https://forgejo.org",
-      "github": "https://github.com/forgejo/forgejo",
       "license": "GPL-3.0",
       "pricing": "Free",
       "platforms": [
@@ -4108,7 +4100,7 @@
       "name": "OneDev",
       "category": "Software",
       "url": "https://onedev.io",
-      "github": "https://github.com/thedevops/onedev",
+      "github": "https://github.com/theonedev/onedev",
       "license": "MIT",
       "pricing": "Free",
       "platforms": [
@@ -4332,7 +4324,7 @@
       "name": "Kreya",
       "category": "Software",
       "url": "https://kreya.app",
-      "github": "https://github.com/kreya-app/kreya",
+      "github": "https://github.com/riok/Kreya",
       "license": "Freeware",
       "pricing": "Free",
       "platforms": [
@@ -4588,7 +4580,7 @@
       "name": "Logdy",
       "category": "Software",
       "url": "https://logdy.dev",
-      "github": "https://github.com/logdyhq/logdy",
+      "github": "https://github.com/logdyhq/logdy-core",
       "license": "Apache-2.0",
       "pricing": "Free",
       "platforms": [
@@ -4812,7 +4804,7 @@
     {
       "name": "Flowise",
       "category": "Software",
-      "url": "https://flowiseai.com",
+      "url": "https://github.com/FlowiseAI/Flowise",
       "github": "https://github.com/FlowiseAI/Flowise",
       "license": "Apache-2.0",
       "pricing": "Free",
@@ -5431,7 +5423,7 @@
     {
       "name": "FastChat",
       "category": "Software",
-      "url": "https://chat.lmsys.org",
+      "url": "https://github.com/lm-sys/FastChat",
       "github": "https://github.com/lm-sys/FastChat",
       "license": "Apache-2.0",
       "pricing": "Free",
@@ -5956,7 +5948,7 @@
     {
       "name": "Sherlock",
       "category": "Analysis Utilities",
-      "url": "https://sherlock-project.github.io",
+      "url": "https://github.com/sherlock-project/sherlock",
       "github": "https://github.com/sherlock-project/sherlock",
       "license": "MIT",
       "pricing": "Free",
@@ -6259,7 +6251,7 @@
       "name": "Garage",
       "category": "Software",
       "url": "https://garagehq.deuxfleurs.fr",
-      "github": "https://github.com/dxflrs/garage",
+      "github": "https://github.com/deuxfleurs-org/garage",
       "license": "AGPL-3.0",
       "pricing": "Free",
       "platforms": [
@@ -6512,7 +6504,7 @@
     {
       "name": "FerretDB",
       "category": "Software",
-      "url": "https://www.ferretdb.com",
+      "url": "https://github.com/FerretDB/FerretDB",
       "github": "https://github.com/FerretDB/FerretDB",
       "license": "Apache-2.0",
       "pricing": "Free",
@@ -7121,7 +7113,6 @@
       "name": "Sweet Home 3D",
       "category": "Software",
       "url": "https://www.sweethome3d.com",
-      "github": "https://github.com/archiloque/sweethome3d",
       "license": "GPL-2.0",
       "pricing": "Free",
       "platforms": [
@@ -7137,7 +7128,7 @@
       "name": "Dust3D",
       "category": "Software",
       "url": "https://dust3d.org",
-      "github": "https://github.com/sunspider/dust3d",
+      "github": "https://github.com/huxingyi/dust3d",
       "license": "MIT",
       "pricing": "Free",
       "platforms": [
@@ -7376,7 +7367,6 @@
       "name": "TupiTube",
       "category": "Software",
       "url": "https://www.tupitube.com",
-      "github": "https://github.com/maefloresta/tupitube",
       "license": "GPL-2.0",
       "pricing": "Free",
       "platforms": [
@@ -7546,7 +7536,7 @@
     {
       "name": "MyPaint",
       "category": "Software",
-      "url": "https://mypaint.org",
+      "url": "https://www.mypaint.app/",
       "github": "https://github.com/mypaint/mypaint",
       "license": "GPL-2.0",
       "pricing": "Free",
@@ -7723,7 +7713,7 @@
     {
       "name": "SculptGL",
       "category": "Software",
-      "url": "https://stephomi.github.io/sculptgl",
+      "url": "https://stephaneginier.com/sculptgl/",
       "github": "https://github.com/stephomi/sculptgl",
       "license": "GPL-3.0",
       "pricing": "Free",
@@ -7740,7 +7730,6 @@
       "name": "TreeIt",
       "category": "Software",
       "url": "https://www.evolved-software.com/treeit/treeit",
-      "github": "https://github.com/TreeIt/treeit",
       "license": "Freeware",
       "pricing": "Free",
       "platforms": [
@@ -7754,7 +7743,7 @@
       "name": "Wick Editor",
       "category": "Software",
       "url": "https://www.wickeditor.com",
-      "github": "https://github.com/Wick-Editor/wick-editor",
+      "github": "https://github.com/Wicklets/wick-editor",
       "license": "GPL-3.0",
       "pricing": "Free",
       "platforms": [
@@ -7880,7 +7869,6 @@
       "name": "Rosegarden",
       "category": "Software",
       "url": "https://www.rosegardenmusic.com",
-      "github": "https://github.com/rosegardenmusic/rosegarden",
       "license": "GPL-2.0",
       "pricing": "Free",
       "platforms": [
@@ -7972,7 +7960,6 @@
       "name": "SunVox",
       "category": "Software",
       "url": "https://warmplace.ru/soft/sunvox",
-      "github": "https://github.com/nightradio/sunvox",
       "license": "Freeware",
       "pricing": "Free",
       "platforms": [
@@ -8102,7 +8089,7 @@
       "name": "OB-Xd",
       "category": "Software",
       "url": "https://www.discodsp.com/obxd",
-      "github": "https://github.com/discoDSP/ob-xd",
+      "github": "https://github.com/reales/OB-Xd",
       "license": "GPL-3.0",
       "pricing": "Free",
       "platforms": [
@@ -8180,7 +8167,6 @@
       "name": "Speedrum Lite",
       "category": "Software",
       "url": "https://apisoniclabs.com/speedrum-lite.html",
-      "github": "https://github.com/apisonic/speedrum",
       "license": "Freeware",
       "pricing": "Free",
       "platforms": [
@@ -8212,7 +8198,6 @@
       "name": "Decent Sampler",
       "category": "Software",
       "url": "https://www.decentsamples.com",
-      "github": "https://github.com/decent-audio/decent-sampler",
       "license": "Freeware",
       "pricing": "Free",
       "platforms": [
@@ -8273,7 +8258,6 @@
       "name": "ChowDSP",
       "category": "Software",
       "url": "https://chowdsp.com",
-      "github": "https://github.com/Chowdhury-DSP/ChowDSP",
       "license": "GPL-3.0",
       "pricing": "Free",
       "platforms": [
@@ -8447,7 +8431,6 @@
       "name": "Lollypop",
       "category": "Software",
       "url": "https://wiki.gnome.org/Apps/Lollypop",
-      "github": "https://github.com/gnumdk/lollypop",
       "license": "GPL-3.0",
       "pricing": "Free",
       "platforms": [
@@ -8509,7 +8492,6 @@
       "name": "Funkwhale",
       "category": "Software",
       "url": "https://funkwhale.audio",
-      "github": "https://github.com/funkwhale/funkwhale",
       "license": "AGPL-3.0",
       "pricing": "Free",
       "platforms": [
@@ -8558,7 +8540,6 @@
       "name": "Traverso DAW",
       "category": "Software",
       "url": "https://traverso-daw.org",
-      "github": "https://github.com/traverso-daw/traverso",
       "license": "GPL-2.0",
       "pricing": "Free",
       "platforms": [
@@ -8574,7 +8555,7 @@
       "name": "Giada",
       "category": "Software",
       "url": "https://giadamusic.com",
-      "github": "https://github.com/sinapsi-medialab/giada",
+      "github": "https://github.com/monocasual/giada",
       "license": "GPL-3.0",
       "pricing": "Free",
       "platforms": [
@@ -9064,7 +9045,7 @@
     {
       "name": "Nullboard",
       "category": "Software",
-      "url": "https://apankrat.net/nullboard",
+      "url": "https://github.com/apankrat/nullboard",
       "github": "https://github.com/apankrat/nullboard",
       "license": "MIT",
       "pricing": "Free",
@@ -9192,7 +9173,6 @@
       "name": "Sejda PDF Desktop Free",
       "category": "Software",
       "url": "https://www.sejda.com/desktop",
-      "github": "https://github.com/sejda/sejda",
       "license": "Freeware",
       "pricing": "Free",
       "platforms": [
@@ -9318,7 +9298,7 @@
       "name": "OpenSign",
       "category": "Software",
       "url": "https://www.opensignlabs.com",
-      "github": "https://github.com/OpenSign-Labs/OpenSign",
+      "github": "https://github.com/OpenSignLabs/OpenSign",
       "license": "AGPL-3.0",
       "pricing": "Free",
       "platforms": [
@@ -9463,7 +9443,7 @@
     {
       "name": "MiroTalk",
       "category": "Software",
-      "url": "https://mirotalk.app",
+      "url": "https://p2p.mirotalk.com/",
       "github": "https://github.com/miroslavpejic85/mirotalk",
       "license": "AGPL-3.0",
       "pricing": "Free",
@@ -9729,7 +9709,7 @@
       "name": "TeamTalk",
       "category": "Software",
       "url": "https://bearware.dk",
-      "github": "https://github.com/bearware/teamtalk",
+      "github": "https://github.com/BearWare/TeamTalk5",
       "license": "Freeware",
       "pricing": "Free",
       "platforms": [
@@ -9923,7 +9903,7 @@
       "name": "Mozilla Thunderbird",
       "category": "Software",
       "url": "https://www.thunderbird.net",
-      "github": "https://github.com/thundernest/thunderbird-patches",
+      "github": "https://github.com/thunderbird/thunderbird-desktop",
       "license": "MPL-2.0",
       "pricing": "Free",
       "platforms": [
@@ -10227,7 +10207,7 @@
       "name": "Kopano",
       "category": "Software",
       "url": "https://kopano.io",
-      "github": "https://github.com/kopano-dev/kchat",
+      "github": "https://github.com/Kopano-dev/kopano-core",
       "license": "AGPL-3.0",
       "pricing": "Free",
       "platforms": [
@@ -10658,7 +10638,7 @@
     {
       "name": "Maybe Finance",
       "category": "Software",
-      "url": "https://maybe.co",
+      "url": "https://github.com/maybe-finance/maybe",
       "github": "https://github.com/maybe-finance/maybe",
       "license": "AGPL-3.0",
       "pricing": "Free",
@@ -10722,7 +10702,7 @@
     {
       "name": "Wallos",
       "category": "Software",
-      "url": "https://wallos.app",
+      "url": "https://wallosapp.com/",
       "github": "https://github.com/ellite/Wallos",
       "license": "GPL-3.0",
       "pricing": "Free",
@@ -11419,7 +11399,6 @@
       "name": "Tor Browser",
       "category": "Network",
       "url": "https://www.torproject.org",
-      "github": "https://github.com/torproject/tor-browser",
       "license": "BSD-3-Clause",
       "pricing": "Free",
       "platforms": [
@@ -11452,7 +11431,6 @@
       "name": "LibreWolf",
       "category": "Software",
       "url": "https://librewolf.net",
-      "github": "https://github.com/librewolf-community/browser",
       "license": "MPL-2.0",
       "pricing": "Free",
       "platforms": [
@@ -11502,7 +11480,7 @@
       "name": "Waterfox",
       "category": "Software",
       "url": "https://www.waterfox.net",
-      "github": "https://github.com/Waterfox/Waterfox",
+      "github": "https://github.com/BrowserWorks/waterfox",
       "license": "MPL-2.0",
       "pricing": "Free",
       "platforms": [
@@ -11653,7 +11631,6 @@
       "name": "Snappy Driver Installer Origin",
       "category": "Software",
       "url": "https://www.snappy-driver-installer.org",
-      "github": "https://github.com/GlennDelahoy/snappy-driver-installer-origin",
       "license": "GPL-3.0",
       "pricing": "Free",
       "platforms": [
@@ -11854,7 +11831,7 @@
         "macOS"
       ],
       "description": "GUI frontend for Pyew and Radare2 designed for malware analysis and binary reverse engineering.",
-      "url": "https://inguma.eu/projects/bokken",
+      "url": "https://github.com/inguma/bokken",
       "github": "https://github.com/inguma/bokken",
       "replaces": "IDA Pro",
       "tag": "IDA Pro Replacement"
@@ -11869,8 +11846,8 @@
         "Linux"
       ],
       "description": "Modular interactive disassembler framework supporting multiple architectures and automated binary slicing.",
-      "url": "https://github.com/wjp/medusa",
-      "github": "https://github.com/wjp/medusa",
+      "url": "https://github.com/wisk/medusa",
+      "github": "https://github.com/wisk/medusa",
       "replaces": "IDA Pro",
       "tag": "IDA Pro Replacement"
     },
@@ -11901,7 +11878,7 @@
       ],
       "description": "General-purpose machine code decompiler translating native machine code into clean C source code.",
       "url": "https://boomerang.sourceforge.net/",
-      "github": "https://github.com/boomerang-project/boomerang",
+      "github": "https://github.com/BoomerangDecompiler/boomerang",
       "replaces": "Hex-Rays Decompiler",
       "tag": "Hex-Rays Replacement"
     },
@@ -12054,8 +12031,8 @@
         "macOS"
       ],
       "description": "Automated macOS malware analysis framework and Mach-O disassembler for security researchers.",
-      "url": "https://github.com/ant4g0nist/Mac-A-Mal",
-      "github": "https://github.com/ant4g0nist/Mac-A-Mal",
+      "url": "https://github.com/phdphuc/mac-a-mal",
+      "github": "https://github.com/phdphuc/mac-a-mal",
       "replaces": "Hopper Disassembler",
       "tag": "Hopper Replacement"
     },
@@ -12085,8 +12062,8 @@
         "macOS"
       ],
       "description": "Open-source data analysis and binary visualization tool with 3D byte-distribution point clouds.",
-      "url": "https://codisec.com/veles/",
-      "github": "https://github.com/codisec/veles",
+      "url": "https://github.com/codilime/veles",
+      "github": "https://github.com/codilime/veles",
       "replaces": "010 Editor",
       "tag": "010 Editor Replacement"
     },
@@ -12129,8 +12106,8 @@
         "Windows"
       ],
       "description": "Complete reverse engineering and unpacking engine powering leading x86/x64 debuggers and dumpers.",
-      "url": "https://github.com/mrfearless/TitanEngine",
-      "github": "https://github.com/mrfearless/TitanEngine",
+      "url": "https://github.com/x64dbg/TitanEngine",
+      "github": "https://github.com/x64dbg/TitanEngine",
       "replaces": "PECompact",
       "tag": "Unpacking Engine"
     },
@@ -12189,7 +12166,6 @@
       ],
       "description": "Standalone graphical debugger for GNOME integrating GDB with intuitive C/C++ memory watches.",
       "url": "https://wiki.gnome.org/Apps/Nemiver",
-      "github": "https://github.com/GNOME/nemiver",
       "replaces": "Visual Studio Debugger",
       "tag": "C++ Debugger"
     },
@@ -12202,8 +12178,8 @@
         "Windows"
       ],
       "description": "Interactive multi-threaded dynamic debugger with assembly disassembly and stack inspection.",
-      "url": "https://github.com/bugchecker/bugchecker",
-      "github": "https://github.com/bugchecker/bugchecker",
+      "url": "https://github.com/vitoplantamura/BugChecker",
+      "github": "https://github.com/vitoplantamura/BugChecker",
       "replaces": "WinDbg",
       "tag": "Debugger"
     },
@@ -12703,7 +12679,7 @@
       ],
       "description": "Network protocol vulnerability scanner creating fuzzing scripts for raw TCP and UDP protocols.",
       "url": "https://www.immunitysec.com/resources-freesoftware.shtml",
-      "github": "https://github.com/guilhermesgs/spike",
+      "github": "https://github.com/guilhermeferreira/spikepp",
       "replaces": "Defensics",
       "tag": "Network Fuzzer"
     },
@@ -12717,7 +12693,6 @@
       ],
       "description": "Autonomous cyber security testing system performing dynamic symbolic execution and binary triage.",
       "url": "https://forallsecure.com/mayhem",
-      "github": "https://github.com/cmu-safebounds/mayhem",
       "replaces": "Synopsys Mayhem",
       "tag": "Automated Fuzzer"
     },
@@ -12792,7 +12767,6 @@
       ],
       "description": "Security tool to spot suspicious artifacts inside 32-bit and 64-bit Windows executable binaries.",
       "url": "https://www.winitor.com/",
-      "github": "https://github.com/pestudio/pestudio",
       "replaces": "PEStudio Pro",
       "tag": "Executable Scanner"
     },
@@ -12865,7 +12839,6 @@
       ],
       "description": "Binary utility displaying detailed information about one or more ELF format object binary files.",
       "url": "https://www.gnu.org/software/binutils/",
-      "github": "https://github.com/bminor/binutils-gdb",
       "replaces": "IDA Pro",
       "tag": "ELF Inspector"
     },
@@ -12953,7 +12926,6 @@
       ],
       "description": "Tool for searching signatures of compression, multimedia, and cryptographic algorithms in binaries.",
       "url": "https://aluigi.altervista.org/mytoolz.htm#signsrch",
-      "github": "https://github.com/inAudible-NG/signsrch",
       "replaces": "PEiD",
       "tag": "Crypto Identifier"
     },
@@ -12981,8 +12953,7 @@
         "Linux"
       ],
       "description": "Program to visualize binary files and generate byte-frequency histograms and entropy heatmaps.",
-      "url": "https://github.com/joxeankoret/bytehist",
-      "github": "https://github.com/joxeankoret/bytehist",
+      "url": "https://www.cert.at/en/downloads/software/software-bytehist",
       "replaces": "010 Editor",
       "tag": "Entropy Visualizer"
     },
@@ -13245,7 +13216,6 @@
       ],
       "description": "Yet Another Flowmeter processing packet data into bidirectional flow records with payload export.",
       "url": "https://tools.netsa.cert.org/yaf/",
-      "github": "https://github.com/cmu-sei/yaf",
       "replaces": "Argus Flow",
       "tag": "Flow Meter"
     },
@@ -13470,7 +13440,7 @@
       ],
       "description": "Hardware hacking tool assisting in the identification of on-chip JTAG and UART pinouts on boards.",
       "url": "https://www.grandideastudio.com/jtagulator/",
-      "github": "https://github.com/grandidea/jtagulator",
+      "github": "https://github.com/grandideastudio/jtagulator",
       "replaces": "Lauterbach Trace32",
       "tag": "JTAG Discovery"
     },
@@ -13501,7 +13471,6 @@
       ],
       "description": "Flexible tool for communicating with JTAG-enabled chips to test pins, flash chips, and read cores.",
       "url": "https://urjtag.org/",
-      "github": "https://github.com/urjtag/urjtag",
       "replaces": "Lauterbach Trace32",
       "tag": "JTAG Suite"
     },
@@ -13560,7 +13529,7 @@
         "macOS"
       ],
       "description": "Cross-platform library for reading, inspecting, modifying, and writing PE, .NET, and native modules.",
-      "url": "https://asmresolver.readthedocs.io/",
+      "url": "https://docs.washi.dev/asmresolver/",
       "github": "https://github.com/Washi1337/AsmResolver",
       "replaces": "Redgate .NET Reflector",
       "tag": ".NET Library"
@@ -13590,7 +13559,7 @@
         "macOS"
       ],
       "description": "Comprehensive library to generate and inspect programs and libraries in the ECMA CIL form.",
-      "url": "https://www.mono-project.com/docs/tools+libraries/libraries/cecil/",
+      "url": "https://www.mono-project.com/docs/tools+libraries/libraries/Mono.Cecil/",
       "github": "https://github.com/jbevain/cecil",
       "replaces": "Redgate Reflector",
       "tag": "Bytecode Engine"
@@ -13646,8 +13615,8 @@
         "Windows"
       ],
       "description": "Enhanced de4dot deobfuscator fork optimized for unpacking ConfuserEx and custom string protectors.",
-      "url": "https://github.com/TheDarkProgrammer/de4dot-cex",
-      "github": "https://github.com/TheDarkProgrammer/de4dot-cex",
+      "url": "https://github.com/ViRb3/de4dot-cex",
+      "github": "https://github.com/ViRb3/de4dot-cex",
       "replaces": "Dotfuscator",
       "tag": "Deobfuscator"
     },
@@ -13741,7 +13710,6 @@
       ],
       "description": "Java Bytecode Editor allowing reverse engineers to view and modify Java bytecode inside JARs.",
       "url": "https://set.ee/jbe/",
-      "github": "https://github.com/contra/jbe",
       "replaces": "DirtyJOE",
       "tag": "Bytecode Editor"
     },
@@ -13755,7 +13723,6 @@
       ],
       "description": "Advanced editor for Java .class files with structural hex views and constant pool editing.",
       "url": "https://dirty-joe.com/",
-      "github": "https://github.com/DirtyJOE/DirtyJOE",
       "replaces": "JEB Decompiler",
       "tag": "Class Editor"
     },
@@ -13771,7 +13738,6 @@
       ],
       "description": "All-in-one Java bytecode manipulation and analysis framework designed for high speed and light RAM.",
       "url": "https://asm.ow2.io/",
-      "github": "https://github.com/ow2-asm/asm",
       "replaces": "Javassist",
       "tag": "Bytecode Framework"
     },
@@ -13835,7 +13801,6 @@
       ],
       "description": "Classic command-line Java decompiler recovering source code from class files across architectures.",
       "url": "https://varaneckas.com/jad/",
-      "github": "https://github.com/reversing-suite/jad",
       "replaces": "JEB Decompiler",
       "tag": "Java Decompiler"
     },
@@ -13914,8 +13879,8 @@
         "macOS"
       ],
       "description": "Bytecode inspector plugin providing disassembled instructions side-by-side with Java source.",
-      "url": "https://github.com/albs/bytecode-outline",
-      "github": "https://github.com/albs/bytecode-outline",
+      "url": "https://github.com/iloveeclipse/plugins",
+      "github": "https://github.com/iloveeclipse/plugins",
       "replaces": "JEB Decompiler",
       "tag": "Bytecode Viewer"
     },
@@ -13984,8 +13949,8 @@
         "Windows"
       ],
       "description": "Memory scanner and process exploration tool for x86 and x64 reverse engineering on Windows.",
-      "url": "https://www.crysearch.net/",
-      "github": "https://github.com/CrySearch/CrySearch",
+      "url": "https://github.com/evolution536/crysearch-memory-scanner",
+      "github": "https://github.com/evolution536/crysearch-memory-scanner",
       "replaces": "Cheat Engine",
       "tag": "Memory Scanner"
     },
@@ -14074,8 +14039,8 @@
         "Windows"
       ],
       "description": "Dynamic binary instrumentation framework using Intel PIN for automated memory tracing in games.",
-      "url": "https://github.com/blankwall/PinCTF",
-      "github": "https://github.com/blankwall/PinCTF",
+      "url": "https://github.com/ChrisTheCoolHut/PinCTF",
+      "github": "https://github.com/ChrisTheCoolHut/PinCTF",
       "replaces": "Intel PIN",
       "tag": "Binary Tracer"
     },
@@ -14130,7 +14095,7 @@
         "Linux"
       ],
       "description": "Security-oriented Linux distribution dedicated to mobile forensics, app analysis, and pen-testing.",
-      "url": "https://santoku-linux.com/",
+      "url": "https://github.com/santoku/santoku-linux",
       "github": "https://github.com/santoku/santoku-linux",
       "replaces": "Cellebrite",
       "tag": "Mobile Forensics OS"
@@ -14145,7 +14110,6 @@
       ],
       "description": "Digital forensics and threat intelligence Linux OS packed with memory and disk forensics tools.",
       "url": "https://tsurugi-linux.org/",
-      "github": "https://github.com/tsurugi-linux/tsurugi",
       "replaces": "EnCase Forensics",
       "tag": "EnCase Replacement"
     },
@@ -14173,7 +14137,6 @@
       ],
       "description": "Music composition and editing environment based around a MIDI sequencer and score editor.",
       "url": "https://www.rosegardenmusic.com/",
-      "github": "https://github.com/tedfelix/rosegarden-git",
       "replaces": "Cubase",
       "tag": "Cubase Replacement"
     },
@@ -14347,7 +14310,7 @@
         "macOS"
       ],
       "description": "Open-source tool for writers featuring character development, plot outlining, and snow-flake method.",
-      "url": "https://www.themanuskript.net/",
+      "url": "https://www.theologeek.ch/manuskript/",
       "github": "https://github.com/olivierkes/manuskript",
       "replaces": "Scrivener",
       "tag": "Scrivener Replacement"
@@ -14679,7 +14642,7 @@
         "macOS"
       ],
       "description": "Modern, easy-to-use Java bytecode editor abstracting away Java bytecode instructions with high-level views.",
-      "url": "https://recaf.dirty-joe.com/",
+      "url": "https://recaf.coley.software/",
       "github": "https://github.com/Col-E/Recaf",
       "replaces": "JEB Decompiler",
       "tag": "Bytecode Editor"
@@ -15030,8 +14993,8 @@
     {
       "name": "DWARF Explorer",
       "category": "Analysis Utilities",
-      "url": "https://github.com/sektioneins/dwarfexplorer",
-      "github": "https://github.com/sektioneins/dwarfexplorer",
+      "url": "https://github.com/sevaa/dwex",
+      "github": "https://github.com/sevaa/dwex",
       "license": "GPL-3.0",
       "pricing": "Free",
       "platforms": [
