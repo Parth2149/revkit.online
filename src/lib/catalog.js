@@ -71,7 +71,6 @@ export const tools = seed.tools.filter(tool => tool.category !== 'Comparisons').
     status: metrics?.status || metrics?.maintenance_status || (isClosed ? 'Stable' : 'Active'),
     lastCommit: lastCommitDate,
     lastCommitFormatted,
-    release: metrics?.latestRelease || null,
     has_cli: tool.has_cli ?? isCliNative,
     has_mcp: tool.has_mcp ?? hasMcpNative
   };
@@ -1065,8 +1064,7 @@ export function schemaFor(page) {
       license: tool.license,
       url: tool.url || url,
       downloadUrl: tool.github ? `${tool.github}/releases` : (tool.url || url),
-      softwareVersion: tool.release || '2026.1',
-      dateModified: tool.lastCommit || '2026-12-11',
+      ...(tool.lastCommit ? { dateModified: tool.lastCommit } : {}),
       mainEntityOfPage: { '@id': url + '#webpage' },
       ...(tool.github ? { sameAs: tool.github, codeRepository: tool.github } : {})
     };

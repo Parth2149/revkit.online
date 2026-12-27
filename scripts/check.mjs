@@ -62,6 +62,7 @@ for(const file of pages){
  }
  if(file.includes(path.sep+'tools'+path.sep)){
   assert.match(html,/SoftwareApplication/);
+  assert.doesNotMatch(html,/"softwareVersion"/,`No verified version data exists yet: ${file}`);
   assert.equal((html.match(/class="tool-card"/g)||[]).length,3,'Need three alternatives');
  }
 }
