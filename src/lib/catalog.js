@@ -862,7 +862,7 @@ export const pages = [
     route: '/',
     kind: 'directory',
     title: 'Reverse Engineering Tools & Open Source Alternatives',
-    description: 'Discover 960+ free reverse engineering tools, decompilers, debuggers, AI creative studios & open-source alternatives to Adobe, IDA Pro, Notion & Office (2026).'
+    description: `Discover ${Math.floor(tools.length / 10) * 10}+ free reverse engineering tools, decompilers, debuggers, AI creative studios & open-source alternatives to Adobe, IDA Pro, Notion & Office (2026).`
   },
   {
     route: '/categories/',

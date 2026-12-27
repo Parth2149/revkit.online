@@ -1,6 +1,30 @@
 {
   "cleanUrls": true,
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/tools/relic/", "destination": "/category/disassemblers-decompilers/", "permanent": true },
+    { "source": "/tools/fibril/", "destination": "/category/disassemblers-decompilers/", "permanent": true },
+    { "source": "/tools/ovd-decompiler/", "destination": "/category/disassemblers-decompilers/", "permanent": true },
+    { "source": "/tools/superapktool/", "destination": "/category/android/", "permanent": true },
+    { "source": "/tools/pshill-pe-inspector/", "destination": "/category/analysis-utilities/", "permanent": true },
+    { "source": "/tools/entropy-calculator/", "destination": "/category/analysis-utilities/", "permanent": true },
+    { "source": "/tools/disasmviewer/", "destination": "/category/analysis-utilities/", "permanent": true },
+    { "source": "/tools/ghidra-sre-scripts/", "destination": "/category/analysis-utilities/", "permanent": true },
+    { "source": "/tools/charles-proxy-oss/", "destination": "/category/network/", "permanent": true },
+    { "source": "/tools/router-analysis/", "destination": "/category/firmware-embedded/", "permanent": true },
+    { "source": "/tools/dotnetid-scanner/", "destination": "/category/dotnet/", "permanent": true },
+    { "source": "/tools/dotnetguidump/", "destination": "/category/dotnet/", "permanent": true },
+    { "source": "/tools/cheat-engine-db/", "destination": "/category/game-re/", "permanent": true },
+    { "source": "/tools/keroengine-scanner/", "destination": "/category/game-re/", "permanent": true },
+    { "source": "/tools/ghidra-ninja-bridge/", "destination": "/category/disassemblers-decompilers/", "permanent": true },
+    { "source": "/tools/binwalk-gui/", "destination": "/category/firmware-embedded/", "permanent": true },
+    { "source": "/compare/ghidra-vs-relic/", "destination": "/tools/ghidra/", "permanent": true },
+    { "source": "/compare/ghidra-vs-fibril/", "destination": "/tools/ghidra/", "permanent": true },
+    { "source": "/compare/ghidra-vs-ovd-decompiler/", "destination": "/tools/ghidra/", "permanent": true },
+    { "source": "/compare/ghidra-vs-ghidra-ninja-bridge/", "destination": "/tools/ghidra/", "permanent": true },
+    { "source": "/compare/ida-free-vs-relic/", "destination": "/tools/ida-free/", "permanent": true },
+    { "source": "/alternatives/binwalk-pro/", "destination": "/alternatives/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

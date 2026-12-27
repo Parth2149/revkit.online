@@ -2427,20 +2427,6 @@
       "replaces": "Commercial Data Structure Reversers"
     },
     {
-      "name": "Relic",
-      "category": "Disassemblers & Decompilers",
-      "url": "https://github.com/joxeankoret/paimei",
-      "github": "https://github.com/joxeankoret/paimei",
-      "license": "GPL-3.0",
-      "pricing": "Free",
-      "platforms": [
-        "Windows",
-        "Linux"
-      ],
-      "description": "Applies automated binary patches, decompilation scripts, and analysis to Ghidra.",
-      "replaces": "Manual Ghidra Patching"
-    },
-    {
       "name": "REMnux",
       "category": "Distros & Environments",
       "url": "https://remnux.org",
@@ -12008,21 +11994,6 @@
       "tag": "Intel PIN Replacement"
     },
     {
-      "name": "Fibril",
-      "category": "Disassemblers & Decompilers",
-      "pricing": "Free",
-      "license": "MIT",
-      "platforms": [
-        "Windows",
-        "Linux"
-      ],
-      "description": "Modern binary inspection framework providing interactive control flow and instruction decoding.",
-      "url": "https://github.com/fibril-re/fibril",
-      "github": "https://github.com/fibril-re/fibril",
-      "replaces": "IDA Pro",
-      "tag": "IDA Pro Replacement"
-    },
-    {
       "name": "Mac-A-Mal",
       "category": "Disassemblers & Decompilers",
       "pricing": "Free",
@@ -12035,21 +12006,6 @@
       "github": "https://github.com/phdphuc/mac-a-mal",
       "replaces": "Hopper Disassembler",
       "tag": "Hopper Replacement"
-    },
-    {
-      "name": "Ovd Decompiler",
-      "category": "Disassemblers & Decompilers",
-      "pricing": "Free",
-      "license": "GPL-3.0",
-      "platforms": [
-        "Linux",
-        "Windows"
-      ],
-      "description": "Experimental open-source static binary decompiler with semantic AST type recovery.",
-      "url": "https://github.com/ovd-project/ovd",
-      "github": "https://github.com/ovd-project/ovd",
-      "replaces": "Hex-Rays Decompiler",
-      "tag": "Hex-Rays Replacement"
     },
     {
       "name": "Veles RE",
@@ -12304,20 +12260,6 @@
       "github": "https://github.com/REAndroid/APKEditor",
       "replaces": "APK Studio",
       "tag": "APK Editor"
-    },
-    {
-      "name": "SuperAPKTool",
-      "category": "Android",
-      "pricing": "Free",
-      "license": "Apache-2.0",
-      "platforms": [
-        "Windows"
-      ],
-      "description": "Automated batch decompilation, payload injection, and signature packaging utility for Android APKs.",
-      "url": "https://github.com/superapktool/superapktool",
-      "github": "https://github.com/superapktool/superapktool",
-      "replaces": "JEB Decompiler",
-      "tag": "APK Toolchain"
     },
     {
       "name": "DroidBox",
@@ -12958,20 +12900,6 @@
       "tag": "Entropy Visualizer"
     },
     {
-      "name": "PShill PE Inspector",
-      "category": "Analysis Utilities",
-      "pricing": "Free",
-      "license": "MIT",
-      "platforms": [
-        "Windows"
-      ],
-      "description": "Lightweight inspection tool for Windows Portable Executable headers, TLS callbacks, and imports.",
-      "url": "https://github.com/pshill/pe-inspector",
-      "github": "https://github.com/pshill/pe-inspector",
-      "replaces": "LordPE",
-      "tag": "PE Inspector"
-    },
-    {
       "name": "PortEx PE Library",
       "category": "Analysis Utilities",
       "pricing": "Free",
@@ -12986,53 +12914,6 @@
       "github": "https://github.com/katjahahn/PortEx",
       "replaces": "PEStudio",
       "tag": "PE Analysis Lib"
-    },
-    {
-      "name": "Entropy-Calculator",
-      "category": "Analysis Utilities",
-      "pricing": "Free",
-      "license": "MIT",
-      "platforms": [
-        "Windows",
-        "Linux",
-        "macOS"
-      ],
-      "description": "Command-line utility to compute Shannon entropy curves across executable slices to detect packers.",
-      "url": "https://github.com/uranusjr/entropy-calculator",
-      "github": "https://github.com/uranusjr/entropy-calculator",
-      "replaces": "PEiD",
-      "tag": "Entropy Metric"
-    },
-    {
-      "name": "DisasmViewer",
-      "category": "Analysis Utilities",
-      "pricing": "Free",
-      "license": "MIT",
-      "platforms": [
-        "Windows",
-        "Linux"
-      ],
-      "description": "Visual binary disassembly browser with function call graph navigation and opcode coloring.",
-      "url": "https://github.com/disasmviewer/disasmviewer",
-      "github": "https://github.com/disasmviewer/disasmviewer",
-      "replaces": "IDA Pro",
-      "tag": "Disasm Viewer"
-    },
-    {
-      "name": "Ghidra-SRE Scripts",
-      "category": "Analysis Utilities",
-      "pricing": "Free",
-      "license": "Apache-2.0",
-      "platforms": [
-        "Windows",
-        "Linux",
-        "macOS"
-      ],
-      "description": "Open-source collection of Ghidra scripts for automated vulnerability discovery and symbol dumps.",
-      "url": "https://github.com/ghidra-sre/ghidra-scripts",
-      "github": "https://github.com/ghidra-sre/ghidra-scripts",
-      "replaces": "IDAPython Scripts",
-      "tag": "Ghidra Extensions"
     },
     {
       "name": "Bettercap Suite",
@@ -13306,22 +13187,6 @@
       "tag": "Poisoner Tool"
     },
     {
-      "name": "Charles-Proxy OSS",
-      "category": "Network",
-      "pricing": "Free",
-      "license": "MIT",
-      "platforms": [
-        "Windows",
-        "Linux",
-        "macOS"
-      ],
-      "description": "Multi-platform HTTP and WebSocket monitoring proxy for protocol analysis and payload manipulation.",
-      "url": "https://github.com/charles-proxy-oss/proxy",
-      "github": "https://github.com/charles-proxy-oss/proxy",
-      "replaces": "Charles Commercial",
-      "tag": "Charles Replacement"
-    },
-    {
       "name": "PolarProxy",
       "category": "Network",
       "pricing": "Free",
@@ -13349,20 +13214,6 @@
       "github": "https://github.com/firmadyne/firmadyne",
       "replaces": "Corellium",
       "tag": "Firmware Emulator"
-    },
-    {
-      "name": "Router-Analysis",
-      "category": "Firmware & Embedded",
-      "pricing": "Free",
-      "license": "GPL-3.0",
-      "platforms": [
-        "Linux"
-      ],
-      "description": "Automated extraction and vulnerability assessment toolkit for consumer router firmware ROMs.",
-      "url": "https://github.com/praetorian-inc/routetool",
-      "github": "https://github.com/praetorian-inc/routetool",
-      "replaces": "OneKey IoT",
-      "tag": "Router Auditor"
     },
     {
       "name": "ChipWhisperer HW",
@@ -13565,20 +13416,6 @@
       "tag": "Bytecode Engine"
     },
     {
-      "name": "DotNetId Scanner",
-      "category": ".NET",
-      "pricing": "Free",
-      "license": "GPL-3.0",
-      "platforms": [
-        "Windows"
-      ],
-      "description": "Lightweight PE identifier detecting .NET compilers, obfuscators, and native wrappers in binaries.",
-      "url": "https://github.com/ubfx/DotNetId",
-      "github": "https://github.com/ubfx/DotNetId",
-      "replaces": "PEiD",
-      "tag": ".NET Detector"
-    },
-    {
       "name": "ConfuserEx Fork",
       "category": ".NET",
       "pricing": "Free",
@@ -13651,20 +13488,6 @@
       "github": "https://github.com/spazzarama/SharpDisasm",
       "replaces": "IDA Pro",
       "tag": "Disasm Library"
-    },
-    {
-      "name": "DotNetGUIDump",
-      "category": ".NET",
-      "pricing": "Free",
-      "license": "MIT",
-      "platforms": [
-        "Windows"
-      ],
-      "description": "Simple utility to extract GUIDs, typelibs, and interface definitions from compiled .NET PE files.",
-      "url": "https://github.com/dotnetguidump/tool",
-      "github": "https://github.com/dotnetguidump/tool",
-      "replaces": "OLEView",
-      "tag": "COM Inspector"
     },
     {
       "name": "Fody Weaving",
@@ -14016,20 +13839,6 @@
       "tag": "Plugin Framework"
     },
     {
-      "name": "Cheat-Engine-DB",
-      "category": "Game RE",
-      "pricing": "Free",
-      "license": "MIT",
-      "platforms": [
-        "Windows"
-      ],
-      "description": "Open community database of table scripts, pointers, and memory offsets for singleplayer titles.",
-      "url": "https://opencheatengine.org/",
-      "github": "https://github.com/cheat-engine/cheat-engine-tables",
-      "replaces": "Wemod",
-      "tag": "Wemod Replacement"
-    },
-    {
       "name": "PinCTF Memory",
       "category": "Game RE",
       "pricing": "Free",
@@ -14043,20 +13852,6 @@
       "github": "https://github.com/ChrisTheCoolHut/PinCTF",
       "replaces": "Intel PIN",
       "tag": "Binary Tracer"
-    },
-    {
-      "name": "KeroEngine Scanner",
-      "category": "Game RE",
-      "pricing": "Free",
-      "license": "GPL-3.0",
-      "platforms": [
-        "Windows"
-      ],
-      "description": "Lightweight open-source memory scanner for finding variable values and freeze values in games.",
-      "url": "https://github.com/keroengine/scanner",
-      "github": "https://github.com/keroengine/scanner",
-      "replaces": "Cheat Engine",
-      "tag": "Memory Tool"
     },
     {
       "name": "GameConqueror",
@@ -14540,22 +14335,6 @@
       "tag": "Subtitle Tool"
     },
     {
-      "name": "Ghidra Ninja Bridge",
-      "category": "Disassemblers & Decompilers",
-      "pricing": "Free",
-      "license": "Apache-2.0",
-      "platforms": [
-        "Windows",
-        "Linux",
-        "macOS"
-      ],
-      "description": "Automated binary analyzer plugin integrating Ghidra decompilation with Binary Ninja Intermediate Language.",
-      "url": "https://github.com/ghidra-ninja/bridge",
-      "github": "https://github.com/ghidra-ninja/bridge",
-      "replaces": "IDA Pro",
-      "tag": "IDA Pro Replacement"
-    },
-    {
       "name": "x64dbg Plugin Manager",
       "category": "Debuggers",
       "pricing": "Free",
@@ -14600,22 +14379,6 @@
       "github": "https://github.com/OISF/suricata-update",
       "replaces": "Cisco Snort Rules",
       "tag": "Signature Manager"
-    },
-    {
-      "name": "Binwalk-GUI",
-      "category": "Firmware & Embedded",
-      "pricing": "Free",
-      "license": "MIT",
-      "platforms": [
-        "Windows",
-        "Linux",
-        "macOS"
-      ],
-      "description": "Graphical user interface for Binwalk firmware analysis and embedded file carving workflows.",
-      "url": "https://github.com/craig/binwalk-gui",
-      "github": "https://github.com/craig/binwalk-gui",
-      "replaces": "Binwalk Pro",
-      "tag": "Firmware GUI"
     },
     {
       "name": "dnSpy-Debugger",

@@ -488,10 +488,6 @@
     ],
     [
       "ghidra",
-      "relic"
-    ],
-    [
-      "ghidra",
       "rizin"
     ],
     [
@@ -548,15 +544,7 @@
     ],
     [
       "ghidra",
-      "fibril"
-    ],
-    [
-      "ghidra",
       "mac-a-mal"
-    ],
-    [
-      "ghidra",
-      "ovd-decompiler"
     ],
     [
       "ghidra",
@@ -565,10 +553,6 @@
     [
       "ghidra",
       "hexrayscodexplorer"
-    ],
-    [
-      "ghidra",
-      "ghidra-ninja-bridge"
     ],
     [
       "ida-free",
@@ -585,10 +569,6 @@
     [
       "ida-free",
       "medusa"
-    ],
-    [
-      "ida-free",
-      "relic"
     ],
     [
       "ida-free",

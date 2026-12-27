@@ -1,6 +1,6 @@
 # RevKit.online — Full Software & Reverse Engineering Index (2026)
 
-> Full index of 960 tools with verified licenses, platforms, and repositories (https://revkit.online).
+> Full index of 944 tools with verified licenses, platforms, and repositories (https://revkit.online).
 
 ## Featured Top Tools
 
@@ -119,16 +119,6 @@
 - Replaces: Manual Frida Scripting
 - GitHub: https://github.com/Ch0pin/medusa
 - Official: https://github.com/Ch0pin/medusa
-
-### [Relic](https://revkit.online/tools/relic/)
-- Description: Applies automated binary patches, decompilation scripts, and analysis to Ghidra.
-- Category: Disassemblers & Decompilers
-- Platforms: Windows, Linux
-- License: GPL-3.0
-- Pricing: Free
-- Replaces: Manual Ghidra Patching
-- GitHub: https://github.com/joxeankoret/paimei
-- Official: https://github.com/joxeankoret/paimei
 
 ### [RetDec](https://revkit.online/tools/retdec/)
 - Description: Decompiles machine code binaries into high-level C code with signature matching.
@@ -290,16 +280,6 @@
 - GitHub: https://github.com/dyninst/dyninst
 - Official: https://dyninst.org/
 
-### [Fibril](https://revkit.online/tools/fibril/)
-- Description: Modern binary inspection framework providing interactive control flow and instruction decoding.
-- Category: Disassemblers & Decompilers
-- Platforms: Windows, Linux
-- License: MIT
-- Pricing: Free
-- Replaces: IDA Pro
-- GitHub: https://github.com/fibril-re/fibril
-- Official: https://github.com/fibril-re/fibril
-
 ### [Mac-A-Mal](https://revkit.online/tools/mac-a-mal/)
 - Description: Automated macOS malware analysis framework and Mach-O disassembler for security researchers.
 - Category: Disassemblers & Decompilers
@@ -309,16 +289,6 @@
 - Replaces: Hopper Disassembler
 - GitHub: https://github.com/phdphuc/mac-a-mal
 - Official: https://github.com/phdphuc/mac-a-mal
-
-### [Ovd Decompiler](https://revkit.online/tools/ovd-decompiler/)
-- Description: Experimental open-source static binary decompiler with semantic AST type recovery.
-- Category: Disassemblers & Decompilers
-- Platforms: Linux, Windows
-- License: GPL-3.0
-- Pricing: Free
-- Replaces: Hex-Rays Decompiler
-- GitHub: https://github.com/ovd-project/ovd
-- Official: https://github.com/ovd-project/ovd
 
 ### [Veles RE](https://revkit.online/tools/veles-re/)
 - Description: Open-source data analysis and binary visualization tool with 3D byte-distribution point clouds.
@@ -339,16 +309,6 @@
 - Replaces: IDA Pro
 - GitHub: https://github.com/REhints/HexRaysCodeXplorer
 - Official: https://github.com/REhints/HexRaysCodeXplorer
-
-### [Ghidra Ninja Bridge](https://revkit.online/tools/ghidra-ninja-bridge/)
-- Description: Automated binary analyzer plugin integrating Ghidra decompilation with Binary Ninja Intermediate Language.
-- Category: Disassemblers & Decompilers
-- Platforms: Windows, Linux, macOS
-- License: Apache-2.0
-- Pricing: Free
-- Replaces: IDA Pro
-- GitHub: https://github.com/ghidra-ninja/bridge
-- Official: https://github.com/ghidra-ninja/bridge
 
 ## Category: Network
 
@@ -1014,16 +974,6 @@
 - Replaces: Cain and Abel
 - GitHub: https://github.com/Kevin-Robertson/Inveigh
 - Official: https://github.com/Kevin-Robertson/Inveigh
-
-### [Charles-Proxy OSS](https://revkit.online/tools/charles-proxy-oss/)
-- Description: Multi-platform HTTP and WebSocket monitoring proxy for protocol analysis and payload manipulation.
-- Category: Network
-- Platforms: Windows, Linux, macOS
-- License: MIT
-- Pricing: Free
-- Replaces: Charles Commercial
-- GitHub: https://github.com/charles-proxy-oss/proxy
-- Official: https://github.com/charles-proxy-oss/proxy
 
 ### [PolarProxy](https://revkit.online/tools/polarproxy/)
 - Description: Transparent SSL/TLS decrypting intercepting proxy exporting decrypted traffic to pcap format.
@@ -7286,16 +7236,6 @@
 - GitHub: https://github.com/REAndroid/APKEditor
 - Official: https://github.com/REAndroid/APKEditor
 
-### [SuperAPKTool](https://revkit.online/tools/superapktool/)
-- Description: Automated batch decompilation, payload injection, and signature packaging utility for Android APKs.
-- Category: Android
-- Platforms: Windows
-- License: Apache-2.0
-- Pricing: Free
-- Replaces: JEB Decompiler
-- GitHub: https://github.com/superapktool/superapktool
-- Official: https://github.com/superapktool/superapktool
-
 ### [DroidBox](https://revkit.online/tools/droidbox/)
 - Description: Dynamic analysis sandbox for Android applications tracking network leaks, SMS, and file operations.
 - Category: Android
@@ -8186,16 +8126,6 @@
 - Replaces: 010 Editor
 - Official: https://www.cert.at/en/downloads/software/software-bytehist
 
-### [PShill PE Inspector](https://revkit.online/tools/pshill-pe-inspector/)
-- Description: Lightweight inspection tool for Windows Portable Executable headers, TLS callbacks, and imports.
-- Category: Analysis Utilities
-- Platforms: Windows
-- License: MIT
-- Pricing: Free
-- Replaces: LordPE
-- GitHub: https://github.com/pshill/pe-inspector
-- Official: https://github.com/pshill/pe-inspector
-
 ### [PortEx PE Library](https://revkit.online/tools/portex-pe-library/)
 - Description: Robust Java library for static analysis of Portable Executable files, malware detection, and dumps.
 - Category: Analysis Utilities
@@ -8205,36 +8135,6 @@
 - Replaces: PEStudio
 - GitHub: https://github.com/katjahahn/PortEx
 - Official: https://github.com/katjahahn/PortEx
-
-### [Entropy-Calculator](https://revkit.online/tools/entropy-calculator/)
-- Description: Command-line utility to compute Shannon entropy curves across executable slices to detect packers.
-- Category: Analysis Utilities
-- Platforms: Windows, Linux, macOS
-- License: MIT
-- Pricing: Free
-- Replaces: PEiD
-- GitHub: https://github.com/uranusjr/entropy-calculator
-- Official: https://github.com/uranusjr/entropy-calculator
-
-### [DisasmViewer](https://revkit.online/tools/disasmviewer/)
-- Description: Visual binary disassembly browser with function call graph navigation and opcode coloring.
-- Category: Analysis Utilities
-- Platforms: Windows, Linux
-- License: MIT
-- Pricing: Free
-- Replaces: IDA Pro
-- GitHub: https://github.com/disasmviewer/disasmviewer
-- Official: https://github.com/disasmviewer/disasmviewer
-
-### [Ghidra-SRE Scripts](https://revkit.online/tools/ghidra-sre-scripts/)
-- Description: Open-source collection of Ghidra scripts for automated vulnerability discovery and symbol dumps.
-- Category: Analysis Utilities
-- Platforms: Windows, Linux, macOS
-- License: Apache-2.0
-- Pricing: Free
-- Replaces: IDAPython Scripts
-- GitHub: https://github.com/ghidra-sre/ghidra-scripts
-- Official: https://github.com/ghidra-sre/ghidra-scripts
 
 ### [bpftrace](https://revkit.online/tools/bpftrace/)
 - Description: High-level tracing language and dynamic instrumentation tool for Linux eBPF kernel inspection and performance analysis.
@@ -8406,16 +8306,6 @@
 - GitHub: https://github.com/jbevain/cecil
 - Official: https://www.mono-project.com/docs/tools+libraries/libraries/Mono.Cecil/
 
-### [DotNetId Scanner](https://revkit.online/tools/dotnetid-scanner/)
-- Description: Lightweight PE identifier detecting .NET compilers, obfuscators, and native wrappers in binaries.
-- Category: .NET
-- Platforms: Windows
-- License: GPL-3.0
-- Pricing: Free
-- Replaces: PEiD
-- GitHub: https://github.com/ubfx/DotNetId
-- Official: https://github.com/ubfx/DotNetId
-
 ### [ConfuserEx Fork](https://revkit.online/tools/confuserex-fork/)
 - Description: Open-source protector for .NET applications with symbol renaming, anti-tamper, and packer layers.
 - Category: .NET
@@ -8465,16 +8355,6 @@
 - Replaces: IDA Pro
 - GitHub: https://github.com/spazzarama/SharpDisasm
 - Official: https://github.com/spazzarama/SharpDisasm
-
-### [DotNetGUIDump](https://revkit.online/tools/dotnetguidump/)
-- Description: Simple utility to extract GUIDs, typelibs, and interface definitions from compiled .NET PE files.
-- Category: .NET
-- Platforms: Windows
-- License: MIT
-- Pricing: Free
-- Replaces: OLEView
-- GitHub: https://github.com/dotnetguidump/tool
-- Official: https://github.com/dotnetguidump/tool
 
 ### [Fody Weaving](https://revkit.online/tools/fody-weaving/)
 - Description: Extensible tool for weaving .NET assemblies at compile or post-build time via IL injection.
@@ -8627,16 +8507,6 @@
 - GitHub: https://github.com/BepInEx/BepInEx
 - Official: https://docs.bepinex.dev/
 
-### [Cheat-Engine-DB](https://revkit.online/tools/cheat-engine-db/)
-- Description: Open community database of table scripts, pointers, and memory offsets for singleplayer titles.
-- Category: Game RE
-- Platforms: Windows
-- License: MIT
-- Pricing: Free
-- Replaces: Wemod
-- GitHub: https://github.com/cheat-engine/cheat-engine-tables
-- Official: https://opencheatengine.org/
-
 ### [PinCTF Memory](https://revkit.online/tools/pinctf-memory/)
 - Description: Dynamic binary instrumentation framework using Intel PIN for automated memory tracing in games.
 - Category: Game RE
@@ -8646,16 +8516,6 @@
 - Replaces: Intel PIN
 - GitHub: https://github.com/ChrisTheCoolHut/PinCTF
 - Official: https://github.com/ChrisTheCoolHut/PinCTF
-
-### [KeroEngine Scanner](https://revkit.online/tools/keroengine-scanner/)
-- Description: Lightweight open-source memory scanner for finding variable values and freeze values in games.
-- Category: Game RE
-- Platforms: Windows
-- License: GPL-3.0
-- Pricing: Free
-- Replaces: Cheat Engine
-- GitHub: https://github.com/keroengine/scanner
-- Official: https://github.com/keroengine/scanner
 
 ### [GameConqueror](https://revkit.online/tools/gameconqueror/)
 - Description: Graphical frontend for scanmem, providing a Cheat Engine-like memory scanner on Linux systems.
@@ -9326,16 +9186,6 @@
 - GitHub: https://github.com/firmadyne/firmadyne
 - Official: https://github.com/firmadyne/firmadyne
 
-### [Router-Analysis](https://revkit.online/tools/router-analysis/)
-- Description: Automated extraction and vulnerability assessment toolkit for consumer router firmware ROMs.
-- Category: Firmware & Embedded
-- Platforms: Linux
-- License: GPL-3.0
-- Pricing: Free
-- Replaces: OneKey IoT
-- GitHub: https://github.com/praetorian-inc/routetool
-- Official: https://github.com/praetorian-inc/routetool
-
 ### [ChipWhisperer HW](https://revkit.online/tools/chipwhisperer-hw/)
 - Description: Hardware security toolchain for analyzing side-channel power attacks and clock glitch injection.
 - Category: Firmware & Embedded
@@ -9424,16 +9274,6 @@
 - Replaces: Binwalk Pro
 - GitHub: https://github.com/sviehb/jefferson
 - Official: https://github.com/sviehb/jefferson
-
-### [Binwalk-GUI](https://revkit.online/tools/binwalk-gui/)
-- Description: Graphical user interface for Binwalk firmware analysis and embedded file carving workflows.
-- Category: Firmware & Embedded
-- Platforms: Windows, Linux, macOS
-- License: MIT
-- Pricing: Free
-- Replaces: Binwalk Pro
-- GitHub: https://github.com/craig/binwalk-gui
-- Official: https://github.com/craig/binwalk-gui
 
 ## Category: Distros & Environments
 
