@@ -77,33 +77,9 @@ For Git integration choose framework Astro, build command `npm run build`, outpu
 
 References: [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/), [Functions routing](https://developers.cloudflare.com/pages/functions/routing/).
 
-## Deploy free: GitHub Pages
+## Live hosting: Vercel
 
-The included workflow installs locked dependencies, builds, tests, and deploys `dist` on pushes to `main`. Requires GitHub CLI and a public repository on GitHub Free. Replace `YOUR-USER` with your account. Skip creation if the repository exists and connect its remote instead.
-
-```powershell
-gh auth login
-git add .
-git commit -m "Build RevKit with Astro and React"
-git branch -M main
-gh repo create YOUR-USER/revkit.online --public --source . --remote origin --push
-gh api --method POST repos/YOUR-USER/revkit.online/pages -f build_type=workflow
-gh workflow run deploy.yml
-```
-
-If Pages exists, use Settings > Pages > Source > GitHub Actions instead of the POST command. The initial push already triggers deployment. Set custom domain `revkit.online` in Settings > Pages, configure DNS, and enable HTTPS after certificate issuance. The CNAME file does not configure the domain with Actions deployment.
-
-For a project URL (`https://YOUR-USER.github.io/revkit.online/`) before attaching the domain, change `url` in `site.config.json` to `https://YOUR-USER.github.io`, set `BASE_PATH: /revkit.online` in workflow build and test environments, and remove `public/CNAME` for that deployment. Locally:
-
-```powershell
-$env:BASE_PATH = '/revkit.online'
-npm run build
-npm test
-Remove-Item Env:BASE_PATH
-```
-
-For the custom domain, use an empty base path and canonical origin `https://revkit.online`, then rebuild. See [GitHub custom domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) for current DNS values.
-
+Vercel builds and deploys https://revkit.online on every push to `main`. Headers and redirects come from `vercel.json`; Vercel ignores `public/_headers` and `public/_redirects`, which are for Cloudflare Pages. The GitHub Actions workflow only builds, tests, and pings IndexNow. It does not deploy.
 
 ### Reading-focused interface
 
