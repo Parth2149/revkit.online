@@ -13,15 +13,22 @@ import {
   alternativeHubs,
   starterStacks,
   slug,
-  getToolFaqs
+  getToolFaqs,
+  getDownloads,
+  priceWord
 } from '../lib/catalog';
+import { guides, GUIDES_CHECKED } from '../lib/guides';
 import ToolCard, { Badges } from './ToolCard';
 
 export default function ToolDetail({ tool }) {
   const brand = getTargetBrand(tool);
   const platforms = platStr(tool);
   const catRole = catRoles[tool.category] || tool.category;
-  const h1Title = tool.h1_title || (brand ? `${tool.name} — Free ${brand} Alternative` : `${tool.name} — ${catRole}`);
+  const guide = guides[tool.slug];
+  const downloads = getDownloads(tool);
+  const downloadLinks = downloads.map((item, index) => <a key={item.url} className={index ? 'button secondary' : 'button'} href={item.url} target="_blank" rel="noopener noreferrer">{item.label} ↗</a>);
+  const offline = <p>The original {tool.name} download was no longer online when we last checked. See the similar tools below.</p>;
+  const h1Title = guide?.h1 || tool.h1_title || (brand ? `${tool.name} — ${priceWord(tool)}${brand} Alternative` : `${tool.name} — ${catRole}`);
   const toolFaqs = getToolFaqs(tool);
 
   const similar = alternatives(tool);
@@ -59,8 +66,8 @@ export default function ToolDetail({ tool }) {
         <p className="lead">{tool.description}</p>
         <Badges tool={tool}/>
         <div className="actions">
-          {tool.url && <a className="button" href={tool.url} target="_blank" rel="noopener noreferrer">Official website ↗</a>}
-          {tool.github && <a className="button secondary" href={tool.github} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>}
+          {downloadLinks}
+          {downloads.length === 0 && offline}
         </div>
 
         <div className="alt-highlight">
@@ -72,7 +79,7 @@ export default function ToolDetail({ tool }) {
         <div className="tool-section">
           <h2>Download &amp; Install {tool.name} ({platforms})</h2>
           <p className="section-intro">
-            {tool.name} is available for <strong>{platforms}</strong> under the <strong>{tool.license}</strong> license. Use the project's own links:
+            {tool.name} is available for <strong>{platforms}</strong> under the <strong>{tool.license}</strong> license.{downloads.length > 0 && ' These links go to the project itself; RevKit does not host files.'}
           </p>
 
           {/* Quick Install Snippet - ONLY rendered if verified install command exists */}
@@ -107,11 +114,22 @@ export default function ToolDetail({ tool }) {
               <span>License: {tool.license} · Platforms: {platforms}</span>
             </div>
             <div className="download-cta-actions">
-              {tool.url && <a className="button" href={tool.url} target="_blank" rel="noopener noreferrer">Download Official ↗</a>}
-              {tool.github && <a className="button secondary" href={tool.github} target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a>}
+              {downloads.length ? downloadLinks : offline}
             </div>
           </div>
         </div>
+
+        {guide && (
+          <div className="tool-section">
+            <h2>How to install and use {tool.name}</h2>
+            <ol className="guide-steps">
+              {guide.steps.map(([text, code]) => <li key={text}>{text}{code && <pre><code>{code}</code></pre>}</li>)}
+            </ol>
+            <h2>Know before you download</h2>
+            <ul className="guide-notes">{guide.notes.map(note => <li key={note}>{note}</li>)}</ul>
+            <p className="small muted">Checked on {GUIDES_CHECKED} against <a className="text-link" href={guide.source} target="_blank" rel="noopener noreferrer">the project's own page ↗</a></p>
+          </div>
+        )}
 
         {tool.formats && (
           <div className="tool-section">

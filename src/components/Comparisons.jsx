@@ -1,5 +1,6 @@
 import React from 'react';
 import { pairs, pairRoute, href, seed, withArticle } from '../lib/catalog';
+import { verdicts } from '../lib/guides';
 
 export default function Comparisons({ pair }) {
   if (!pair) {
@@ -50,6 +51,7 @@ export default function Comparisons({ pair }) {
   }
 
   const [a, b] = pair;
+  const verdict = verdicts[pairRoute(pair)];
   const isChitraWinner = a.slug === 'chitra-studio';
   const isLabelWinner = a.slug === 'labelcropper';
   const hasClearWinner = isChitraWinner || isLabelWinner;
@@ -112,7 +114,7 @@ export default function Comparisons({ pair }) {
           <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px', color: '#6B4D66', marginBottom: '4px' }}>
             {hasClearWinner ? `★ CLEAR WINNER: ${a.name.toUpperCase()} (2026 VERDICT)` : '⚡ TL;DR DIRECT ANSWER (2026 VERDICT)'}
           </div>
-          {isChitraWinner ? (
+          {verdict ? verdict.map((text, index) => <p key={text} style={{ margin: index ? '8px 0 0' : 0 }}>{text}</p>) : isChitraWinner ? (
             <>
               <p style={{ margin: 0 }}>
                 <strong>Choose {a.name} (Best Overall):</strong> {a.name} beats {b.name} for modern campaigns and content creation—combining AI product photography, image-to-video (Kling 2.5/3.0), AI UGC ads, voiceovers, music, auto captions, and MCP in one browser workspace.

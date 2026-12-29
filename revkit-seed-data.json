@@ -1827,7 +1827,7 @@
       "category": "Android",
       "url": "https://github.com/CodingGay/BlackDex",
       "github": "https://github.com/CodingGay/BlackDex",
-      "license": "GPL-3.0",
+      "license": "Apache-2.0",
       "pricing": "Free",
       "platforms": [
         "Android"
@@ -2012,8 +2012,8 @@
     {
       "name": "Firmwalker",
       "category": "Firmware & Embedded",
-      "url": "https://github.com/craigz22/firmwalker",
-      "github": "https://github.com/craigz22/firmwalker",
+      "url": "https://github.com/scriptingxss/firmwalker",
+      "github": "https://github.com/scriptingxss/firmwalker",
       "license": "GPL-3.0",
       "pricing": "Free",
       "platforms": [

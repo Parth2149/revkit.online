@@ -1,6 +1,8 @@
 import seed from '../../revkit-seed-data.json';
 import config from '../../site.config.json';
 import metricsCache from '../../scripts/github-metrics-cache.json';
+import releaseData from './releases.json';
+import { guides } from './guides.js';
 
 export { seed, config };
 export const slug = value => value === '.NET' ? 'dotnet' : value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -291,7 +293,27 @@ export function getInstallCommands(tool) {
   return [];
 }
 
+const repoOf = url => url?.match(/^https:\/\/github\.com\/([^/]+\/[^/]+?)\/?$/)?.[1];
+const releasedRepos = new Set(releaseData.released);
+const missingRepos = new Set(releaseData.missing);
+
+// Best place to get the tool: checked guide link, then the latest release, then the official site
+export function getDownloads(tool) {
+  const guide = guides[tool.slug];
+  if (guide) return guide.downloads.map(([label, url]) => ({ label, url }));
+  const repo = repoOf(tool.github) || repoOf(tool.url);
+  if (missingRepos.has(repo)) return [];
+  const links = [];
+  if (releasedRepos.has(repo)) links.push({ label: `Download ${tool.name}`, url: `https://github.com/${repo}/releases/latest` });
+  if (tool.url && (!repo || repoOf(tool.url) !== repo)) links.push({ label: links.length ? 'Official website' : `Get ${tool.name} from its website`, url: tool.url });
+  if (repo && !releasedRepos.has(repo)) links.push({ label: links.length ? 'View source on GitHub' : `Get ${tool.name} on GitHub`, url: `https://github.com/${repo}` });
+  return links;
+}
+
+export const priceWord = tool => tool.pricing === 'Free' || tool.pricing === 'Freemium' ? 'Free ' : '';
+
 export function toolTitle(tool) {
+  if (guides[tool.slug]) return guides[tool.slug].title;
   if (tool.seo_title) return tool.seo_title;
   const brand = getTargetBrand(tool);
   const plat = platShort(tool);
@@ -301,10 +323,10 @@ export function toolTitle(tool) {
   const candidates = [];
   if (brand) {
     candidates.push(
-      `${tool.name} — Free ${brand} Alternative (2026)`,
-      `${tool.name} — Free ${brand} Alternative (${plat})`,
+      `${tool.name} — ${priceWord(tool)}${brand} Alternative (2026)`,
+      `${tool.name} — ${priceWord(tool)}${brand} Alternative (${plat})`,
       `${tool.name} — ${brand} Alternative (2026)`,
-      `${tool.name} — Free ${brand} Alternative`,
+      `${tool.name} — ${priceWord(tool)}${brand} Alternative`,
       `${tool.name} — ${brand} Alternative`,
       `${tool.name} — ${shortRole}`
     );
@@ -324,6 +346,7 @@ export function toolTitle(tool) {
 }
 
 export function toolPageDescription(tool) {
+  if (guides[tool.slug]) return guides[tool.slug].description;
   if (tool.seo_description) return metaDescription(tool.seo_description);
   const facts = `${tool.pricing}${isOpenSource(tool) ? ', open source' : ''}`;
   const base = `${tool.name}: ${tool.description}`;
@@ -703,7 +726,9 @@ export function getToolFaqs(tool) {
   if (tool.custom_faqs && Array.isArray(tool.custom_faqs) && tool.custom_faqs.length > 0) {
     return tool.custom_faqs;
   }
+  if (guides[tool.slug]) return guides[tool.slug].faqs.map(([question, answer]) => ({ question, answer }));
   const similar = alternatives(tool).map(item => item.name);
+  const downloads = getDownloads(tool);
   return [
     {
       question: `Is ${tool.name} free and open source?`,
@@ -711,7 +736,7 @@ export function getToolFaqs(tool) {
     },
     {
       question: `Where can I download ${tool.name}?`,
-      answer: `Get it from ${tool.url}${tool.github && tool.github !== tool.url ? ` or its GitHub repository, ${tool.github}` : ''}. It is available for ${tool.platforms.join(', ')}.`
+      answer: downloads.length ? `Get it from ${downloads.map(item => item.url).join(' or ')}. It is available for ${tool.platforms.join(', ')}.` : `The original ${tool.name} download was no longer online when we last checked. Consider ${similar.join(', ')} instead.`
     },
     {
       question: `What are the alternatives to ${tool.name}?`,
@@ -807,7 +832,7 @@ export function schemaFor(page) {
       operatingSystem: tool.platforms.join(', '),
       license: tool.license,
       url: tool.url || url,
-      downloadUrl: tool.github ? `${tool.github}/releases` : (tool.url || url),
+      downloadUrl: getDownloads(tool)[0]?.url,
       ...(tool.lastCommit ? { dateModified: tool.lastCommit } : {}),
       mainEntityOfPage: { '@id': url + '#webpage' },
       ...(tool.github ? { sameAs: tool.github, codeRepository: tool.github } : {})

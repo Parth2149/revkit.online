@@ -1,5 +1,6 @@
 import React from 'react';
 import { tools, categories, platforms, prices, licenses, seed, slug, href, categoryDescriptions, homepageFaqs } from '../lib/catalog';
+import { guides } from '../lib/guides';
 import ToolCard from './ToolCard';
 import SavingsCalculator from './SavingsCalculator';
 
@@ -37,6 +38,12 @@ export default function Directory({ category }) {
           <a href={href('/alternatives/postman/')}>Postman Alt</a>
           <a href={href('/alternatives/notion/')}>Notion Alt</a>
           <a href={href('/alternatives/premiere/')}>Premiere Alt</a>
+        </div>
+      )}
+      {!category && (
+        <div className="hero-hubs" aria-label="Download guides">
+          <span className="hero-hubs-lbl">Download Guides:</span>
+          {Object.keys(guides).map(id => <a key={id} href={href(`/tools/${id}/`)}>{list.find(tool => tool.slug === id).name}</a>)}
         </div>
       )}
     </section>

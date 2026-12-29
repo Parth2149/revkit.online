@@ -68,6 +68,14 @@ for(const file of pages){
 }
 const home=await readFile('dist/index.html','utf8');
 const seed=JSON.parse(await readFile('revkit-seed-data.json','utf8'));
+// Every tool page needs a download link unless its repository is known to be gone
+const { missing } = JSON.parse(await readFile('src/lib/releases.json', 'utf8'));
+const pageSlug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+for (const tool of seed.tools) {
+  if (missing.some(repo => tool.github === `https://github.com/${repo}`)) continue;
+  const html = await readFile(path.join(root, 'tools', tool.slug || pageSlug(tool.name), 'index.html'), 'utf8');
+  assert.ok(/class="actions"><a class="button" href="https?:/.test(html), `${tool.name}: no download link`);
+}
 assert.equal((home.match(/class="tool-card"/g)||[]).length,seed.tools.filter(t=>t.category!=='Comparisons').length);
 const sitemap=await readFile('dist/sitemap.xml','utf8');
 assert.equal((sitemap.match(/<loc>/g)||[]).length,pages.length-1);
